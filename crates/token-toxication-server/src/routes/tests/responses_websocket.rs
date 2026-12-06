@@ -1,3 +1,5 @@
+use std::sync::atomic::{AtomicBool, Ordering};
+
 use super::*;
 use crate::models::RequestOutcomeMetric;
 use axum::extract::ws::{Message, WebSocketUpgrade};
@@ -670,12 +672,9 @@ async fn websocket_binds_account_and_preserves_tool_and_steering_continuations()
             .unwrap()
             .unwrap()
             .unwrap();
-        assert!(
-            error
-                .to_text()
-                .unwrap()
-                .contains("invalid WebSocket continuation")
-        );
+        let error: Value = serde_json::from_str(error.to_text().unwrap()).unwrap();
+        assert_eq!(error["status"], 400);
+        assert_eq!(error["error"]["code"], "previous_response_not_found");
         let captures = captures.lock().await;
         assert_eq!(captures.len(), 3);
         assert_eq!(captures[0]["model"], "private-coding");
@@ -822,8 +821,8 @@ async fn websocket_queued_response_keeps_upstream_alive_and_respects_limit() {
             auth_mode: "bearer",
             provider_secret: "synthetic-provider-key".into(),
             wire_api: "openai-responses",
-            public_model: "public-coding",
-            upstream_model: "private-coding",
+            public_model: "gpt-6.2-astra",
+            upstream_model: "gpt-6.2-astra",
         },
     )
     .await;
@@ -856,7 +855,7 @@ async fn websocket_queued_response_keeps_upstream_alive_and_respects_limit() {
         HeaderValue::from_str(&format!("Bearer {}", seed.relay_secret)).unwrap(),
     );
     let (mut client, _) = connect_async(request).await.unwrap();
-    let first = json!({"type":"response.create","model":"public-coding","input":"synthetic-first"});
+    let first = json!({"type":"response.create","model":"gpt-6.2-astra","input":"synthetic-first"});
     client
         .send(tungstenite::Message::Text(first.to_string().into()))
         .await
@@ -873,7 +872,7 @@ async fn websocket_queued_response_keeps_upstream_alive_and_respects_limit() {
         .account_concurrency
         .try_acquire(&seed.account_id, 1)
         .expect("slot is free after the first response");
-    let second = json!({"type":"response.create","model":"public-coding","input":"synthetic-second","previous_response_id":"resp_1"});
+    let second = json!({"type":"response.create","model":"gpt-6.2-astra","input":"synthetic-second","previous_response_id":"resp_1"});
     client
         .send(tungstenite::Message::Text(second.to_string().into()))
         .await
@@ -892,6 +891,25 @@ async fn websocket_queued_response_keeps_upstream_alive_and_respects_limit() {
         second_rx.try_recv().is_err(),
         "queued response must not be sent"
     );
+
+    let stale_interrupt = json!({
+        "type":"response.interrupt", "response_id":"resp_1", "mode":"discard_partial_items",
+    });
+    client
+        .send(tungstenite::Message::Text(
+            stale_interrupt.to_string().into(),
+        ))
+        .await
+        .unwrap();
+    let rejection = tokio::time::timeout(Duration::from_secs(3), client.next())
+        .await
+        .unwrap()
+        .unwrap()
+        .unwrap();
+    let rejection: Value = serde_json::from_str(rejection.to_text().unwrap()).unwrap();
+    assert_eq!(rejection["type"], "response.interrupt.failed");
+    assert_eq!(rejection["response_id"], "resp_1");
+    assert_eq!(state.account_concurrency.load(&seed.account_id).queued, 1);
 
     drop(held);
     tokio::time::timeout(Duration::from_secs(3), second_rx.recv())
@@ -1134,5 +1152,278 @@ async fn websocket_resolves_fast_model_aliases_to_their_base_route() {
     upstream_task.abort();
     relay_task.abort();
     let _ = relay_task.await;
+    remove_test_database(&database_path);
+}
+
+#[tokio::test]
+async fn websocket_rebinds_gpt_6_models_and_scopes_interrupts_to_the_target_response() {
+    const FIRST_MODEL: &str = "gpt-6.1-sol";
+    const SECOND_MODEL: &str = "gpt-6.2-astra";
+
+    let handshakes = Arc::new(Mutex::new(Vec::new()));
+    let reject_next_upgrade = Arc::new(AtomicBool::new(false));
+    let upstream = Router::new().route(
+        "/v1/responses",
+        get({
+            let handshakes = handshakes.clone();
+            let reject_next_upgrade = reject_next_upgrade.clone();
+            move |headers: HeaderMap, upgrade: WebSocketUpgrade| {
+                let handshakes = handshakes.clone();
+                let reject_next_upgrade = reject_next_upgrade.clone();
+                async move {
+                    let model = headers["openai-model"].to_str().unwrap().to_owned();
+                    handshakes.lock().await.push(model.clone());
+                    if model == SECOND_MODEL && reject_next_upgrade.swap(false, Ordering::SeqCst) {
+                        return (
+                            StatusCode::TOO_MANY_REQUESTS,
+                            [(header::RETRY_AFTER, "13")],
+                            "synthetic-private-upgrade-error",
+                        )
+                            .into_response();
+                    }
+                    upgrade.on_upgrade(move |mut upstream| async move {
+                        let mut response_number = 0;
+                        while let Some(Ok(Message::Text(text))) = upstream.next().await {
+                            let request: Value = serde_json::from_str(&text).unwrap();
+                            assert_eq!(request["type"], "response.create");
+                            assert_eq!(request["model"], model);
+                            response_number += 1;
+                            let id = format!("resp_{model}_{response_number}");
+                            let created = json!({"type":"response.created","response":{"id":id}});
+                            upstream
+                                .send(Message::Text(created.to_string().into()))
+                                .await
+                                .unwrap();
+
+                            let terminal = if model == SECOND_MODEL && response_number == 1 {
+                                let interrupt = upstream.next().await.unwrap().unwrap();
+                                let interrupt: Value =
+                                    serde_json::from_str(interrupt.to_text().unwrap()).unwrap();
+                                assert_eq!(
+                                    interrupt,
+                                    json!({
+                                        "type":"response.interrupt",
+                                        "response_id":id,
+                                        "mode":"discard_partial_items",
+                                    })
+                                );
+                                let accepted =
+                                    json!({"type":"response.interrupt.accepted","response_id":id});
+                                upstream
+                                    .send(Message::Text(accepted.to_string().into()))
+                                    .await
+                                    .unwrap();
+                                json!({
+                                    "type":"response.incomplete",
+                                    "response":{
+                                        "id":id,
+                                        "incomplete_details":{"reason":"interrupted"},
+                                        "usage":{"input_tokens":7,"output_tokens":3}
+                                    },
+                                })
+                            } else {
+                                json!({"type":"response.completed","response":{"id":id}})
+                            };
+                            upstream
+                                .send(Message::Text(terminal.to_string().into()))
+                                .await
+                                .unwrap();
+                        }
+                    }).into_response()
+                }
+            }
+        }),
+    );
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let upstream_address = listener.local_addr().unwrap();
+    let upstream_task = tokio::spawn(async move { axum::serve(listener, upstream).await });
+
+    let database_path = test_database_path();
+    let db = Db::open(&database_path).await.unwrap();
+    let seed = seed_relay_route(
+        &db,
+        RelayRouteSeed {
+            base_url: format!("http://{upstream_address}"),
+            provider: "openai-compatible",
+            auth_mode: "bearer",
+            provider_secret: "synthetic-provider-key".into(),
+            wire_api: "openai-responses",
+            public_model: FIRST_MODEL,
+            upstream_model: FIRST_MODEL,
+        },
+    )
+    .await;
+    db.create_model_catalog_entry(CreateModelCatalogEntryRequest {
+        id: SECOND_MODEL.into(),
+        display_name: String::new(),
+        family: "test".into(),
+        enabled: true,
+        declared: Default::default(),
+    })
+    .await
+    .unwrap();
+    let second_route = db
+        .create_provider_model_route(CreateProviderModelRouteRequest {
+            public_model_id: SECOND_MODEL.into(),
+            provider_account_id: seed.account_id.clone(),
+            upstream_model_id: SECOND_MODEL.into(),
+            wire_api: "openai-responses".into(),
+            role: "primary".into(),
+            enabled: true,
+            weight: 100,
+            strip_params: Vec::new(),
+        })
+        .await
+        .unwrap();
+    let state = test_state(db, database_path.clone());
+    let relay = crate::app(state.clone(), PathBuf::from("nonexistent-static-test-dir"));
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    let relay_task = tokio::spawn(async move { axum::serve(listener, relay).await });
+
+    let mut request = format!("ws://{address}/openai/v1/responses")
+        .into_client_request()
+        .unwrap();
+    request
+        .headers_mut()
+        .extend(relay_headers(&seed.relay_secret));
+    let (mut client, _) = connect_async(request).await.unwrap();
+    type Client = tokio_tungstenite::WebSocketStream<
+        tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>,
+    >;
+    async fn send(client: &mut Client, value: Value) {
+        client
+            .send(tungstenite::Message::Text(value.to_string().into()))
+            .await
+            .unwrap();
+    }
+    async fn receive(client: &mut Client, kind: &str) -> Value {
+        let message = tokio::time::timeout(Duration::from_secs(3), client.next())
+            .await
+            .unwrap()
+            .unwrap()
+            .unwrap();
+        let value: Value = serde_json::from_str(message.to_text().unwrap()).unwrap();
+        assert_eq!(value["type"], kind, "{value}");
+        value
+    }
+
+    send(
+        &mut client,
+        json!({"type":"response.create","model":FIRST_MODEL,"input":[]}),
+    )
+    .await;
+    receive(&mut client, "response.created").await;
+    let first = receive(&mut client, "response.completed").await;
+    let switch = json!({"type":"response.create","model":SECOND_MODEL,"input":[]});
+    let resume = |id: &Value| {
+        json!({
+            "type":"response.create","model":FIRST_MODEL,"input":[],"previous_response_id":id,
+        })
+    };
+
+    state
+        .db
+        .record_provider_limit(
+            &seed.account_id,
+            Some(SECOND_MODEL),
+            "rate_limited",
+            "synthetic-limit",
+            None,
+        )
+        .await
+        .unwrap();
+    send(&mut client, switch.clone()).await;
+    assert_eq!(receive(&mut client, "error").await["status"], 429);
+    send(&mut client, resume(&first["response"]["id"])).await;
+    receive(&mut client, "response.created").await;
+    let after_selection_limit = receive(&mut client, "response.completed").await;
+    assert_eq!(*handshakes.lock().await, [FIRST_MODEL]);
+
+    state
+        .db
+        .clear_provider_limits(&seed.account_id)
+        .await
+        .unwrap();
+    reject_next_upgrade.store(true, Ordering::SeqCst);
+    send(&mut client, switch.clone()).await;
+    let limited = receive(&mut client, "error").await;
+    assert_eq!(limited["status"], 429);
+    assert_eq!(limited["headers"]["retry-after"], "13");
+    assert!(!limited.to_string().contains("synthetic-private"));
+    send(
+        &mut client,
+        resume(&after_selection_limit["response"]["id"]),
+    )
+    .await;
+    receive(&mut client, "response.created").await;
+    receive(&mut client, "response.completed").await;
+    assert_eq!(*handshakes.lock().await, [FIRST_MODEL, SECOND_MODEL]);
+
+    state
+        .db
+        .clear_provider_limits(&seed.account_id)
+        .await
+        .unwrap();
+    state
+        .db
+        .mark_route_success(&second_route.id, 200)
+        .await
+        .unwrap();
+    send(&mut client, switch).await;
+    let second = receive(&mut client, "response.created").await;
+    let second_id = &second["response"]["id"];
+    let interrupt = |id: &Value| json!({"type":"response.interrupt", "response_id":id, "mode":"discard_partial_items"});
+
+    let old_id = &first["response"]["id"];
+    send(&mut client, interrupt(old_id)).await;
+    assert_eq!(
+        receive(&mut client, "response.interrupt.failed").await["response_id"],
+        *old_id
+    );
+    send(&mut client, interrupt(second_id)).await;
+    assert_eq!(
+        receive(&mut client, "response.interrupt.accepted").await["response_id"],
+        *second_id
+    );
+    receive(&mut client, "response.incomplete").await;
+
+    send(&mut client, interrupt(second_id)).await;
+    assert_eq!(
+        receive(&mut client, "response.interrupt.failed").await["response_id"],
+        *second_id
+    );
+    send(&mut client, json!({"type":"response.create","model":SECOND_MODEL,"input":[],"previous_response_id":second_id})).await;
+    receive(&mut client, "response.created").await;
+    let continued = receive(&mut client, "response.completed").await;
+
+    send(&mut client, json!({"type":"response.create","model":FIRST_MODEL,"input":[],"previous_response_id":continued["response"]["id"]})).await;
+    let rejected = receive(&mut client, "error").await;
+    assert_eq!(rejected["status"], 400);
+    assert_eq!(rejected["error"]["code"], "previous_response_not_found");
+    assert_eq!(
+        *handshakes.lock().await,
+        [FIRST_MODEL, SECOND_MODEL, SECOND_MODEL]
+    );
+
+    let logs = state.db.list_request_logs(10).await.unwrap();
+    assert_eq!(logs.len(), 6);
+    let mut rejected_upgrades = logs.iter().filter(|log| log.status_code == 429);
+    let rejected_upgrade = rejected_upgrades
+        .next()
+        .expect("record handshake rejection");
+    assert_eq!(rejected_upgrade.model.as_deref(), Some(SECOND_MODEL));
+    assert_eq!(rejected_upgrade.retry_after_ms, Some(13_000));
+    assert!(rejected_upgrades.next().is_none());
+    assert_eq!(logs.iter().filter(|log| log.status_code == 200).count(), 5);
+    assert!(
+        logs.iter()
+            .any(|log| log.input_tokens == 7 && log.output_tokens == 3)
+    );
+
+    relay_task.abort();
+    upstream_task.abort();
+    drop(client);
+    drop(state);
     remove_test_database(&database_path);
 }
