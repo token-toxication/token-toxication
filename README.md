@@ -82,5 +82,6 @@ Open **Client Setup** to generate configuration for a supported client. See the 
 | [Operations](docs/operations.md) | Reliability, request-log privacy, usage accounting, configuration, and TLS |
 | [Relay analytics](docs/metrics.md) | ECharts dashboard, historical filters, metric definitions, and query limits |
 | [Development](docs/development.md) | Repository layout, prerequisites, generation, tests, and build commands |
+| [Rust coding standards](docs/rust-coding-standards.md) | Ownership, errors, async and locking, logging privacy, API contract, and testing rules |
 
 The OpenAPI document is served at `/openapi.json` and can also be regenerated locally with `just openapi-generate`.
