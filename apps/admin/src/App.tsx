@@ -5,7 +5,6 @@ import {
   CableIcon,
   ChartNoAxesCombinedIcon,
   CheckIcon,
-  ClipboardCopyIcon,
   DatabaseIcon,
   KeyRoundIcon,
   LayoutDashboardIcon,
@@ -70,11 +69,10 @@ import {
   ModelDetailView,
   ProviderRouteDetailView,
 } from "./admin-ui/models";
-import { EmptyNotice, LoadingState, NotFoundView } from "./admin-ui/shared";
+import { CopyButton, EmptyNotice, LoadingState, NotFoundView } from "./admin-ui/shared";
 import { SettingsView } from "./admin-ui/settings";
 import { useAdminWorkspace } from "./admin-ui/use-admin-workspace";
 import { useInstanceName } from "./admin-ui/instance-name";
-import { copyText } from "./admin-ui/helpers";
 
 const AnalyticsPanel = lazy(() => import("./admin-ui/analytics-panel"));
 
@@ -492,10 +490,9 @@ function App() {
             </AlertDescription>
           </Alert>
           <div className="grid gap-2 sm:grid-cols-2">
-            <Button type="button" onClick={() => createdSecret && copyText(createdSecret)}>
-              <ClipboardCopyIcon data-icon="inline-start" />
+            <CopyButton value={createdSecret}>
               <Trans>Copy secret</Trans>
-            </Button>
+            </CopyButton>
             <Button
               type="button"
               variant="outline"

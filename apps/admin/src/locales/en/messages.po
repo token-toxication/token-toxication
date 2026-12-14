@@ -758,6 +758,10 @@ msgstr "Copy"
 msgid "Copy code"
 msgstr "Copy code"
 
+#: src/admin-ui/shared.tsx:136
+msgid "Copy failed"
+msgstr "Copy failed"
+
 #: src/App.tsx:497
 msgid "Copy secret"
 msgstr "Copy secret"
