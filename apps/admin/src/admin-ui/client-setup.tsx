@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { ClipboardCopyIcon, DatabaseIcon, KeyRoundIcon } from "lucide-react";
+import { DatabaseIcon, KeyRoundIcon } from "lucide-react";
 import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 
@@ -8,7 +8,6 @@ import { dshModelCapabilities } from "./dsh-model-capabilities";
 import {
   catalogModelIds,
   codexModelOptions,
-  copyText,
   dshModelOptions,
   enabledCatalogModelOptions,
   opencodeModelOptions,
@@ -16,12 +15,11 @@ import {
   shellQuote,
   tomlString,
 } from "./helpers";
-import { EmptyNotice, Field, SettingRow } from "./shared";
+import { CopyButton, EmptyNotice, Field, SettingRow } from "./shared";
 import type { ClientModelOption, DshModelOption, DshProtocol, OpencodeModelOption } from "./types";
 import type { ModelCatalogEntry, RoutableModelCatalogEntry } from "../types";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardAction,
@@ -718,10 +716,9 @@ function ClientSnippetCard({
         <CardTitle>{title}</CardTitle>
         <CardDescription>{description}</CardDescription>
         <CardAction>
-          <Button type="button" onClick={() => copyText(snippet)}>
-            <ClipboardCopyIcon data-icon="inline-start" />
+          <CopyButton value={snippet}>
             <Trans>Copy</Trans>
-          </Button>
+          </CopyButton>
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
