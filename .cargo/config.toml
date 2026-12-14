@@ -1,0 +1,4 @@
+# Windows gives the main thread a 1 MB stack, which the debug build overflows
+# under #[tokio::main]; reserve 8 MB. Applies only to the MSVC Windows target.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=/STACK:8388608"]
