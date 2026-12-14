@@ -591,6 +591,28 @@ export function formatDate(value: string | null | undefined) {
 }
 
 export async function copyText(value: string) {
-  await navigator.clipboard.writeText(value);
-  toast.success(t`Copied`);
+  let copied = true;
+  // navigator.clipboard only exists in secure contexts (HTTPS or localhost);
+  // over plain HTTP fall back to the legacy copy command.
+  if (navigator.clipboard) {
+    copied = await navigator.clipboard.writeText(value).then(
+      () => true,
+      () => false,
+    );
+  } else {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const textarea = document.createElement("textarea");
+    textarea.value = value;
+    textarea.style.position = "fixed";
+    // Open dialogs trap focus, so the textarea must live inside the dialog to be selectable.
+    (previousFocus?.closest("[role='dialog']") ?? document.body).appendChild(textarea);
+    textarea.select();
+    copied = document.execCommand("copy");
+    textarea.remove();
+    previousFocus?.focus();
+  }
+  if (copied) {
+    toast.success(t`Copied`);
+  }
+  return copied;
 }

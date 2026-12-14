@@ -8,7 +8,6 @@ import { Trans } from "@lingui/react/macro";
 import {
   ActivityIcon,
   CableIcon,
-  ClipboardCopyIcon,
   ExternalLinkIcon,
   GaugeIcon,
   KeyRoundIcon,
@@ -55,9 +54,8 @@ import {
   statusBadge,
   upstreamPathForWireApi,
   wireApiLabel,
-  copyText,
 } from "./helpers";
-import { EmptyNotice, Field, MissingRecordView, SettingRow } from "./shared";
+import { CopyButton, EmptyNotice, Field, MissingRecordView, SettingRow } from "./shared";
 import type { CodexDeviceLogin, CodexQuotaRow, CreateAccountForm } from "./types";
 import type {
   CodexAccountQuotaResponse,
@@ -816,15 +814,9 @@ export function CodexDeviceLoginDialogBody({
           <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             <Trans>Device code</Trans>
           </span>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => void copyText(login.userCode)}
-          >
-            <ClipboardCopyIcon data-icon="inline-start" />
+          <CopyButton variant="outline" size="sm" value={login.userCode}>
             <Trans>Copy code</Trans>
-          </Button>
+          </CopyButton>
         </div>
         <code className="break-all text-center font-mono text-2xl font-semibold tracking-[0.2em]">
           {login.userCode}

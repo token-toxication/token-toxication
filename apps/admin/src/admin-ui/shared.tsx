@@ -1,8 +1,11 @@
-import type { ReactNode } from "react";
-import { useLingui } from "@lingui/react/macro";
+import { useEffect, useRef, useState } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { ClipboardCopyIcon } from "lucide-react";
 import { Link } from "react-router";
 
 import { adminPaths } from "../admin-routes";
+import { copyText } from "./helpers";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -97,5 +100,42 @@ export function EmptyNotice({ title, body }: { title: string; body: string }) {
       <div className="text-sm font-medium">{title}</div>
       <div className="text-sm text-muted-foreground">{body}</div>
     </div>
+  );
+}
+
+// Shows "Copy failed" on the button itself for a moment when copying fails.
+// Both labels share one grid cell so the button keeps the width of the longer
+// one and does not jump when the label switches.
+export function CopyButton({
+  value,
+  children,
+  ...props
+}: Omit<ComponentProps<typeof Button>, "type" | "onClick" | "value"> & {
+  value: string | null | undefined;
+}) {
+  const [failed, setFailed] = useState(false);
+  const resetTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
+
+  async function copy() {
+    if (!value) return;
+    const copied = await copyText(value);
+    window.clearTimeout(resetTimer.current);
+    setFailed(!copied);
+    if (!copied) {
+      resetTimer.current = window.setTimeout(() => setFailed(false), 2000);
+    }
+  }
+
+  return (
+    <Button type="button" {...props} onClick={() => void copy()}>
+      <ClipboardCopyIcon data-icon="inline-start" />
+      <span className="inline-grid justify-items-center">
+        <span className={`[grid-area:1/1] ${failed ? "invisible" : ""}`}>{children}</span>
+        <span className={`[grid-area:1/1] ${failed ? "" : "invisible"}`}>
+          <Trans>Copy failed</Trans>
+        </span>
+      </span>
+    </Button>
   );
 }
