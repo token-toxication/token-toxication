@@ -103,32 +103,74 @@ streaming traffic, owns a SQLite database, and publishes an OpenAPI contract.
 
 ## Error handling
 
-- **Use `thiserror` and nothing else.** Do not add `anyhow`, `eyre`, or a crate
-  local `Result` alias. Spell out `Result<T, E>` in signatures.
-- **One error enum per owning domain.** `ConfigError`, `AcmeError`,
-  `ServerError`, `MainError`, and `AppError` live in `error.rs` because they
-  cross module and process boundaries. A module may keep its own error next to
-  it (`CatalogError`, `ConnectError`, `HeaderError`) only while it stays inside
-  that module. Add a variant to the owning enum instead of a new error type per
-  operation.
-- **Write messages as short lowercase clauses** that name the failed action,
-  with no trailing period: `bind HTTP listener at {addr}: {source}`. Acronyms
-  such as `ACME` keep their case. Include the underlying failure once, through
-  `{source}`.
-- **Mark the cause as `#[source]`**, and use `#[error(transparent)]` with
-  `#[from]` only for pure pass-through.
-- **Attach context where the error is raised**, not where it surfaces. Use
-  `map_err` into the target variant and carry the values that make the failure
-  diagnosable (path, address, identifier).
-- **`AppError` is the HTTP surface.** Variants map to status codes through
-  `status()`. Keep handler errors typed rather than formatting strings at each
-  call site, and do not leak internal addresses or credentials into `message`.
+- **Choose the return type by caller contract.** Return `Option<T>` for
+  expected absence when no reason is needed, `T` directly when an operation is
+  infallible by construction, `Result<T, AppError>` for request/relay paths
+  that surface over HTTP, and `Result<T, MainError>` for startup, OpenAPI CLI
+  export, and process-lifecycle operations.
+- **Spell `Result<T, E>` directly.** Never define or re-export a crate-local
+  `Result` alias, and avoid importing foreign `Result` aliases such as
+  `rusqlite::Result`.
+- **Keep error enums value-typed (`Clone + Debug + PartialEq + Eq`).** Every
+  public error type in `token-toxication-server` (`AppError`, `MainError`, and
+  their payload sub-enums) derives `Debug`, `Clone`, `PartialEq`, `Eq`, and
+  `thiserror::Error`, and carries `#[non_exhaustive]`. Represent failures with
+  owned structured payloads rather than string-only messages, opaque catch-alls
+  (`Other`), erased `Box<dyn std::error::Error>` wrappers, `anyhow`/`eyre`, or
+  `Arc` wrappers added solely to imitate `Clone`; callers avoiding clones
+  borrow `&AppError` or `&MainError`. Use `PartialEq` to keep the taxonomy
+  honest: if two semantically distinct failures compare equal, refine the
+  structured taxonomy.
+- **Extract foreign errors at crate boundaries.** Convert dependency errors
+  (`rusqlite::Error`, `aioduct::Error`, `std::io::Error`,
+  `instant_acme::Error`, `serde_json::Error`, `tokio::task::JoinError`,
+  `tokio_tungstenite`, `axum`, `url`, `x509_parser`) into crate-owned
+  value-typed payloads where they enter the crate so third-party error types
+  stay out of public signatures and callers never substring-match formatted
+  error text or rely on `downcast_ref`.
+- **Separate internal diagnostics from the HTTP wire contract.** `AppError` is
+  the HTTP surface (`status()` and `IntoResponse`). Keep handler failures typed
+  instead of formatting strings at call sites, write internal `Display`
+  messages as short lowercase clauses naming the failed action with no trailing
+  period (preserving acronyms such as `ACME`), and render sanitized
+  caller-facing text in `IntoResponse` so raw SQLite errors, upstream
+  addresses, response snippets, and credentials never leak into
+  `ErrorResponse.error.message`.
+- **Keep public subsystem sub-enums rare, self-contained, and payload-only.**
+  Introduce `pub enum <Subsystem>Error` only when a subsystem (1) owns a
+  self-contained domain or protocol boundary, (2) requires 5 or more distinct
+  structured variants (1–4 variant failures live directly on `AppError` or
+  `MainError`), and (3) stays strictly payload-only—reachable through an
+  `AppError` or `MainError` variant and accessor, never as a standalone
+  cross-module return type outside its owning subsystem's internal helpers—while
+  following the same value-typed contract.
+- **Use the same error hierarchy internally, and separate control-flow
+  outcomes.** Internal fallible functions return `Result<T, AppError>` or
+  `Result<T, MainError>` (or `Result<T, <PublicSubEnum>>` within a subsystem).
+  A rate limit, quota exhaustion, client cancellation, WebSocket frame
+  rejection, or service shutdown is a domain/control-flow outcome rather than
+  an error: name module-private routing, retry, stream, or protocol carriers
+  `*Outcome`, `*Disposition`, or `*Rejection`—never `*Error` and never
+  `impl std::error::Error`—embedding `AppError` when carrying a failure. Only
+  when a foreign trait signature requires `std::error::Error` (such as
+  `instant_acme::HttpClient`, Axum `Body::from_stream`, `clap` value parsers,
+  or Serde deserializers), keep a minimal file-private adapter and convert it
+  to a structured crate error before leaving that file.
+- **Use `thiserror` across all non-test Rust.** Derive `thiserror::Error`
+  instead of hand-writing `Display` and `std::error::Error`.
 - **Reserve panics for bugs.** Invalid client input, upstream failures, absent
   optional values, and ordinary I/O return `Result` or `Option`. Test code may
   `unwrap`; prefer `expect("...")` that names the fixture being built.
-- **Distinguish expected outcomes from failures.** A rate limit, a quota
-  exhaustion, a client cancellation, and a service shutdown are recorded
-  outcomes with their own classification, not generic internal errors.
+
+*Transitional note:* While existing modules converge onto the value-typed
+error model, legacy foreign-error variants (`AppError::{Database, Upstream}`,
+`AcmeError`, `ServerError`, `MainError`), stringly-typed `AppError` call sites,
+raw `rusqlite::Error` returns from `Db::*`, small standalone error enums
+(`CatalogError`, `ConnectError`, `HeaderError`), and `ProtocolError` still
+exist in `src/error.rs` and adjacent modules. New error types, variants, and
+call sites must follow the value-typed rules above without adding new foreign
+error fields, string-matching classifiers, `Result` aliases, or raw error
+leaks into HTTP responses.
 
 ## Public types and the API contract
 
@@ -202,8 +244,10 @@ Before handing off a Rust change, confirm:
 
 - `cargo fmt` and `cargo clippy --workspace --all-targets -- -D warnings` are
   clean, and `just test` passes.
-- New errors are variants of an existing enum, or a module-local error that
-  stays inside its module, with a named cause and no lost context.
+- New errors and variants are value-typed (`Clone + Debug + PartialEq + Eq +
+  thiserror::Error`, `#[non_exhaustive]`) with extracted foreign-error
+  payloads, sanitized HTTP wire messages, and separate `*Outcome` /
+  `*Disposition` / `*Rejection` control-flow types.
 - No new `Arc`, `clone()`, or `unwrap()` appears on the relay hot path without a
   reason in review.
 - Contract changes regenerated the OpenAPI document and admin SDK.
