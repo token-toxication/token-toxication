@@ -4,7 +4,7 @@
 
 Use these rules when writing or reviewing Rust in Token Toxication. For build,
 format, test, and generation commands, use the
-[development guide](development.md#common-commands).
+[development guide](../docs/development.md#common-commands).
 
 The server is one crate with one library target and one binary target. Every
 rule below is written for that shape: a long-running Axum process that relays
@@ -175,9 +175,11 @@ leaks into HTTP responses.
 ## Public types and the API contract
 
 - **Anything reachable from a handler is contract.** Derive `Serialize`,
-  `Deserialize`, and `ToSchema` on request and response models, then run
-  `just sdk-generate` and commit the schema-consistent code. A field added
-  without regeneration breaks the admin client.
+  `Deserialize`, and `ToSchema` on request and response models, register new
+  types and routes in `src/openapi.rs`, run `just sdk-generate` to regenerate
+  the ignored OpenAPI document and admin client, and commit any updated callers
+  in `apps/admin/`. Leaving the schema and admin client out of sync breaks the
+  UI build.
 - **Use camelCase on the wire, snake_case in Rust.** API models carry
   `#[serde(rename_all = "camelCase")]`; database columns and Rust fields stay
   snake_case.
