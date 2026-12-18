@@ -7,8 +7,11 @@ pinned in [rust-toolchain.toml](rust-toolchain.toml).
 
 ## Standards and guardrails
 
-- Read and follow the [Rust coding standards](docs/rust-coding-standards.md)
+- Read and follow the [Rust coding standards](contributing/rust-coding-standards.md)
   before writing, planning, or reviewing Rust changes.
+- Before editing code or reviewing a PR, check
+  [.agents/defensive-patterns.md](.agents/defensive-patterns.md) for the change
+  surface you touch.
 - Before adding, changing, or reviewing error types, foreign-error boundary
   conversions, or failure-recovery control flow, read
   [.agents/error-architecture.md](.agents/error-architecture.md).
@@ -32,6 +35,18 @@ when observable behavior changes:
 | Usage analytics and query limits | [docs/metrics.md](docs/metrics.md) |
 | Client setup and generated configs | [docs/client-setup.md](docs/client-setup.md) |
 | Build, test, and SDK generation workflow | [docs/development.md](docs/development.md) |
+
+## Workspace layout
+
+```text
+crates/token-toxication-server/  Axum relay server, routing, SQLite, ACME/TLS, OpenAPI
+apps/admin/                      Embedded React/TypeScript admin interface
+CONTRIBUTING.md                  Contributor guide
+contributing/                    Workspace coding standards
+CONTEXT.md                       Admin UI domain glossary
+docs/                            User, operations, API, and development guides
+.agents/                         Agent-only checklists and workflow references
+```
 
 ## Verification gates
 

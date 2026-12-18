@@ -2,7 +2,7 @@
 
 Implementation and review reference for `token-toxication-server`'s value-typed
 error model. Normative crate rules live in the
-[Rust coding standards](../docs/rust-coding-standards.md#error-handling); this
+[Rust coding standards](../contributing/rust-coding-standards.md#error-handling); this
 document maps the request and process-lifecycle error planes, how foreign
 errors convert at crate boundaries without leaking secrets into HTTP responses,
 which legacy shapes are being retired, and what reviewers must verify.
