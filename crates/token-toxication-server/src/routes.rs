@@ -58,8 +58,8 @@ use crate::{
         ProviderAccountResponse, ProviderModelRouteListResponse, ProviderModelRouteResponse,
         ProviderPresetListResponse, RequestLogListResponse, RequestSummary,
         ResponsesRequestMetadata, RoutableModelCatalogEntry, RoutableModelCatalogListResponse,
-        UpdateApiKeyRequest, UpdateModelCatalogEntryRequest, UpdateProviderAccountRequest,
-        UpdateProviderModelRouteRequest,
+        ServerInfoResponse, UpdateApiKeyRequest, UpdateModelCatalogEntryRequest,
+        UpdateProviderAccountRequest, UpdateProviderModelRouteRequest,
     },
     provider_catalog::provider_presets,
     relay_attempt::{
@@ -83,6 +83,7 @@ pub fn admin_routes(state: AppState) -> Router<AppState> {
         .route("/auth/me", get(me))
         .route("/auth/logout", post(logout))
         .route("/dashboard", get(admin_dashboard))
+        .route("/server-info", get(admin_server_info))
         .route("/analytics", get(admin_analytics))
         .route("/analytics/options", get(admin_analytics_options))
         .route("/api-keys", get(list_api_keys).post(create_api_key))
@@ -1637,6 +1638,12 @@ async fn relay_gemini_endpoint(
         codex_context::insert_account_id(relay.headers_mut(), &account.account.id);
         Ok(relay)
     }
+}
+
+pub async fn admin_server_info(State(state): State<AppState>) -> Json<ServerInfoResponse> {
+    Json(ServerInfoResponse {
+        api_key_prefix: state.config.api_key_prefix.clone(),
+    })
 }
 
 pub async fn admin_dashboard(State(state): State<AppState>) -> Result<Json<Dashboard>, AppError> {

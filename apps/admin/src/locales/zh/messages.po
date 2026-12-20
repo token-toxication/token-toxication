@@ -24,7 +24,7 @@ msgid "{0, plural, one {# route} other {# routes}}"
 msgstr "{0, plural, other {# 条路由}}"
 
 #. placeholder {0}: piModels.length
-#: src/admin-ui/client-setup.tsx:662
+#: src/admin-ui/client-setup.tsx:667
 msgid "{0, plural, one {# routed model} other {# routed models}}"
 msgstr "{0, plural, other {# 个已路由模型}}"
 
@@ -226,23 +226,23 @@ msgstr "添加账号"
 msgid "Add an account to make the relay schedulable."
 msgstr "添加账号以使中继可被调度。"
 
-#: src/admin-ui/client-setup.tsx:652
+#: src/admin-ui/client-setup.tsx:657
 msgid "Add an eligible OpenAI Chat or Responses route to generate an opencode config."
 msgstr "添加可用的 OpenAI Chat 或 Responses 路由以生成 opencode 配置。"
 
-#: src/admin-ui/client-setup.tsx:687
+#: src/admin-ui/client-setup.tsx:692
 msgid "Add an eligible OpenAI Chat, OpenAI Responses, or Anthropic Messages route to generate a DeepSeek Harness config."
 msgstr "添加可用的 OpenAI Chat、OpenAI Responses 或 Anthropic Messages 路由以生成 DeepSeek Harness 配置。"
 
-#: src/admin-ui/client-setup.tsx:671
+#: src/admin-ui/client-setup.tsx:676
 msgid "Add an eligible OpenAI Responses route to generate a Pi provider config."
 msgstr "添加可用的 OpenAI Responses 路由以生成 Pi 供应商配置。"
 
-#: src/admin-ui/client-setup.tsx:636
+#: src/admin-ui/client-setup.tsx:641
 msgid "Add an enabled Anthropic Messages route to configure Claude Code."
 msgstr "添加已启用的 Anthropic Messages 路由，以配置 Claude Code。"
 
-#: src/admin-ui/client-setup.tsx:620
+#: src/admin-ui/client-setup.tsx:625
 msgid "Add an enabled OpenAI Responses route to configure Codex."
 msgstr "添加已启用的 OpenAI Responses 路由，以配置 Codex。"
 
@@ -250,7 +250,7 @@ msgstr "添加已启用的 OpenAI Responses 路由，以配置 Codex。"
 msgid "Add catalog model"
 msgstr "添加目录模型"
 
-#: src/admin-ui/client-setup.tsx:559
+#: src/admin-ui/client-setup.tsx:564
 msgid "Add exact model names in Model Catalog, then bind them to provider routes. Client setup will populate from that catalog."
 msgstr "先在模型目录中添加精确模型名，再绑定到供应商路由。客户端配置会从该目录填充。"
 
@@ -343,7 +343,7 @@ msgstr "已允许"
 msgid "Analytics unavailable"
 msgstr "暂时无法获取指标"
 
-#: src/admin-ui/client-setup.tsx:544
+#: src/admin-ui/client-setup.tsx:549
 msgid "Anthropic base"
 msgstr "Anthropic 基址"
 
@@ -559,11 +559,11 @@ msgstr "使用此供应商账号的目录模型绑定。"
 msgid "Catalog Model not found"
 msgstr "未找到目录模型"
 
-#: src/admin-ui/client-setup.tsx:546
+#: src/admin-ui/client-setup.tsx:551
 msgid "Catalog models"
 msgstr "目录模型"
 
-#: src/admin-ui/client-setup.tsx:547
+#: src/admin-ui/client-setup.tsx:552
 msgid "Chat routed"
 msgstr "已路由 Chat"
 
@@ -571,20 +571,20 @@ msgstr "已路由 Chat"
 msgid "Choose how the relay obtains and sends the upstream credential."
 msgstr "选择中继获取并发送上游凭证的方式。"
 
-#: src/admin-ui/client-setup.tsx:630
+#: src/admin-ui/client-setup.tsx:635
 msgid "Chosen in Claude Code"
 msgstr "在 Claude Code 中选择"
 
-#: src/admin-ui/client-setup.tsx:606
-#: src/admin-ui/client-setup.tsx:613
+#: src/admin-ui/client-setup.tsx:611
+#: src/admin-ui/client-setup.tsx:618
 msgid "Chosen in Codex"
 msgstr "在 Codex 中选择"
 
-#: src/admin-ui/client-setup.tsx:681
+#: src/admin-ui/client-setup.tsx:686
 msgid "Chosen in DeepSeek Harness"
 msgstr "在 DeepSeek Harness 中选择"
 
-#: src/admin-ui/client-setup.tsx:646
+#: src/admin-ui/client-setup.tsx:651
 msgid "Chosen in opencode"
 msgstr "在 opencode 中选择"
 
@@ -592,7 +592,7 @@ msgstr "在 opencode 中选择"
 msgid "Classification"
 msgstr "分类"
 
-#: src/admin-ui/client-setup.tsx:627
+#: src/admin-ui/client-setup.tsx:632
 msgid "Claude Code environment"
 msgstr "Claude Code 环境"
 
@@ -616,16 +616,16 @@ msgstr "客户端凭证、限额与服务权限。"
 msgid "Client key"
 msgstr "客户端密钥"
 
-#: src/admin-ui/client-setup.tsx:528
-msgid "Client keys should start with tokentoxication-."
-msgstr "客户端密钥应以 tokentoxication- 开头。"
+#: src/admin-ui/client-setup.tsx:533
+msgid "Client keys should start with {apiKeyPrefix}."
+msgstr "客户端密钥应以 {apiKeyPrefix} 开头。"
 
 #: src/App.tsx:508
 msgid "Client setup"
 msgstr "客户端配置"
 
 #: src/admin-routes.tsx:17
-#: src/admin-ui/client-setup.tsx:502
+#: src/admin-ui/client-setup.tsx:507
 msgid "Client Setup"
 msgstr "客户端配置"
 
@@ -656,11 +656,11 @@ msgstr "Codex 设备登录"
 msgid "Codex device login expired"
 msgstr "Codex 设备登录已过期"
 
-#: src/admin-ui/client-setup.tsx:603
+#: src/admin-ui/client-setup.tsx:608
 msgid "Codex environment"
 msgstr "Codex 环境变量"
 
-#: src/admin-ui/client-setup.tsx:610
+#: src/admin-ui/client-setup.tsx:615
 msgid "Codex provider configuration"
 msgstr "Codex 供应商配置"
 
@@ -677,7 +677,7 @@ msgstr "Codex Responses"
 msgid "Codex sign-in failed"
 msgstr "Codex 登录失败"
 
-#: src/admin-ui/client-setup.tsx:587
+#: src/admin-ui/client-setup.tsx:592
 msgid "Codex uses its own model catalog and chooses the model. Check that the selected model has a compatible relay route; every fallback route must support the protocol Codex sends."
 msgstr "Codex 使用自己的模型目录并选择模型。请确认所选模型有兼容的中继路由；每条回退路由都必须支持 Codex 发出的协议。"
 
@@ -750,7 +750,7 @@ msgstr "控制请求去向以及此账号可以处理的并发工作量。"
 msgid "Copied"
 msgstr "已复制"
 
-#: src/admin-ui/client-setup.tsx:718
+#: src/admin-ui/client-setup.tsx:723
 msgid "Copy"
 msgstr "复制"
 
@@ -844,7 +844,7 @@ msgstr "已声明"
 msgid "Declared metadata"
 msgstr "已声明元数据"
 
-#: src/admin-ui/client-setup.tsx:678
+#: src/admin-ui/client-setup.tsx:683
 msgid "DeepSeek Harness provider"
 msgstr "DeepSeek Harness 供应商"
 
@@ -1021,7 +1021,7 @@ msgstr "Gemini 端点基址"
 msgid "Gemini GenerateContent"
 msgstr "Gemini GenerateContent"
 
-#: src/admin-ui/client-setup.tsx:505
+#: src/admin-ui/client-setup.tsx:510
 msgid "Generate copy-paste configuration for local AI coding clients."
 msgstr "为本地 AI 编程客户端生成可复制粘贴的配置。"
 
@@ -1081,7 +1081,7 @@ msgstr "输入"
 msgid "Input modalities"
 msgstr "输入模态"
 
-#: src/admin-ui/client-setup.tsx:644
+#: src/admin-ui/client-setup.tsx:649
 msgid "Installs a global plugin and config that refresh the relay model catalog, with the generated list as a fallback. Back up your existing OpenCode config first."
 msgstr "安装全局插件和配置，用于刷新中继模型目录，并以生成的列表作为回退。请先备份现有的 OpenCode 配置。"
 
@@ -1229,11 +1229,11 @@ msgstr "中位数"
 msgid "Median after the first token; excludes TTFT. {0} measured successful attempts."
 msgstr "首 Token 之后的输出速度中位数，不含首 Token 等待时间。共 {0} 个成功计量样本。"
 
-#: src/admin-ui/client-setup.tsx:611
+#: src/admin-ui/client-setup.tsx:616
 msgid "Merge this TOML into ~/.codex/config.toml. It uses TT's dynamic catalog while the downloaded file keeps the Desktop picker populated."
 msgstr "将此 TOML 合并到 ~/.codex/config.toml。它使用 TT 的动态 catalog，同时通过下载的文件保持 Desktop 模型选择器可用。"
 
-#: src/admin-ui/client-setup.tsx:549
+#: src/admin-ui/client-setup.tsx:554
 msgid "Messages routed"
 msgstr "已路由 Messages"
 
@@ -1247,7 +1247,7 @@ msgstr "最低客户端"
 
 #: src/admin-ui/accounts.tsx:739
 #: src/admin-ui/analytics-panel.tsx:125
-#: src/admin-ui/client-setup.tsx:725
+#: src/admin-ui/client-setup.tsx:730
 #: src/admin-ui/logs.tsx:296
 #: src/admin-ui/models.tsx:144
 msgid "Model"
@@ -1325,9 +1325,9 @@ msgstr "永不"
 msgid "New baseline after incomplete metering"
 msgstr "计量异常后已自动建立新起点"
 
-#: src/admin-ui/client-setup.tsx:515
-msgid "Newly created keys are prefilled here once. Existing rows only show previews, so paste the original tokentoxication-* value before copying a setup block."
-msgstr "新创建的密钥只会在此预填一次。已有条目只显示预览，复制配置前请粘贴原始 tokentoxication-* 值。"
+#: src/admin-ui/client-setup.tsx:520
+msgid "Newly created keys are prefilled here once. Existing rows only show previews, so paste the full original key before copying a setup block."
+msgstr "新创建的密钥只会在此预填一次。已有条目只显示预览，复制配置前请粘贴完整的原始密钥。"
 
 #: src/admin-ui/analytics-panel.tsx:201
 msgid "Next"
@@ -1353,15 +1353,15 @@ msgstr "未分配后端"
 msgid "No catalog models"
 msgstr "没有目录模型"
 
-#: src/admin-ui/client-setup.tsx:556
+#: src/admin-ui/client-setup.tsx:561
 msgid "No catalog models yet"
 msgstr "还没有目录模型"
 
-#: src/admin-ui/client-setup.tsx:635
+#: src/admin-ui/client-setup.tsx:640
 msgid "No Claude Code routes"
 msgstr "没有 Claude Code 路由"
 
-#: src/admin-ui/client-setup.tsx:619
+#: src/admin-ui/client-setup.tsx:624
 msgid "No Codex routes"
 msgstr "没有 Codex 路由"
 
@@ -1384,7 +1384,7 @@ msgstr "无并发请求限制"
 msgid "No data"
 msgstr "无数据"
 
-#: src/admin-ui/client-setup.tsx:686
+#: src/admin-ui/client-setup.tsx:691
 msgid "No DeepSeek Harness routes"
 msgstr "没有 DeepSeek Harness 路由"
 
@@ -1405,11 +1405,11 @@ msgstr "无上限"
 msgid "No matching history"
 msgstr "没有匹配的历史记录"
 
-#: src/admin-ui/client-setup.tsx:651
+#: src/admin-ui/client-setup.tsx:656
 msgid "No opencode routes"
 msgstr "没有 opencode 路由"
 
-#: src/admin-ui/client-setup.tsx:670
+#: src/admin-ui/client-setup.tsx:675
 msgid "No Pi routes"
 msgstr "没有 Pi 路由"
 
@@ -1468,7 +1468,7 @@ msgstr "未暴露"
 msgid "Not found"
 msgstr "未找到"
 
-#: src/admin-ui/client-setup.tsx:725
+#: src/admin-ui/client-setup.tsx:730
 msgid "not set"
 msgstr "未设置"
 
@@ -1501,7 +1501,7 @@ msgstr "没有持久化分类信息的旧记录保留为未知。尝试开始前
 msgid "Open Codex verification page"
 msgstr "打开 Codex 验证页面"
 
-#: src/admin-ui/client-setup.tsx:543
+#: src/admin-ui/client-setup.tsx:548
 msgid "OpenAI base"
 msgstr "OpenAI 基址"
 
@@ -1513,7 +1513,7 @@ msgstr "OpenAI Chat"
 msgid "OpenAI-compatible only"
 msgstr "仅 OpenAI 兼容"
 
-#: src/admin-ui/client-setup.tsx:643
+#: src/admin-ui/client-setup.tsx:648
 msgid "opencode global config"
 msgstr "opencode 全局配置"
 
@@ -1602,7 +1602,7 @@ msgstr "性能"
 msgid "Permissions"
 msgstr "权限"
 
-#: src/admin-ui/client-setup.tsx:659
+#: src/admin-ui/client-setup.tsx:664
 msgid "Pi custom provider"
 msgstr "Pi 自定义供应商"
 
@@ -1614,7 +1614,7 @@ msgstr "套餐"
 msgid "Plan or window changed"
 msgstr "套餐或额度窗口变化"
 
-#: src/admin-ui/client-setup.tsx:628
+#: src/admin-ui/client-setup.tsx:633
 msgid "Points Claude Code at the Anthropic Messages namespace."
 msgstr "将 Claude Code 指向 Anthropic Messages 命名空间。"
 
@@ -1914,7 +1914,7 @@ msgstr "登记用于中继调度的上游凭证。"
 msgid "Relay analytics"
 msgstr "中继运行指标"
 
-#: src/admin-ui/client-setup.tsx:532
+#: src/admin-ui/client-setup.tsx:537
 msgid "Relay API key"
 msgstr "中继 API 密钥"
 
@@ -2001,7 +2001,7 @@ msgstr "重置额度"
 msgid "Reset credits"
 msgstr "重置额度"
 
-#: src/admin-ui/client-setup.tsx:548
+#: src/admin-ui/client-setup.tsx:553
 msgid "Responses routed"
 msgstr "已路由 Responses"
 
@@ -2021,11 +2021,11 @@ msgstr "Retry-After"
 msgid "Role"
 msgstr "角色"
 
-#: src/admin-ui/client-setup.tsx:584
+#: src/admin-ui/client-setup.tsx:589
 msgid "Routable Responses models"
 msgstr "可路由的 Responses 模型"
 
-#: src/admin-ui/client-setup.tsx:724
+#: src/admin-ui/client-setup.tsx:729
 msgid "Route"
 msgstr "路由"
 
@@ -2127,11 +2127,11 @@ msgstr "服务层级"
 msgid "Session affinity and route selections"
 msgstr "会话亲和与路由选择"
 
-#: src/admin-ui/client-setup.tsx:604
+#: src/admin-ui/client-setup.tsx:609
 msgid "Set the relay key and download the Desktop compatibility catalog before starting Codex."
 msgstr "启动 Codex 前设置中继密钥并下载 Desktop 兼容 catalog。"
 
-#: src/admin-ui/client-setup.tsx:679
+#: src/admin-ui/client-setup.tsx:684
 msgid "Set TOKEN_TOXICATION_API_KEY in the harness process environment, then merge these llm-pi-ai provider routes into ~/.dsh/settings.yaml. Keep existing keys; the harness applies changes on the next request."
 msgstr "在 harness 进程环境中设置 TOKEN_TOXICATION_API_KEY，然后将这些 llm-pi-ai 供应商路由合并到 ~/.dsh/settings.yaml。保留现有键；harness 会在下次请求时应用更改。"
 
@@ -2416,7 +2416,7 @@ msgstr "非缓存输入"
 msgid "Unclassified input"
 msgstr "未分类输入"
 
-#: src/admin-ui/client-setup.tsx:525
+#: src/admin-ui/client-setup.tsx:530
 msgid "Unexpected key prefix"
 msgstr "密钥前缀不符合预期"
 
@@ -2522,7 +2522,7 @@ msgstr "用量"
 msgid "Usage windows"
 msgstr "用量窗口"
 
-#: src/admin-ui/client-setup.tsx:512
+#: src/admin-ui/client-setup.tsx:517
 msgid "Use a relay API key secret"
 msgstr "使用中继 API 密钥密文"
 
@@ -2578,6 +2578,6 @@ msgstr "按有效输入 Token 加权，不是请求命中率的平均值。缺�
 msgid "Window"
 msgstr "窗口"
 
-#: src/admin-ui/client-setup.tsx:660
+#: src/admin-ui/client-setup.tsx:665
 msgid "Writes a fallback models.json file and a provider extension that refreshes the relay catalog. Back up existing Pi configuration first."
 msgstr "写入回退 models.json 文件和供应商扩展，用于刷新中继目录。请先备份现有的 Pi 配置。"

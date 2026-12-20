@@ -24,7 +24,7 @@ msgid "{0, plural, one {# route} other {# routes}}"
 msgstr "{0, plural, one {# route} other {# routes}}"
 
 #. placeholder {0}: piModels.length
-#: src/admin-ui/client-setup.tsx:662
+#: src/admin-ui/client-setup.tsx:667
 msgid "{0, plural, one {# routed model} other {# routed models}}"
 msgstr "{0, plural, one {# routed model} other {# routed models}}"
 
@@ -226,23 +226,23 @@ msgstr "Add Account"
 msgid "Add an account to make the relay schedulable."
 msgstr "Add an account to make the relay schedulable."
 
-#: src/admin-ui/client-setup.tsx:652
+#: src/admin-ui/client-setup.tsx:657
 msgid "Add an eligible OpenAI Chat or Responses route to generate an opencode config."
 msgstr "Add an eligible OpenAI Chat or Responses route to generate an opencode config."
 
-#: src/admin-ui/client-setup.tsx:687
+#: src/admin-ui/client-setup.tsx:692
 msgid "Add an eligible OpenAI Chat, OpenAI Responses, or Anthropic Messages route to generate a DeepSeek Harness config."
 msgstr "Add an eligible OpenAI Chat, OpenAI Responses, or Anthropic Messages route to generate a DeepSeek Harness config."
 
-#: src/admin-ui/client-setup.tsx:671
+#: src/admin-ui/client-setup.tsx:676
 msgid "Add an eligible OpenAI Responses route to generate a Pi provider config."
 msgstr "Add an eligible OpenAI Responses route to generate a Pi provider config."
 
-#: src/admin-ui/client-setup.tsx:636
+#: src/admin-ui/client-setup.tsx:641
 msgid "Add an enabled Anthropic Messages route to configure Claude Code."
 msgstr "Add an enabled Anthropic Messages route to configure Claude Code."
 
-#: src/admin-ui/client-setup.tsx:620
+#: src/admin-ui/client-setup.tsx:625
 msgid "Add an enabled OpenAI Responses route to configure Codex."
 msgstr "Add an enabled OpenAI Responses route to configure Codex."
 
@@ -250,7 +250,7 @@ msgstr "Add an enabled OpenAI Responses route to configure Codex."
 msgid "Add catalog model"
 msgstr "Add catalog model"
 
-#: src/admin-ui/client-setup.tsx:559
+#: src/admin-ui/client-setup.tsx:564
 msgid "Add exact model names in Model Catalog, then bind them to provider routes. Client setup will populate from that catalog."
 msgstr "Add exact model names in Model Catalog, then bind them to provider routes. Client setup will populate from that catalog."
 
@@ -343,7 +343,7 @@ msgstr "Allowed"
 msgid "Analytics unavailable"
 msgstr "Analytics unavailable"
 
-#: src/admin-ui/client-setup.tsx:544
+#: src/admin-ui/client-setup.tsx:549
 msgid "Anthropic base"
 msgstr "Anthropic base"
 
@@ -559,11 +559,11 @@ msgstr "Catalog Model bindings that use this Provider Account."
 msgid "Catalog Model not found"
 msgstr "Catalog Model not found"
 
-#: src/admin-ui/client-setup.tsx:546
+#: src/admin-ui/client-setup.tsx:551
 msgid "Catalog models"
 msgstr "Catalog models"
 
-#: src/admin-ui/client-setup.tsx:547
+#: src/admin-ui/client-setup.tsx:552
 msgid "Chat routed"
 msgstr "Chat routed"
 
@@ -571,20 +571,20 @@ msgstr "Chat routed"
 msgid "Choose how the relay obtains and sends the upstream credential."
 msgstr "Choose how the relay obtains and sends the upstream credential."
 
-#: src/admin-ui/client-setup.tsx:630
+#: src/admin-ui/client-setup.tsx:635
 msgid "Chosen in Claude Code"
 msgstr "Chosen in Claude Code"
 
-#: src/admin-ui/client-setup.tsx:606
-#: src/admin-ui/client-setup.tsx:613
+#: src/admin-ui/client-setup.tsx:611
+#: src/admin-ui/client-setup.tsx:618
 msgid "Chosen in Codex"
 msgstr "Chosen in Codex"
 
-#: src/admin-ui/client-setup.tsx:681
+#: src/admin-ui/client-setup.tsx:686
 msgid "Chosen in DeepSeek Harness"
 msgstr "Chosen in DeepSeek Harness"
 
-#: src/admin-ui/client-setup.tsx:646
+#: src/admin-ui/client-setup.tsx:651
 msgid "Chosen in opencode"
 msgstr "Chosen in opencode"
 
@@ -592,7 +592,7 @@ msgstr "Chosen in opencode"
 msgid "Classification"
 msgstr "Classification"
 
-#: src/admin-ui/client-setup.tsx:627
+#: src/admin-ui/client-setup.tsx:632
 msgid "Claude Code environment"
 msgstr "Claude Code environment"
 
@@ -616,16 +616,16 @@ msgstr "Client credentials, limits, and service permissions."
 msgid "Client key"
 msgstr "Client key"
 
-#: src/admin-ui/client-setup.tsx:528
-msgid "Client keys should start with tokentoxication-."
-msgstr "Client keys should start with tokentoxication-."
+#: src/admin-ui/client-setup.tsx:533
+msgid "Client keys should start with {apiKeyPrefix}."
+msgstr "Client keys should start with {apiKeyPrefix}."
 
 #: src/App.tsx:508
 msgid "Client setup"
 msgstr "Client setup"
 
 #: src/admin-routes.tsx:17
-#: src/admin-ui/client-setup.tsx:502
+#: src/admin-ui/client-setup.tsx:507
 msgid "Client Setup"
 msgstr "Client Setup"
 
@@ -656,11 +656,11 @@ msgstr "Codex device login"
 msgid "Codex device login expired"
 msgstr "Codex device login expired"
 
-#: src/admin-ui/client-setup.tsx:603
+#: src/admin-ui/client-setup.tsx:608
 msgid "Codex environment"
 msgstr "Codex environment"
 
-#: src/admin-ui/client-setup.tsx:610
+#: src/admin-ui/client-setup.tsx:615
 msgid "Codex provider configuration"
 msgstr "Codex provider configuration"
 
@@ -677,7 +677,7 @@ msgstr "Codex Responses"
 msgid "Codex sign-in failed"
 msgstr "Codex sign-in failed"
 
-#: src/admin-ui/client-setup.tsx:587
+#: src/admin-ui/client-setup.tsx:592
 msgid "Codex uses its own model catalog and chooses the model. Check that the selected model has a compatible relay route; every fallback route must support the protocol Codex sends."
 msgstr "Codex uses its own model catalog and chooses the model. Check that the selected model has a compatible relay route; every fallback route must support the protocol Codex sends."
 
@@ -750,7 +750,7 @@ msgstr "Control where requests go and how much work this account can run."
 msgid "Copied"
 msgstr "Copied"
 
-#: src/admin-ui/client-setup.tsx:718
+#: src/admin-ui/client-setup.tsx:723
 msgid "Copy"
 msgstr "Copy"
 
@@ -844,7 +844,7 @@ msgstr "declared"
 msgid "Declared metadata"
 msgstr "Declared metadata"
 
-#: src/admin-ui/client-setup.tsx:678
+#: src/admin-ui/client-setup.tsx:683
 msgid "DeepSeek Harness provider"
 msgstr "DeepSeek Harness provider"
 
@@ -1021,7 +1021,7 @@ msgstr "Gemini endpoint base"
 msgid "Gemini GenerateContent"
 msgstr "Gemini GenerateContent"
 
-#: src/admin-ui/client-setup.tsx:505
+#: src/admin-ui/client-setup.tsx:510
 msgid "Generate copy-paste configuration for local AI coding clients."
 msgstr "Generate copy-paste configuration for local AI coding clients."
 
@@ -1081,7 +1081,7 @@ msgstr "Input"
 msgid "Input modalities"
 msgstr "Input modalities"
 
-#: src/admin-ui/client-setup.tsx:644
+#: src/admin-ui/client-setup.tsx:649
 msgid "Installs a global plugin and config that refresh the relay model catalog, with the generated list as a fallback. Back up your existing OpenCode config first."
 msgstr "Installs a global plugin and config that refresh the relay model catalog, with the generated list as a fallback. Back up your existing OpenCode config first."
 
@@ -1229,11 +1229,11 @@ msgstr "Median"
 msgid "Median after the first token; excludes TTFT. {0} measured successful attempts."
 msgstr "Median after the first token; excludes TTFT. {0} measured successful attempts."
 
-#: src/admin-ui/client-setup.tsx:611
+#: src/admin-ui/client-setup.tsx:616
 msgid "Merge this TOML into ~/.codex/config.toml. It uses TT's dynamic catalog while the downloaded file keeps the Desktop picker populated."
 msgstr "Merge this TOML into ~/.codex/config.toml. It uses TT's dynamic catalog while the downloaded file keeps the Desktop picker populated."
 
-#: src/admin-ui/client-setup.tsx:549
+#: src/admin-ui/client-setup.tsx:554
 msgid "Messages routed"
 msgstr "Messages routed"
 
@@ -1247,7 +1247,7 @@ msgstr "Min client"
 
 #: src/admin-ui/accounts.tsx:739
 #: src/admin-ui/analytics-panel.tsx:125
-#: src/admin-ui/client-setup.tsx:725
+#: src/admin-ui/client-setup.tsx:730
 #: src/admin-ui/logs.tsx:296
 #: src/admin-ui/models.tsx:144
 msgid "Model"
@@ -1325,9 +1325,9 @@ msgstr "Never"
 msgid "New baseline after incomplete metering"
 msgstr "New baseline after incomplete metering"
 
-#: src/admin-ui/client-setup.tsx:515
-msgid "Newly created keys are prefilled here once. Existing rows only show previews, so paste the original tokentoxication-* value before copying a setup block."
-msgstr "Newly created keys are prefilled here once. Existing rows only show previews, so paste the original tokentoxication-* value before copying a setup block."
+#: src/admin-ui/client-setup.tsx:520
+msgid "Newly created keys are prefilled here once. Existing rows only show previews, so paste the full original key before copying a setup block."
+msgstr "Newly created keys are prefilled here once. Existing rows only show previews, so paste the full original key before copying a setup block."
 
 #: src/admin-ui/analytics-panel.tsx:201
 msgid "Next"
@@ -1353,15 +1353,15 @@ msgstr "No backend assigned"
 msgid "No catalog models"
 msgstr "No catalog models"
 
-#: src/admin-ui/client-setup.tsx:556
+#: src/admin-ui/client-setup.tsx:561
 msgid "No catalog models yet"
 msgstr "No catalog models yet"
 
-#: src/admin-ui/client-setup.tsx:635
+#: src/admin-ui/client-setup.tsx:640
 msgid "No Claude Code routes"
 msgstr "No Claude Code routes"
 
-#: src/admin-ui/client-setup.tsx:619
+#: src/admin-ui/client-setup.tsx:624
 msgid "No Codex routes"
 msgstr "No Codex routes"
 
@@ -1384,7 +1384,7 @@ msgstr "No concurrent requests"
 msgid "No data"
 msgstr "No data"
 
-#: src/admin-ui/client-setup.tsx:686
+#: src/admin-ui/client-setup.tsx:691
 msgid "No DeepSeek Harness routes"
 msgstr "No DeepSeek Harness routes"
 
@@ -1405,11 +1405,11 @@ msgstr "No limit"
 msgid "No matching history"
 msgstr "No matching history"
 
-#: src/admin-ui/client-setup.tsx:651
+#: src/admin-ui/client-setup.tsx:656
 msgid "No opencode routes"
 msgstr "No opencode routes"
 
-#: src/admin-ui/client-setup.tsx:670
+#: src/admin-ui/client-setup.tsx:675
 msgid "No Pi routes"
 msgstr "No Pi routes"
 
@@ -1468,7 +1468,7 @@ msgstr "not exposed"
 msgid "Not found"
 msgstr "Not found"
 
-#: src/admin-ui/client-setup.tsx:725
+#: src/admin-ui/client-setup.tsx:730
 msgid "not set"
 msgstr "not set"
 
@@ -1501,7 +1501,7 @@ msgstr "Old records without persisted metadata remain unknown. Routing rejection
 msgid "Open Codex verification page"
 msgstr "Open Codex verification page"
 
-#: src/admin-ui/client-setup.tsx:543
+#: src/admin-ui/client-setup.tsx:548
 msgid "OpenAI base"
 msgstr "OpenAI base"
 
@@ -1513,7 +1513,7 @@ msgstr "OpenAI Chat"
 msgid "OpenAI-compatible only"
 msgstr "OpenAI-compatible only"
 
-#: src/admin-ui/client-setup.tsx:643
+#: src/admin-ui/client-setup.tsx:648
 msgid "opencode global config"
 msgstr "opencode global config"
 
@@ -1602,7 +1602,7 @@ msgstr "Performance"
 msgid "Permissions"
 msgstr "Permissions"
 
-#: src/admin-ui/client-setup.tsx:659
+#: src/admin-ui/client-setup.tsx:664
 msgid "Pi custom provider"
 msgstr "Pi custom provider"
 
@@ -1614,7 +1614,7 @@ msgstr "Plan"
 msgid "Plan or window changed"
 msgstr "Plan or window changed"
 
-#: src/admin-ui/client-setup.tsx:628
+#: src/admin-ui/client-setup.tsx:633
 msgid "Points Claude Code at the Anthropic Messages namespace."
 msgstr "Points Claude Code at the Anthropic Messages namespace."
 
@@ -1914,7 +1914,7 @@ msgstr "Register an upstream credential for relay scheduling."
 msgid "Relay analytics"
 msgstr "Relay analytics"
 
-#: src/admin-ui/client-setup.tsx:532
+#: src/admin-ui/client-setup.tsx:537
 msgid "Relay API key"
 msgstr "Relay API key"
 
@@ -2001,7 +2001,7 @@ msgstr "Reset credit"
 msgid "Reset credits"
 msgstr "Reset credits"
 
-#: src/admin-ui/client-setup.tsx:548
+#: src/admin-ui/client-setup.tsx:553
 msgid "Responses routed"
 msgstr "Responses routed"
 
@@ -2021,11 +2021,11 @@ msgstr "Retry-After"
 msgid "Role"
 msgstr "Role"
 
-#: src/admin-ui/client-setup.tsx:584
+#: src/admin-ui/client-setup.tsx:589
 msgid "Routable Responses models"
 msgstr "Routable Responses models"
 
-#: src/admin-ui/client-setup.tsx:724
+#: src/admin-ui/client-setup.tsx:729
 msgid "Route"
 msgstr "Route"
 
@@ -2127,11 +2127,11 @@ msgstr "Service tiers"
 msgid "Session affinity and route selections"
 msgstr "Session affinity and route selections"
 
-#: src/admin-ui/client-setup.tsx:604
+#: src/admin-ui/client-setup.tsx:609
 msgid "Set the relay key and download the Desktop compatibility catalog before starting Codex."
 msgstr "Set the relay key and download the Desktop compatibility catalog before starting Codex."
 
-#: src/admin-ui/client-setup.tsx:679
+#: src/admin-ui/client-setup.tsx:684
 msgid "Set TOKEN_TOXICATION_API_KEY in the harness process environment, then merge these llm-pi-ai provider routes into ~/.dsh/settings.yaml. Keep existing keys; the harness applies changes on the next request."
 msgstr "Set TOKEN_TOXICATION_API_KEY in the harness process environment, then merge these llm-pi-ai provider routes into ~/.dsh/settings.yaml. Keep existing keys; the harness applies changes on the next request."
 
@@ -2416,7 +2416,7 @@ msgstr "Uncached input"
 msgid "Unclassified input"
 msgstr "Unclassified input"
 
-#: src/admin-ui/client-setup.tsx:525
+#: src/admin-ui/client-setup.tsx:530
 msgid "Unexpected key prefix"
 msgstr "Unexpected key prefix"
 
@@ -2522,7 +2522,7 @@ msgstr "Usage"
 msgid "Usage windows"
 msgstr "Usage windows"
 
-#: src/admin-ui/client-setup.tsx:512
+#: src/admin-ui/client-setup.tsx:517
 msgid "Use a relay API key secret"
 msgstr "Use a relay API key secret"
 
@@ -2578,6 +2578,6 @@ msgstr "Weighted by valid input tokens, not an average of request percentages. M
 msgid "Window"
 msgstr "Window"
 
-#: src/admin-ui/client-setup.tsx:660
+#: src/admin-ui/client-setup.tsx:665
 msgid "Writes a fallback models.json file and a provider extension that refreshes the relay catalog. Back up existing Pi configuration first."
 msgstr "Writes a fallback models.json file and a provider extension that refreshes the relay catalog. Back up existing Pi configuration first."
