@@ -3,6 +3,7 @@ import { ClipboardCopyIcon, DatabaseIcon, KeyRoundIcon } from "lucide-react";
 import { plural, t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 
+import { useApiKeyPrefix } from "./api-key-prefix";
 import { dshModelCapabilities } from "./dsh-model-capabilities";
 import {
   catalogModelIds,
@@ -454,6 +455,7 @@ export function ClientSetupView({
     () => (typeof window === "undefined" ? "http://127.0.0.1:3000" : window.location.origin),
     [],
   );
+  const apiKeyPrefix = useApiKeyPrefix();
   const catalogModels = useMemo(() => catalogModelIds(models), [models]);
   const codexModels = useMemo(
     () => codexModelOptions(models, routableModels),
@@ -489,10 +491,13 @@ export function ClientSetupView({
         piModels,
         dshModels,
         instanceName,
+        apiKeyPrefix,
       }),
-    [apiKey, serviceOrigin, opencodeModels, piModels, dshModels, instanceName],
+    [apiKey, serviceOrigin, opencodeModels, piModels, dshModels, instanceName, apiKeyPrefix],
   );
-  const keyLooksValid = apiKey.trim() === "" || apiKey.trim().startsWith("tokentoxication-");
+  // Only warn once the configured prefix is known; an empty prefix accepts any key.
+  const keyLooksValid =
+    !apiKeyPrefix || apiKey.trim() === "" || apiKey.trim().startsWith(apiKeyPrefix);
 
   return (
     <div className="flex flex-col gap-5">
@@ -514,7 +519,7 @@ export function ClientSetupView({
             <AlertDescription>
               <Trans>
                 Newly created keys are prefilled here once. Existing rows only show previews, so
-                paste the original tokentoxication-* value before copying a setup block.
+                paste the full original key before copying a setup block.
               </Trans>
             </AlertDescription>
           </Alert>
@@ -525,7 +530,7 @@ export function ClientSetupView({
                 <Trans>Unexpected key prefix</Trans>
               </AlertTitle>
               <AlertDescription>
-                <Trans>Client keys should start with tokentoxication-.</Trans>
+                <Trans>Client keys should start with {apiKeyPrefix}.</Trans>
               </AlertDescription>
             </Alert>
           ) : null}
@@ -535,7 +540,7 @@ export function ClientSetupView({
               type="password"
               value={apiKey}
               onChange={(event) => setApiKey(event.target.value)}
-              placeholder="tokentoxication-..."
+              placeholder={apiKeyPrefix ? `${apiKeyPrefix}...` : undefined}
               autoComplete="off"
             />
           </Field>
@@ -739,6 +744,7 @@ export function buildClientSetupSnippets({
   piModels,
   dshModels,
   instanceName,
+  apiKeyPrefix,
 }: {
   apiKey: string;
   serviceOrigin: string;
@@ -746,11 +752,12 @@ export function buildClientSetupSnippets({
   piModels: ClientModelOption[];
   dshModels: DshModelOption[];
   instanceName?: string;
+  apiKeyPrefix?: string;
 }) {
   const names = clientSetupNames(instanceName);
   const { providerId, displayName, apiKeyEnv } = names;
   const origin = serviceOrigin.replace(/\/+$/, "");
-  const relayApiKey = apiKey.trim() || "tokentoxication-REPLACE_ME";
+  const relayApiKey = apiKey.trim() || `${apiKeyPrefix ?? ""}REPLACE_ME`;
   const openaiBaseUrl = `${origin}/openai/v1`;
   const anthropicBaseUrl = `${origin}/anthropic`;
   const opencodeCatalogPlugin = opencodeCatalogPluginSource(openaiBaseUrl, opencodeModels, names);

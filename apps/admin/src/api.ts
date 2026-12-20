@@ -22,6 +22,7 @@ import type {
   ProviderPreset,
   RequestLog,
   RoutableModelCatalogEntry,
+  ServerInfoResponse,
   UpdateApiKeyRequest,
   UpdateModelCatalogEntryRequest,
   UpdateProviderAccountRequest,
@@ -115,6 +116,11 @@ export const api = {
 
   async logout() {
     await callApi(adminApi.adminLogout());
+  },
+
+  async serverInfo(): Promise<ServerInfoResponse> {
+    const response = await callApi(adminApi.adminServerInfo());
+    return unwrapResult(response);
   },
 
   async dashboard(): Promise<Dashboard> {

@@ -257,6 +257,14 @@ pub struct AdminUser {
     pub username: String,
 }
 
+/// Non-secret server settings the admin console reads after sign-in.
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ServerInfoResponse {
+    /// Prefix every relay API key starts with (`TT_API_KEY_PREFIX`); may be empty.
+    pub api_key_prefix: String,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct ApiKeyListResponse {

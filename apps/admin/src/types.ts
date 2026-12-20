@@ -46,6 +46,7 @@ export type {
   RequestLog,
   RequestTrend,
   RoutableModelCatalogEntry,
+  ServerInfoResponse,
   UpdateApiKeyRequest,
   UpdateModelCatalogEntryRequest,
   UpdateProviderAccountRequest,

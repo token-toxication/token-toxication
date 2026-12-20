@@ -26,7 +26,7 @@ use crate::models::{
     ProviderPresetListResponse, RequestLog, RequestLogListResponse, RequestOutcomeMetric,
     RequestSummary, RequestTrend, RequestTrendBucket, ResponsesRequestMetadata,
     RoutableModelCatalogEntry, RoutableModelCatalogListResponse, RouteSelectionMetric,
-    SessionAffinityMetric, UpdateApiKeyRequest, UpdateModelCatalogEntryRequest,
+    ServerInfoResponse, SessionAffinityMetric, UpdateApiKeyRequest, UpdateModelCatalogEntryRequest,
     UpdateProviderAccountRequest, UpdateProviderModelRouteRequest, UsageSummary,
 };
 
@@ -45,6 +45,7 @@ use crate::models::{
         admin_logout,
         admin_me,
         admin_dashboard,
+        admin_server_info,
         admin_analytics,
         admin_analytics_options,
         list_api_keys,
@@ -127,6 +128,7 @@ use crate::models::{
         GeminiModel,
         GeminiModelListResponse,
         HealthResponse,
+        ServerInfoResponse,
         LoginRequest,
         LoginResponse,
         MetricsResponse,
@@ -235,6 +237,17 @@ pub fn admin_me() {}
     ),
 )]
 pub fn admin_dashboard() {}
+
+#[utoipa::path(
+    get,
+    path = "/admin/api/server-info",
+    tag = "Admin",
+    responses(
+        (status = 200, description = "Non-secret server settings for the admin console", body = ServerInfoResponse),
+        (status = 401, description = "Missing or invalid session", body = ErrorResponse),
+    ),
+)]
+pub fn admin_server_info() {}
 
 #[utoipa::path(get, path = "/admin/api/analytics", tag = "Admin",
     params(AnalyticsQuery),
