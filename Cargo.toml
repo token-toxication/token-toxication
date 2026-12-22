@@ -10,7 +10,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/adamcavendish/token-toxication"
 
 [workspace.dependencies]
-aioduct = { version = "0.2.5", features = ["tokio", "rustls", "rustls-ring"] }
+aioduct = { version = "0.2.7", features = ["tokio", "rustls", "rustls-ring"] }
 axum = { version = "0.8", features = ["macros", "ws"] }
 axum-server = { version = "0.8", default-features = false, features = ["tls-rustls-no-provider"] }
 base64 = "0.22"

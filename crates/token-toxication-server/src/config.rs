@@ -113,6 +113,18 @@ pub struct Config {
     #[arg(long, env = "TT_RELAY_STREAM_MAX_DURATION_SECS", default_value_t = 900)]
     pub relay_stream_max_duration_secs: u64,
 
+    /// Deadline for one upstream TCP and TLS connection attempt.
+    #[arg(long, env = "TT_UPSTREAM_CONNECT_TIMEOUT_SECS", default_value_t = 10)]
+    pub upstream_connect_timeout_secs: u64,
+
+    /// Maximum age of a pooled upstream connection before a fresh connection is dialed.
+    #[arg(
+        long,
+        env = "TT_UPSTREAM_CONNECTION_MAX_LIFETIME_SECS",
+        default_value_t = 300
+    )]
+    pub upstream_connection_max_lifetime_secs: u64,
+
     #[arg(long, env = "TT_ADMIN_USERNAME", default_value = "admin")]
     pub admin_username: String,
 
@@ -163,6 +175,7 @@ impl Config {
             return Err(ConfigError::ZeroHttpHeaderTimeout);
         }
         self.validate_relay_timeouts()?;
+        self.validate_upstream_timeouts()?;
         match self.https_mode {
             HttpsMode::Off => Ok(HttpsConfig::Off),
             HttpsMode::CertFiles => {
@@ -241,6 +254,24 @@ impl Config {
         Duration::from_secs(self.relay_stream_max_duration_secs)
     }
 
+    pub fn upstream_connect_timeout(&self) -> Duration {
+        Duration::from_secs(self.upstream_connect_timeout_secs)
+    }
+
+    pub fn upstream_connection_max_lifetime(&self) -> Duration {
+        Duration::from_secs(self.upstream_connection_max_lifetime_secs)
+    }
+
+    fn validate_upstream_timeouts(&self) -> Result<(), ConfigError> {
+        if self.upstream_connect_timeout_secs == 0 {
+            return Err(ConfigError::ZeroUpstreamConnectTimeout);
+        }
+        if self.upstream_connection_max_lifetime_secs == 0 {
+            return Err(ConfigError::ZeroUpstreamConnectionMaxLifetime);
+        }
+        Ok(())
+    }
+
     fn validate_relay_timeouts(&self) -> Result<(), ConfigError> {
         if self.relay_stream_idle_timeout_secs == 0 {
             return Err(ConfigError::ZeroRelayStreamIdleTimeout);
@@ -316,6 +347,8 @@ mod tests {
             http_header_timeout_secs: 60,
             relay_stream_idle_timeout_secs: 1_800,
             relay_stream_max_duration_secs: 900,
+            upstream_connect_timeout_secs: 10,
+            upstream_connection_max_lifetime_secs: 300,
             admin_username: "admin".to_string(),
             admin_password: "change-this-password".to_string(),
             api_key_prefix: "tokentoxication-".to_string(),
@@ -410,6 +443,57 @@ mod tests {
         assert!(matches!(
             config.validate(),
             Err(ConfigError::ZeroRelayStreamMaxDuration)
+        ));
+    }
+
+    #[test]
+    fn upstream_timeouts_are_configurable_with_connection_guarding_defaults() {
+        let command = TestCli::command();
+        let connect = command
+            .get_arguments()
+            .find(|argument| argument.get_id() == "upstream_connect_timeout_secs")
+            .expect("the upstream connect deadline must be configurable");
+        assert_eq!(connect.get_default_values(), &["10"]);
+        let lifetime = command
+            .get_arguments()
+            .find(|argument| argument.get_id() == "upstream_connection_max_lifetime_secs")
+            .expect("the pooled connection lifetime must be configurable");
+        assert_eq!(lifetime.get_default_values(), &["300"]);
+
+        let config = TestCli::try_parse_from([
+            "server",
+            "--upstream-connect-timeout-secs",
+            "4",
+            "--upstream-connection-max-lifetime-secs",
+            "45",
+        ])
+        .unwrap()
+        .config;
+        assert_eq!(
+            config.upstream_connect_timeout(),
+            std::time::Duration::from_secs(4)
+        );
+        assert_eq!(
+            config.upstream_connection_max_lifetime(),
+            std::time::Duration::from_secs(45)
+        );
+        assert!(config.validate().is_ok());
+    }
+
+    #[test]
+    fn upstream_timeouts_must_be_positive() {
+        let mut config = test_config();
+        config.upstream_connect_timeout_secs = 0;
+        assert!(matches!(
+            config.validate(),
+            Err(ConfigError::ZeroUpstreamConnectTimeout)
+        ));
+
+        let mut config = test_config();
+        config.upstream_connection_max_lifetime_secs = 0;
+        assert!(matches!(
+            config.validate(),
+            Err(ConfigError::ZeroUpstreamConnectionMaxLifetime)
         ));
     }
 }

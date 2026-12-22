@@ -13,9 +13,9 @@ dependencies = [
 
 [[package]]
 name = "aioduct"
-version = "0.2.5"
+version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d260c7e4213f53f190513fa9c0aac0003d2da8c755fe4a4a3c5d088f866d8e66"
+checksum = "9876bd50265f429eff7c1a77519218afa65e0e05a7f0d83266836bcba3334a13"
 dependencies = [
  "base64",
  "bytes",

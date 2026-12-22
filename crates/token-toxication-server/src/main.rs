@@ -49,6 +49,8 @@ async fn run_server(config: Config) -> Result<(), MainError> {
     config.warn_if_default_admin_password();
     let relay_stream_idle_timeout = config.relay_stream_idle_timeout();
     let relay_stream_max_duration = config.relay_stream_max_duration();
+    let upstream_connect_timeout = config.upstream_connect_timeout();
+    let upstream_connection_max_lifetime = config.upstream_connection_max_lifetime();
     let config = Arc::new(config);
     let db = Db::open(&config.database_path)
         .await
@@ -60,6 +62,8 @@ async fn run_server(config: Config) -> Result<(), MainError> {
         "token-toxication/0.1",
         Duration::from_secs(300),
         relay_stream_idle_timeout,
+        upstream_connect_timeout,
+        upstream_connection_max_lifetime,
         false,
     )
     .map_err(|source| MainError::BuildHttpClient { source })?;
@@ -67,13 +71,18 @@ async fn run_server(config: Config) -> Result<(), MainError> {
         "token-toxication/0.1",
         Duration::from_secs(300),
         relay_stream_idle_timeout,
+        upstream_connect_timeout,
+        upstream_connection_max_lifetime,
         true,
     )
     .map_err(|source| MainError::BuildHttpClient { source })?;
     let shutdown = server::ShutdownSignal::new();
-    let websocket_http =
-        token_toxication_server::websocket_transport::build_client(relay_stream_idle_timeout)
-            .map_err(|source| MainError::BuildHttpClient { source })?;
+    let websocket_http = token_toxication_server::websocket_transport::build_client(
+        relay_stream_idle_timeout,
+        upstream_connect_timeout,
+        upstream_connection_max_lifetime,
+    )
+    .map_err(|source| MainError::BuildHttpClient { source })?;
 
     // Prime the latest Codex client version before serving traffic so the first
     // catalog request does not pay a registry round trip.
@@ -125,6 +134,8 @@ fn build_http_client(
     user_agent: &str,
     timeout: Duration,
     read_timeout: Duration,
+    connect_timeout: Duration,
+    connection_max_lifetime: Duration,
     http1_only: bool,
 ) -> Result<aioduct::TokioClient, aioduct::Error> {
     let mut tls = aioduct::tls::RustlsConnector::with_webpki_roots();
@@ -136,6 +147,8 @@ fn build_http_client(
         .user_agent(user_agent)
         .timeout(timeout)
         .read_timeout(read_timeout)
+        .connect_timeout(connect_timeout)
+        .pool_max_lifetime(connection_max_lifetime)
         .build()
 }
 
@@ -156,4 +169,76 @@ fn generate_openapi(output: PathBuf) -> Result<(), MainError> {
     })?;
     println!("wrote {}", output.display());
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    };
+
+    use tokio::{
+        io::{AsyncReadExt, AsyncWriteExt},
+        net::TcpListener,
+    };
+
+    use super::*;
+
+    #[tokio::test]
+    async fn pooled_upstream_connection_is_replaced_after_its_maximum_lifetime() {
+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let addr = listener.local_addr().unwrap();
+        let accepted = Arc::new(AtomicUsize::new(0));
+        let server_accepted = Arc::clone(&accepted);
+        let server = tokio::spawn(async move {
+            loop {
+                let (mut socket, _) = listener.accept().await.unwrap();
+                server_accepted.fetch_add(1, Ordering::SeqCst);
+                tokio::spawn(async move {
+                    loop {
+                        let mut request = Vec::new();
+                        loop {
+                            let mut chunk = [0_u8; 1024];
+                            let read = socket.read(&mut chunk).await.unwrap();
+                            if read == 0 {
+                                return;
+                            }
+                            request.extend_from_slice(&chunk[..read]);
+                            if request.windows(4).any(|window| window == b"\r\n\r\n") {
+                                break;
+                            }
+                        }
+                        socket
+                            .write_all(
+                                b"HTTP/1.1 200 OK\r\ncontent-length: 2\r\nconnection: keep-alive\r\n\r\nok",
+                            )
+                            .await
+                            .unwrap();
+                    }
+                });
+            }
+        });
+        let client = build_http_client(
+            "token-toxication-test",
+            Duration::from_secs(2),
+            Duration::from_secs(2),
+            Duration::from_secs(1),
+            Duration::from_millis(100),
+            true,
+        )
+        .unwrap();
+        let url = format!("http://{addr}/");
+
+        let response = client.get(&url).unwrap().send().await.unwrap();
+        assert_eq!(response.status().as_u16(), 200);
+        assert_eq!(response.bytes().await.unwrap().as_ref(), b"ok");
+        tokio::time::sleep(Duration::from_millis(250)).await;
+        let response = client.get(&url).unwrap().send().await.unwrap();
+        assert_eq!(response.status().as_u16(), 200);
+        assert_eq!(response.bytes().await.unwrap().as_ref(), b"ok");
+
+        assert_eq!(accepted.load(Ordering::SeqCst), 2);
+        server.abort();
+    }
 }

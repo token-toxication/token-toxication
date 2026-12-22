@@ -148,6 +148,8 @@ Every server option is available as a command-line flag and, where listed, an en
 | `TT_HTTP_HEADER_TIMEOUT_SECS` | `60` | HTTP/1 header and between-request idle deadline; must be positive |
 | `TT_RELAY_STREAM_IDLE_TIMEOUT_SECS` | `1800` | Maximum gap between upstream streaming response chunks |
 | `TT_RELAY_STREAM_MAX_DURATION_SECS` | `900` | Maximum lifetime of one relay stream |
+| `TT_UPSTREAM_CONNECT_TIMEOUT_SECS` | `10` | Deadline for one upstream TCP and TLS connection attempt; must be positive |
+| `TT_UPSTREAM_CONNECTION_MAX_LIFETIME_SECS` | `300` | Maximum age of a pooled upstream connection before a fresh connection is dialed; must be positive |
 | `TT_ADMIN_USERNAME` | `admin` | Admin login username |
 | `TT_ADMIN_PASSWORD` | `change-this-password` | Admin login password; change before deployment |
 | `TT_API_KEY_PREFIX` | `tokentoxication-` | Prefix for generated relay keys |
@@ -168,6 +170,23 @@ Waits before protocol selection, including completely silent HTTP connections,
 are outside this setting. TLS handshake limits, HTTP/2 settings, and existing
 request-level metrics and logs are unchanged. No FD monitoring or custom
 connection-reclamation mechanism is added.
+
+### Upstream connection timeouts
+
+`--upstream-connect-timeout-secs` / `TT_UPSTREAM_CONNECT_TIMEOUT_SECS` bounds
+each fresh TCP and TLS connection attempt to an upstream provider. It is a
+connection deadline, not a request execution limit: streamed responses keep
+using the existing idle and maximum-duration settings after headers arrive.
+
+`--upstream-connection-max-lifetime-secs` /
+`TT_UPSTREAM_CONNECTION_MAX_LIFETIME_SECS` caps how long a pooled upstream
+connection may be reused. After that age a new request dials a fresh
+connection using the current DNS answer. This prevents one connection to a
+dead endpoint from pinning every later request to that endpoint.
+
+Both deadlines apply to the shared relay HTTP clients and the WebSocket
+upgrade client. They do not change listener settings, routing policy, or
+request-level retry budgets.
 
 ### TLS modes
 

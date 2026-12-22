@@ -98,7 +98,12 @@ async fn validates_upgrade_and_preserves_buffered_frames() {
                 }
             }
         });
-        let client = build_client(Duration::from_secs(2)).unwrap();
+        let client = build_client(
+            Duration::from_secs(2),
+            Duration::from_secs(1),
+            Duration::from_secs(60),
+        )
+        .unwrap();
         let result = timeout(
             Duration::from_secs(3),
             connect(&client, &endpoint, HeaderMap::new()),
@@ -182,7 +187,12 @@ async fn tls_upgrade_verifies_certificates_and_transfers_frames() {
             .serve(app.into_make_service()),
     );
     let endpoint = format!("https://localhost:{port}/responses");
-    let untrusted = build_client(Duration::from_secs(3)).unwrap();
+    let untrusted = build_client(
+        Duration::from_secs(3),
+        Duration::from_secs(1),
+        Duration::from_secs(60),
+    )
+    .unwrap();
     assert!(matches!(
         connect(&untrusted, &endpoint, HeaderMap::new()).await,
         Err(ConnectError::Transport)
@@ -191,7 +201,13 @@ async fn tls_upgrade_verifies_certificates_and_transfers_frames() {
         aioduct::tls::RustlsConnector::with_extra_roots(&[aioduct::tls::Certificate::from_der(
             cert.der().to_vec(),
         )]);
-    let trusted = build_with_tls(Duration::from_secs(3), tls).unwrap();
+    let trusted = build_with_tls(
+        Duration::from_secs(3),
+        Duration::from_secs(1),
+        Duration::from_secs(60),
+        tls,
+    )
+    .unwrap();
     let mut socket = connect(&trusted, &endpoint, HeaderMap::new())
         .await
         .unwrap();
@@ -236,7 +252,12 @@ async fn cancelling_stalled_upgrade_releases_connection() {
             0
         );
     });
-    let client = build_client(Duration::from_secs(5)).unwrap();
+    let client = build_client(
+        Duration::from_secs(5),
+        Duration::from_secs(1),
+        Duration::from_secs(60),
+    )
+    .unwrap();
     let request_client = client.clone();
     let request =
         tokio::spawn(async move { connect(&request_client, &endpoint, HeaderMap::new()).await });
