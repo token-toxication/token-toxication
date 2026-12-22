@@ -10,12 +10,23 @@ use tokio_tungstenite::{
 };
 
 /// A separate policy client keeps upgrades from inheriting HTTP redirects or retries.
-pub fn build_client(idle: Duration) -> Result<aioduct::TokioClient, aioduct::Error> {
-    build_with_tls(idle, aioduct::tls::RustlsConnector::with_webpki_roots())
+pub fn build_client(
+    idle: Duration,
+    connect_timeout: Duration,
+    connection_max_lifetime: Duration,
+) -> Result<aioduct::TokioClient, aioduct::Error> {
+    build_with_tls(
+        idle,
+        connect_timeout,
+        connection_max_lifetime,
+        aioduct::tls::RustlsConnector::with_webpki_roots(),
+    )
 }
 
 fn build_with_tls(
     idle: Duration,
+    connect_timeout: Duration,
+    connection_max_lifetime: Duration,
     mut tls: aioduct::tls::RustlsConnector,
 ) -> Result<aioduct::TokioClient, aioduct::Error> {
     tls.config_mut().alpn_protocols = vec![b"http/1.1".to_vec()];
@@ -26,6 +37,8 @@ fn build_with_tls(
         .retry(aioduct::RetryConfig::default().max_retries(0))
         .timeout(idle)
         .read_timeout(idle)
+        .connect_timeout(connect_timeout)
+        .pool_max_lifetime(connection_max_lifetime)
         .build()
 }
 

@@ -41,6 +41,10 @@ pub enum ConfigError {
     ZeroRelayStreamIdleTimeout,
     #[error("--relay-stream-max-duration-secs must be greater than zero")]
     ZeroRelayStreamMaxDuration,
+    #[error("--upstream-connect-timeout-secs must be greater than zero")]
+    ZeroUpstreamConnectTimeout,
+    #[error("--upstream-connection-max-lifetime-secs must be greater than zero")]
+    ZeroUpstreamConnectionMaxLifetime,
 }
 
 #[derive(Debug, thiserror::Error)]

@@ -834,8 +834,12 @@ mod tests {
             .await
             .expect("load account")
             .expect("account record");
-        let http =
-            websocket_transport::build_client(StdDuration::from_secs(3)).expect("http client");
+        let http = websocket_transport::build_client(
+            StdDuration::from_secs(3),
+            StdDuration::from_secs(1),
+            StdDuration::from_secs(60),
+        )
+        .expect("http client");
         let authorization = authorization(&CodexDeviceOAuthStore::default(), &db, &http, &record)
             .await
             .expect("refresh authorization");

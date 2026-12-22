@@ -3437,6 +3437,8 @@ mod tests {
                 http_header_timeout_secs: 60,
                 relay_stream_idle_timeout_secs: 60,
                 relay_stream_max_duration_secs: 900,
+                upstream_connect_timeout_secs: 10,
+                upstream_connection_max_lifetime_secs: 300,
                 admin_username: "admin".to_string(),
                 admin_password: "test-password".to_string(),
                 api_key_prefix: "tokentoxication-".to_string(),
@@ -3445,8 +3447,12 @@ mod tests {
             db,
             http: test_http_client(),
             gemini_http: test_http_client(),
-            websocket_http: crate::websocket_transport::build_client(Duration::from_secs(3))
-                .unwrap(),
+            websocket_http: crate::websocket_transport::build_client(
+                Duration::from_secs(3),
+                Duration::from_secs(1),
+                Duration::from_secs(60),
+            )
+            .unwrap(),
             antigravity_oauth: AntigravityOAuthStore::default(),
             codex_device_oauth: crate::codex_device_oauth::CodexDeviceOAuthStore::default(),
             codex_catalog_cache: Default::default(),
