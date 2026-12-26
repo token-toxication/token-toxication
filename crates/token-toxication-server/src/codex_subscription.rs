@@ -422,6 +422,16 @@ fn limit_exhausted(limit: &CodexAccountQuotaLimit) -> bool {
             .any(|window| window.used_percent.is_some_and(|used| used >= 100.0))
 }
 
+pub(crate) fn subscription_exhausted(quota: &CodexAccountQuotaResponse) -> bool {
+    matches!(
+        quota.rate_limit_reached_type.as_deref(),
+        Some("rate_limit_reached" | "usage_limit_reached")
+    ) || quota
+        .limits
+        .iter()
+        .any(|limit| limit.limit_id == "codex" && limit_exhausted(limit))
+}
+
 fn credits_usable(quota: &CodexAccountQuotaResponse) -> bool {
     quota
         .credits
@@ -445,9 +455,7 @@ fn has_non_credit_restriction(quota: &CodexAccountQuotaResponse) -> bool {
 fn codex_quota_restriction(
     quota: &CodexAccountQuotaResponse,
 ) -> Option<(&'static str, Option<DateTime<Utc>>)> {
-    let exhausted = quota.limits.iter().any(limit_exhausted)
-        || quota.spend_control.as_ref().and_then(|value| value.reached) == Some(true)
-        || quota.rate_limit_reached_type.is_some();
+    let exhausted = subscription_exhausted(quota) || has_non_credit_restriction(quota);
     exhausted.then(|| {
         let reason = if credits_usable(quota) {
             "codex_usage_limit_with_credits"

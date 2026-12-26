@@ -64,6 +64,25 @@ async fn seeded_state(
     (test_state(db, path), seed, task)
 }
 
+#[tokio::test]
+async fn quota_survives_an_unavailable_analytics_reader() {
+    let (mut state, seed, task) = seeded_state(quota_routes(), 0).await;
+    state.db.analytics = crate::analytics::AnalyticsReader::new(test_database_path());
+    let Json(quota) = get_codex_account_quota(State(state), Path(seed.account_id))
+        .await
+        .unwrap();
+    assert_eq!(
+        quota.limits[0]
+            .primary_window
+            .as_ref()
+            .unwrap()
+            .used_percent,
+        Some(100.0)
+    );
+    assert!(quota.capacity.is_empty());
+    task.abort();
+}
+
 async fn set_policy(state: &AppState, id: &str, allow: bool) -> Result<ProviderAccount, AppError> {
     let input: UpdateProviderAccountRequest =
         serde_json::from_value(json!({"allowCredits":allow})).unwrap();
