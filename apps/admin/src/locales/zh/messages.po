@@ -125,7 +125,7 @@ msgstr "共 {0} · {1} 缓存命中"
 #. placeholder {1}: dashboard.totalAccounts
 #. placeholder {2}: dashboard.activeApiKeys
 #. placeholder {3}: dashboard.totalApiKeys
-#: src/admin-ui/dashboard.tsx:36
+#: src/admin-ui/dashboard.tsx:37
 msgid "{0}/{1} healthy accounts · {2}/{3} active API keys"
 msgstr "{0}/{1} 个健康账号 · {2}/{3} 个启用的 API 密钥"
 
@@ -180,10 +180,14 @@ msgstr "{seconds, plural, other {# 秒}}"
 msgid "{value, plural, one {# request} other {# requests}}"
 msgstr "{value, plural, other {# 次请求}}"
 
+#: src/admin-ui/connectivity.tsx:28
+msgid "A provider or gateway returned a server error. Check its service status."
+msgstr "供应商或网关返回了服务器错误，请查看对应的服务状态。"
+
 #: src/admin-ui/accounts.tsx:597
 #: src/admin-ui/accounts.tsx:1169
 #: src/admin-ui/analytics-panel.tsx:125
-#: src/admin-ui/dashboard.tsx:45
+#: src/admin-ui/dashboard.tsx:47
 #: src/admin-ui/models.tsx:582
 msgid "Account"
 msgstr "账号"
@@ -202,7 +206,7 @@ msgstr "操作"
 msgid "Active"
 msgstr "启用"
 
-#: src/admin-ui/dashboard.tsx:57
+#: src/admin-ui/dashboard.tsx:59
 msgid "Add a provider account to relay traffic."
 msgstr "添加供应商账号以转发流量。"
 
@@ -316,6 +320,10 @@ msgstr "全部"
 msgid "All clients routed to this account may consume credits after included quota is exhausted, now and in future cycles. OpenAI can debit credits automatically. This permission persists across restarts and does not change OpenAI auto-reload or spend controls. Disabling it later does not cancel running requests or refund charges."
 msgstr "所有路由到此账号的客户端，都可能在订阅额度耗尽后消耗 Credits，包括本轮及未来的额度周期。OpenAI 可自动扣除 Credits。此授权在服务重启后仍有效，不会修改 OpenAI 的自动充值或消费限制。之后关闭授权不会取消正在运行的请求，也不会退还已产生的费用。"
 
+#: src/admin-ui/connectivity.tsx:33
+msgid "All provider sites responded. This does not verify model availability."
+msgstr "所有供应商站点均有响应，模型可用性仍需单独确认。"
+
 #: src/admin-ui/api-keys.tsx:178
 #: src/admin-ui/api-keys.tsx:289
 #: src/admin-ui/api-keys.tsx:411
@@ -377,7 +385,7 @@ msgstr "API 密钥"
 
 #: src/admin-routes.tsx:11
 #: src/admin-ui/api-keys.tsx:249
-#: src/admin-ui/dashboard.tsx:49
+#: src/admin-ui/dashboard.tsx:51
 msgid "API Key"
 msgstr "API 密钥"
 
@@ -575,6 +583,22 @@ msgstr "目录模型"
 msgid "Chat routed"
 msgstr "已路由 Chat"
 
+#: src/admin-ui/connectivity.tsx:149
+msgid "Check again"
+msgstr "重新检测"
+
+#: src/admin-ui/connectivity.tsx:113
+msgid "Check network"
+msgstr "网络检测"
+
+#: src/admin-ui/connectivity.tsx:136
+msgid "Checking connectivity…"
+msgstr "正在检测网络…"
+
+#: src/admin-ui/connectivity.tsx:122
+msgid "Checks run from the TT server without credentials. Even 401, 403 or 405 confirms an HTTP response."
+msgstr "由 TT 服务器发起，不携带账号凭据。401、403 或 405 也表示已收到 HTTP 响应。"
+
 #: src/admin-ui/accounts.tsx:1269
 msgid "Choose how the relay obtains and sends the upstream credential."
 msgstr "选择中继获取并发送上游凭证的方式。"
@@ -734,6 +758,10 @@ msgstr "检测到额度回升，等待确认"
 msgid "Connection"
 msgstr "连接"
 
+#: src/admin-ui/connectivity.tsx:46
+msgid "Connection failed"
+msgstr "连接失败"
+
 #: src/admin-ui/models.tsx:153
 #: src/admin-ui/models.tsx:240
 #: src/admin-ui/models.tsx:588
@@ -771,6 +799,10 @@ msgstr "复制密文"
 #: src/admin-ui/analytics-panel.tsx:158
 msgid "Could not load filter options. Change the search to retry."
 msgstr "无法加载筛选项，请修改搜索内容重试。"
+
+#: src/admin-ui/connectivity.tsx:132
+msgid "Could not run the check. Verify your connection to the TT server."
+msgstr "未能执行检测，请检查与 TT 服务器的连接。"
 
 #: src/admin-ui/analytics-presentation.tsx:100
 msgid "Count"
@@ -921,6 +953,10 @@ msgstr "显示名称"
 #: src/admin-ui/models.tsx:147
 msgid "Display Name"
 msgstr "显示名称"
+
+#: src/admin-ui/connectivity.tsx:42
+msgid "DNS lookup failed"
+msgstr "DNS 解析失败"
 
 #: src/admin-ui/quota-capacity.tsx:176
 msgid "Do not add overlapping windows."
@@ -1424,7 +1460,7 @@ msgid "No Pi routes"
 msgstr "没有 Pi 路由"
 
 #: src/admin-ui/accounts.tsx:165
-#: src/admin-ui/dashboard.tsx:56
+#: src/admin-ui/dashboard.tsx:58
 msgid "No provider accounts"
 msgstr "没有供应商账号"
 
@@ -1453,6 +1489,10 @@ msgstr "无请求摘要"
 #: src/admin-ui/api-keys.tsx:307
 msgid "No rpm"
 msgstr "无 rpm 限制"
+
+#: src/admin-ui/connectivity.tsx:22
+msgid "No site responded. Check the relay server’s network, DNS and proxy settings."
+msgstr "所有站点均未响应，请检查 TT 服务器的网络、DNS 和代理设置。"
 
 #: src/admin-ui/helpers.tsx:116
 msgid "No stripped params"
@@ -1730,7 +1770,7 @@ msgstr "供应商模型路由"
 msgid "Provider paused"
 msgstr "供应商已暂停"
 
-#: src/admin-ui/dashboard.tsx:33
+#: src/admin-ui/dashboard.tsx:34
 msgid "Provider pool"
 msgstr "供应商池"
 
@@ -1746,6 +1786,14 @@ msgstr "供应商路由已删除"
 msgid "Provider route updated"
 msgstr "供应商路由已更新"
 
+#: src/admin-ui/connectivity.tsx:142
+msgid "Provider sites"
+msgstr "供应商站点"
+
+#: src/admin-ui/connectivity.tsx:31
+msgid "Provider sites responded. A site rate-limited the check."
+msgstr "供应商站点均有响应，部分站点对检测请求进行了限流。"
+
 #: src/admin-ui/models.tsx:1137
 msgid "Public model"
 msgstr "公开模型"
@@ -1757,6 +1805,10 @@ msgstr "公开模型"
 #: src/admin-ui/models.tsx:437
 msgid "Public model identity and client-facing metadata."
 msgstr "公开模型标识与面向客户端的元数据。"
+
+#: src/admin-ui/connectivity.tsx:143
+msgid "Public network references"
+msgstr "公共网络对照"
 
 #: src/admin-ui/logs.tsx:170
 msgid "Queue wait"
@@ -1925,6 +1977,10 @@ msgstr "中继控制面板"
 #: src/admin-ui/accounts.tsx:977
 msgid "Relay endpoint"
 msgstr "中继端点"
+
+#: src/admin-ui/connectivity.tsx:119
+msgid "Relay network check"
+msgstr "TT 服务器网络检测"
 
 #: src/App.tsx:190
 msgid "Relay operations console"
@@ -2176,6 +2232,10 @@ msgstr "已退出"
 msgid "Since service startup"
 msgstr "自服务启动以来"
 
+#: src/admin-ui/connectivity.tsx:25
+msgid "Some sites responded. Check the network path to the unreachable providers."
+msgstr "部分站点有响应，请检查通往未响应供应商的网络链路。"
+
 #: src/admin-ui/accounts.tsx:997
 msgid "Spending limit"
 msgstr "支出上限"
@@ -2323,6 +2383,14 @@ msgstr "时间范围"
 #: src/admin-ui/analytics-panel.tsx:451
 msgid "Time to first token · ms"
 msgstr "首 Token 延迟 · 毫秒"
+
+#: src/admin-ui/connectivity.tsx:40
+msgid "Timed out"
+msgstr "连接超时"
+
+#: src/admin-ui/connectivity.tsx:44
+msgid "TLS handshake failed"
+msgstr "TLS 握手失败"
 
 #: src/admin-ui/quota-capacity.tsx:162
 #: src/admin-ui/quota-capacity.tsx:164

@@ -78,11 +78,14 @@ const STREAM_FAILOVER_BUFFER_BYTES: usize = 64 * 1024;
 const STREAM_FAILOVER_WAIT: Duration = Duration::from_secs(1);
 const CODEX_MANAGED_SOURCE_KIND: &str = "provider_catalog";
 
+mod connectivity;
+
 pub fn admin_routes(state: AppState) -> Router<AppState> {
     let protected = Router::new()
         .route("/auth/me", get(me))
         .route("/auth/logout", post(logout))
         .route("/dashboard", get(admin_dashboard))
+        .route("/connectivity", post(connectivity::check))
         .route("/server-info", get(admin_server_info))
         .route("/analytics", get(admin_analytics))
         .route("/analytics/options", get(admin_analytics_options))

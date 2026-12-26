@@ -957,3 +957,31 @@ mod capability_tests {
         assert_eq!(capabilities.service_tiers, vec!["priority"]);
     }
 }
+
+/// One on-demand, server-side check. Reference sites are independent of provider configuration.
+#[derive(Debug, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ConnectivityResponse {
+    pub references: Vec<ConnectivityCheck>,
+    pub providers: Vec<ConnectivityCheck>,
+}
+
+#[derive(Debug, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct ConnectivityCheck {
+    /// Origin only, never a configured path, user information, or query string.
+    pub origin: String,
+    pub outcome: ConnectivityOutcome,
+    pub elapsed_ms: u64,
+    pub status: Option<u16>,
+}
+
+#[derive(Debug, Serialize, Deserialize, ToSchema, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum ConnectivityOutcome {
+    Responded,
+    Dns,
+    Tls,
+    Timeout,
+    ConnectionFailed,
+}
