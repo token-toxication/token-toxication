@@ -253,15 +253,17 @@ with reported usage, counts separately. The workload detail lists models and
 requested service tiers, not a guarantee of the tier actually delivered.
 
 A full-quota estimate uses `observed tokens × 100 / consumed percentage points`.
-It requires at least 10 percentage points of consumption (a conservative product
-threshold, not an upstream guarantee), complete usage metadata, and idle endpoints
-with no completed proxy requests in the preceding 30 seconds. Missing usage is
-unknown, not zero. Requests crossing the baseline disable the estimate. Incomplete intervals are
-archived at the next settled sample and collection resumes from a fresh baseline
-automatically; unknown tokens are never filled in as zero. During
-continuous activity the panel can remain in a settling state. A first busy interval
-without a settled baseline may be excluded; collection resumes automatically once
-a settled baseline is available.
+Estimates start at 3 percentage points with at least 90% of attempts fully
+metered and some recorded tokens. These thresholds are heuristics. Attempts
+with missing usage, invalid cache counts or a start outside the observation
+count against coverage but contribute no tokens. They do not reset collection.
+During activity the report uses a settled sample if it yields an estimate,
+otherwise it tries the latest sample. Archived observations use the same rule.
+When either window or the account reports subscription exhaustion, both windows
+stop counting to exclude subsequent paid usage. A missing window closes at
+its last observed sample.
+Confirmed recovery starts fresh observations. If analytics is unavailable,
+the dialog still shows the upstream quota.
 
 A new segment starts after a server restart, a sampling gap over five minutes,
 a plan/window change, or a reset boundary change. A remaining-quota increase of

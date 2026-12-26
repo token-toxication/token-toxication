@@ -249,7 +249,7 @@ impl AnalyticsReader {
             .map(|(_, _, history)| history.clone())
     }
 
-    async fn read<T: Send + 'static>(
+    pub(crate) async fn read<T: Send + 'static>(
         &self,
         run: impl FnOnce(&mut Connection) -> Result<T, rusqlite::Error> + Send + 'static,
     ) -> Result<T, AppError> {

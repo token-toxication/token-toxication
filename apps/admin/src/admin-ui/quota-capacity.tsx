@@ -1,28 +1,25 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import type { CapacityReport } from "../types";
-import { Badge } from "@/components/ui/badge";
 import { formatCodexWindow, formatDate, formatQuotaPercent } from "./helpers";
 
-function statusText(status: string, historical: boolean) {
-  if (historical && ["collecting", "settling", "pending_recovery", "stale"].includes(status)) {
-    return t`This segment has ended without enough reliable data for an estimate.`;
-  }
-  switch (status) {
-    case "ready":
-      return t`Estimate available`;
+const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 2 });
+
+function statusText(report: CapacityReport) {
+  if (report.historical) return t`Insufficient data`;
+  switch (report.status) {
+    case "exhausted":
+      return t`Quota exhausted. Waiting for reset.`;
     case "pending_recovery":
       return t`Confirming quota recovery`;
     case "incomplete":
-      return t`Incomplete token metering or a request crossed the baseline. Estimate withheld.`;
-    case "settling":
-      return t`Waiting for requests to finish and quota to settle.`;
+      return t`Less than 90% of attempts have complete metering.`;
     case "stale":
-      return t`Quota observations are out of date. Waiting for a successful refresh.`;
-    case "unassigned_pool":
-      return t`Tokens cannot be attributed to this quota pool.`;
+      return t`Waiting for a quota update`;
     default:
-      return t`Collecting data. At least 10 percentage points of consumption are needed.`;
+      return report.consumedPoints >= 3
+        ? t`Waiting for recorded token usage`
+        : t`Collecting data. Estimates start at 3 percentage points of usage.`;
   }
 }
 
@@ -52,91 +49,93 @@ function eventText(event: string) {
 }
 
 function Observation({ report }: { report: CapacityReport }) {
-  const unassigned = report.status === "unassigned_pool";
-  const consumedPoints = Number(report.consumedPoints.toFixed(2)).toLocaleString();
-  const labels = [t`Uncached input`, t`Cached input`, t`Output`];
-  const actual = [report.tokens.uncachedInput, report.tokens.cachedInput, report.tokens.output];
-  const estimated = report.estimate && [
-    report.estimate.uncachedInput,
-    report.estimate.cachedInput,
-    report.estimate.output,
-  ];
-  const number = (value: number) => Math.round(value).toLocaleString();
+  const { tokens, estimate, attempts, completeAttempts } = report;
+  const total = (v: typeof tokens) => v.uncachedInput + v.cachedInput + v.output;
+  const rows = [
+    [t`Total`, total(tokens), estimate && total(estimate)],
+    [t`Uncached input`, tokens.uncachedInput, estimate?.uncachedInput],
+    [t`Cached input`, tokens.cachedInput, estimate?.cachedInput],
+    [t`Output`, tokens.output, estimate?.output],
+  ] as const;
+  const coverage = attempts ? Math.floor((completeAttempts * 1000) / attempts) / 10 : null;
+  const observed = formatDate(report.observedAt);
   return (
-    <article className="min-w-0 rounded-lg border p-4">
+    <article className="min-w-0 space-y-3 rounded-lg border p-4 text-xs text-muted-foreground">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-sm font-medium">
+        <h4 className="text-sm font-medium text-foreground">
           {formatCodexWindow(report.windowSeconds)} ·{" "}
           {report.window === "primary" ? t`Primary` : t`Secondary`}
+          {report.limitId !== "codex" && ` · ${report.limitId}`}
         </h4>
-        <Badge variant="secondary">{report.limitId}</Badge>
+        <div className="flex flex-wrap gap-x-2 tabular-nums">
+          <span>
+            {formatQuotaPercent(report.remainingStart)} → {formatQuotaPercent(report.remainingEnd)}
+          </span>
+          <time dateTime={report.observedAt}>
+            <Trans>As of {observed}</Trans>
+          </time>
+        </div>
       </div>
-      <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 tabular-nums">
-        <span className="text-xl font-semibold">
-          {formatQuotaPercent(report.remainingStart)} → {formatQuotaPercent(report.remainingEnd)}
-        </span>
-        <span className="text-xs text-muted-foreground">
-          <Trans>Remaining · consumed {consumedPoints} percentage points</Trans>
-        </span>
-      </div>
-      <p className="mt-1 text-xs text-muted-foreground">
-        {formatDate(report.startedAt)} — {formatDate(report.observedAt)}
-      </p>
-      <p className="mt-4 text-xs text-muted-foreground">
-        {report.status === "incomplete" || report.completeAttempts < report.attempts
-          ? t`Recorded tokens (incomplete observation)`
-          : t`Recorded tokens`}
-      </p>
-      <div className="mt-2 grid grid-cols-3 gap-2">
-        {labels.map((label, index) => (
-          <div key={label} className="min-w-0">
-            <div className="text-xs text-muted-foreground">{label}</div>
-            <div className="mt-1 break-all font-mono text-sm tabular-nums">
-              {unassigned ? "—" : number(actual[index])}
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 rounded-md bg-muted/50 p-3">
-        <p className="text-sm font-medium">
-          <Trans>Estimated tokens for 100% quota</Trans>
+      {report.status === "unassigned_pool" ? (
+        <p>
+          <Trans>Tokens cannot be attributed to this quota pool.</Trans>
         </p>
-        {estimated ? (
-          <>
-            <p className="mt-1 text-xs text-muted-foreground">
-              <Trans>At the same model, tier and token mix</Trans>
-            </p>
-            <div className="mt-2 space-y-2">
-              {estimated.map((value, index) => (
-                <div
-                  key={labels[index]}
-                  className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1"
+      ) : (
+        <>
+          <table className="w-full text-right tabular-nums">
+            <thead>
+              <tr className="border-b [&>th]:pb-2 [&>th]:font-normal">
+                <th className="text-left">Token</th>
+                <th>
+                  <Trans>Recorded</Trans>
+                </th>
+                {estimate && (
+                  <th>
+                    <Trans>Full quota</Trans>
+                  </th>
+                )}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.slice(0, estimate ? 4 : 1).map(([label, actual, projected], index) => (
+                <tr
+                  key={label}
+                  className={index === 0 ? "text-sm font-semibold text-foreground" : ""}
                 >
-                  <span className="text-xs text-muted-foreground">{labels[index]}</span>
-                  <span className="break-all font-mono text-sm tabular-nums">
-                    ≈ {number(value)}
-                  </span>
-                </div>
+                  <th scope="row" className="pt-2 text-left font-[inherit]">
+                    {label}
+                  </th>
+                  <td className="pt-2" title={actual.toLocaleString()}>
+                    {compact.format(actual)}
+                  </td>
+                  {projected != null && <td className="pt-2">≈ {compact.format(projected)}</td>}
+                </tr>
               ))}
-            </div>
-          </>
-        ) : (
-          <p className="mt-1 text-xs text-muted-foreground">
-            {statusText(report.status, report.historical)}
-          </p>
-        )}
-      </div>
-      {!unassigned && (
-        <p className="mt-3 text-xs text-muted-foreground">
-          <Trans>
-            Complete metering: {report.completeAttempts} / {report.attempts} attempts
-          </Trans>
-        </p>
+            </tbody>
+          </table>
+          {!estimate && <p>{statusText(report)}</p>}
+        </>
       )}
-      <details className="mt-2 text-xs text-muted-foreground">
+      <details className="border-t pt-2">
         <summary className="cursor-pointer">
           <Trans>Observation details</Trans>
+          {coverage !== null && (
+            <span>
+              {" "}
+              · <Trans>{coverage}% of attempts metered</Trans>
+            </span>
+          )}
         </summary>
+        <p className="mt-2">
+          {formatDate(report.startedAt)} — {formatDate(report.observedAt)}
+        </p>
+        {attempts > 0 && (
+          <p>
+            <Trans>
+              Complete metering: {completeAttempts} / {attempts} attempts
+            </Trans>
+          </p>
+        )}
         <p className="mt-2">{eventText(report.event)}</p>
         {report.workload.length > 0 && (
           <ul className="mt-2 space-y-1">
@@ -156,39 +155,28 @@ function Observation({ report }: { report: CapacityReport }) {
 }
 
 export function QuotaCapacity({ reports }: { reports: readonly CapacityReport[] }) {
+  if (!reports.length) return null;
   const current = reports.filter((r) => !r.historical);
   const history = reports.filter((r) => r.historical);
   return (
-    <section className="min-w-0 space-y-3" aria-label={t`Observed token capacity`}>
-      <div>
-        <h3 className="font-medium">
-          <Trans>Observed token capacity</Trans>
-        </h3>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-          <Trans>
-            Collected automatically from this proxy. Usage elsewhere and delayed upstream quota
-            updates can affect estimates. This is an observed workload estimate, not an official
-            token allowance.
-          </Trans>
-        </p>
+    <section className="min-w-0 space-y-3" aria-label={t`Token usage estimate`}>
+      <h3 className="font-medium">
+        <Trans>Token usage estimate</Trans>
+      </h3>
+      <div className={current.length > 1 ? "grid gap-3 sm:grid-cols-2" : "grid gap-3"}>
+        {current.map((r) => (
+          <Observation key={`${r.limitId}:${r.window}`} report={r} />
+        ))}
       </div>
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        <Trans>
-          Quota windows are measured independently; do not add their token totals. Reopen this
-          dialog to see the latest data.
-        </Trans>
+      <p className="text-xs text-muted-foreground">
+        <Trans>Based on the current workload. Usage outside this proxy can skew estimates.</Trans>
+        {current.length > 1 && (
+          <>
+            {" "}
+            <Trans>Do not add overlapping windows.</Trans>
+          </>
+        )}
       </p>
-      {current.length ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {current.map((r) => (
-            <Observation key={`${r.limitId}:${r.window}`} report={r} />
-          ))}
-        </div>
-      ) : (
-        <p className="text-sm text-muted-foreground">
-          <Trans>Waiting for the first quota observation.</Trans>
-        </p>
-      )}
       {history.length > 0 && (
         <details>
           <summary className="cursor-pointer text-sm text-muted-foreground">
