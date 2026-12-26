@@ -25,6 +25,23 @@ OpenAI Responses streams can fail after the upstream has already returned HTTP 2
 
 The original response stream is forwarded unchanged. Failure classification affects route health and request logs, not the bytes returned to the client.
 
+### Check network connectivity
+
+In the dashboard's **Provider pool**, select **Check network** to compare the
+TT server's connectivity to OpenAI API, ChatGPT and enabled provider origins
+against Cloudflare and Google. This works even with no accounts. Each click
+calls the authenticated `POST /admin/api/connectivity` endpoint. The server
+sends anonymous HTTP HEAD requests to site roots, once per distinct origin,
+without following redirects. It uses up to eight concurrent checks, each
+bounded by the upstream connection timeout or five seconds, whichever is
+shorter. No model calls, account health changes or background polling occur.
+
+Times include connection setup and the wait for response headers. HTTP 401,
+403 and 405 still show that an HTTP endpoint responded. A 5xx response can
+come from a gateway or the site. If only a provider fails, check the route
+to that site. If all checks fail, check the server's egress, DNS and proxy.
+These results do not verify credentials, inference, or a global outage.
+
 ### Codex catalog client version
 
 `GET /openai/v1/codex/models` sends the newest `@openai/codex` release as

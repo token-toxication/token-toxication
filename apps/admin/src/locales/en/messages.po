@@ -125,7 +125,7 @@ msgstr "{0} total · {1} cache hit"
 #. placeholder {1}: dashboard.totalAccounts
 #. placeholder {2}: dashboard.activeApiKeys
 #. placeholder {3}: dashboard.totalApiKeys
-#: src/admin-ui/dashboard.tsx:36
+#: src/admin-ui/dashboard.tsx:37
 msgid "{0}/{1} healthy accounts · {2}/{3} active API keys"
 msgstr "{0}/{1} healthy accounts · {2}/{3} active API keys"
 
@@ -180,10 +180,14 @@ msgstr "{seconds, plural, one {# second} other {# seconds}}"
 msgid "{value, plural, one {# request} other {# requests}}"
 msgstr "{value, plural, one {# request} other {# requests}}"
 
+#: src/admin-ui/connectivity.tsx:28
+msgid "A provider or gateway returned a server error. Check its service status."
+msgstr "A provider or gateway returned a server error. Check its service status."
+
 #: src/admin-ui/accounts.tsx:597
 #: src/admin-ui/accounts.tsx:1169
 #: src/admin-ui/analytics-panel.tsx:125
-#: src/admin-ui/dashboard.tsx:45
+#: src/admin-ui/dashboard.tsx:47
 #: src/admin-ui/models.tsx:582
 msgid "Account"
 msgstr "Account"
@@ -202,7 +206,7 @@ msgstr "Actions"
 msgid "Active"
 msgstr "Active"
 
-#: src/admin-ui/dashboard.tsx:57
+#: src/admin-ui/dashboard.tsx:59
 msgid "Add a provider account to relay traffic."
 msgstr "Add a provider account to relay traffic."
 
@@ -316,6 +320,10 @@ msgstr "All"
 msgid "All clients routed to this account may consume credits after included quota is exhausted, now and in future cycles. OpenAI can debit credits automatically. This permission persists across restarts and does not change OpenAI auto-reload or spend controls. Disabling it later does not cancel running requests or refund charges."
 msgstr "All clients routed to this account may consume credits after included quota is exhausted, now and in future cycles. OpenAI can debit credits automatically. This permission persists across restarts and does not change OpenAI auto-reload or spend controls. Disabling it later does not cancel running requests or refund charges."
 
+#: src/admin-ui/connectivity.tsx:33
+msgid "All provider sites responded. This does not verify model availability."
+msgstr "All provider sites responded. This does not verify model availability."
+
 #: src/admin-ui/api-keys.tsx:178
 #: src/admin-ui/api-keys.tsx:289
 #: src/admin-ui/api-keys.tsx:411
@@ -377,7 +385,7 @@ msgstr "API key"
 
 #: src/admin-routes.tsx:11
 #: src/admin-ui/api-keys.tsx:249
-#: src/admin-ui/dashboard.tsx:49
+#: src/admin-ui/dashboard.tsx:51
 msgid "API Key"
 msgstr "API Key"
 
@@ -575,6 +583,22 @@ msgstr "Catalog models"
 msgid "Chat routed"
 msgstr "Chat routed"
 
+#: src/admin-ui/connectivity.tsx:149
+msgid "Check again"
+msgstr "Check again"
+
+#: src/admin-ui/connectivity.tsx:113
+msgid "Check network"
+msgstr "Check network"
+
+#: src/admin-ui/connectivity.tsx:136
+msgid "Checking connectivity…"
+msgstr "Checking connectivity…"
+
+#: src/admin-ui/connectivity.tsx:122
+msgid "Checks run from the TT server without credentials. Even 401, 403 or 405 confirms an HTTP response."
+msgstr "Checks run from the TT server without credentials. Even 401, 403 or 405 confirms an HTTP response."
+
 #: src/admin-ui/accounts.tsx:1269
 msgid "Choose how the relay obtains and sends the upstream credential."
 msgstr "Choose how the relay obtains and sends the upstream credential."
@@ -734,6 +758,10 @@ msgstr "Confirming quota recovery"
 msgid "Connection"
 msgstr "Connection"
 
+#: src/admin-ui/connectivity.tsx:46
+msgid "Connection failed"
+msgstr "Connection failed"
+
 #: src/admin-ui/models.tsx:153
 #: src/admin-ui/models.tsx:240
 #: src/admin-ui/models.tsx:588
@@ -771,6 +799,10 @@ msgstr "Copy secret"
 #: src/admin-ui/analytics-panel.tsx:158
 msgid "Could not load filter options. Change the search to retry."
 msgstr "Could not load filter options. Change the search to retry."
+
+#: src/admin-ui/connectivity.tsx:132
+msgid "Could not run the check. Verify your connection to the TT server."
+msgstr "Could not run the check. Verify your connection to the TT server."
 
 #: src/admin-ui/analytics-presentation.tsx:100
 msgid "Count"
@@ -921,6 +953,10 @@ msgstr "Display name"
 #: src/admin-ui/models.tsx:147
 msgid "Display Name"
 msgstr "Display Name"
+
+#: src/admin-ui/connectivity.tsx:42
+msgid "DNS lookup failed"
+msgstr "DNS lookup failed"
 
 #: src/admin-ui/quota-capacity.tsx:176
 msgid "Do not add overlapping windows."
@@ -1424,7 +1460,7 @@ msgid "No Pi routes"
 msgstr "No Pi routes"
 
 #: src/admin-ui/accounts.tsx:165
-#: src/admin-ui/dashboard.tsx:56
+#: src/admin-ui/dashboard.tsx:58
 msgid "No provider accounts"
 msgstr "No provider accounts"
 
@@ -1453,6 +1489,10 @@ msgstr "No request summary"
 #: src/admin-ui/api-keys.tsx:307
 msgid "No rpm"
 msgstr "No rpm"
+
+#: src/admin-ui/connectivity.tsx:22
+msgid "No site responded. Check the relay server’s network, DNS and proxy settings."
+msgstr "No site responded. Check the relay server’s network, DNS and proxy settings."
 
 #: src/admin-ui/helpers.tsx:116
 msgid "No stripped params"
@@ -1730,7 +1770,7 @@ msgstr "Provider Model Routes"
 msgid "Provider paused"
 msgstr "Provider paused"
 
-#: src/admin-ui/dashboard.tsx:33
+#: src/admin-ui/dashboard.tsx:34
 msgid "Provider pool"
 msgstr "Provider pool"
 
@@ -1746,6 +1786,14 @@ msgstr "Provider route deleted"
 msgid "Provider route updated"
 msgstr "Provider route updated"
 
+#: src/admin-ui/connectivity.tsx:142
+msgid "Provider sites"
+msgstr "Provider sites"
+
+#: src/admin-ui/connectivity.tsx:31
+msgid "Provider sites responded. A site rate-limited the check."
+msgstr "Provider sites responded. A site rate-limited the check."
+
 #: src/admin-ui/models.tsx:1137
 msgid "Public model"
 msgstr "Public model"
@@ -1757,6 +1805,10 @@ msgstr "Public Model"
 #: src/admin-ui/models.tsx:437
 msgid "Public model identity and client-facing metadata."
 msgstr "Public model identity and client-facing metadata."
+
+#: src/admin-ui/connectivity.tsx:143
+msgid "Public network references"
+msgstr "Public network references"
 
 #: src/admin-ui/logs.tsx:170
 msgid "Queue wait"
@@ -1925,6 +1977,10 @@ msgstr "Relay control plane"
 #: src/admin-ui/accounts.tsx:977
 msgid "Relay endpoint"
 msgstr "Relay endpoint"
+
+#: src/admin-ui/connectivity.tsx:119
+msgid "Relay network check"
+msgstr "Relay network check"
 
 #: src/App.tsx:190
 msgid "Relay operations console"
@@ -2176,6 +2232,10 @@ msgstr "Signed out"
 msgid "Since service startup"
 msgstr "Since service startup"
 
+#: src/admin-ui/connectivity.tsx:25
+msgid "Some sites responded. Check the network path to the unreachable providers."
+msgstr "Some sites responded. Check the network path to the unreachable providers."
+
 #: src/admin-ui/accounts.tsx:997
 msgid "Spending limit"
 msgstr "Spending limit"
@@ -2323,6 +2383,14 @@ msgstr "Time range"
 #: src/admin-ui/analytics-panel.tsx:451
 msgid "Time to first token · ms"
 msgstr "Time to first token · ms"
+
+#: src/admin-ui/connectivity.tsx:40
+msgid "Timed out"
+msgstr "Timed out"
+
+#: src/admin-ui/connectivity.tsx:44
+msgid "TLS handshake failed"
+msgstr "TLS handshake failed"
 
 #: src/admin-ui/quota-capacity.tsx:162
 #: src/admin-ui/quota-capacity.tsx:164

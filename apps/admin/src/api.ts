@@ -102,6 +102,9 @@ function isErrorResponse(payload: unknown): payload is ErrorResponse {
 }
 
 export const api = {
+  checkConnectivity(signal: AbortSignal) {
+    return callApi(adminApi.checkConnectivity({ signal }));
+  },
   async analytics(query: ApiAdminAnalyticsRequest, signal?: AbortSignal) {
     return callApi(adminApi.adminAnalytics(query, { signal }));
   },
