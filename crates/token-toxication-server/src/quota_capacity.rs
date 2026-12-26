@@ -13,7 +13,8 @@ use crate::{
 pub(crate) const MAX_GAP_SECONDS: i64 = 300;
 const RESET_TOLERANCE_SECONDS: i64 = 120;
 const RECOVERY_POINTS: f64 = 1.0;
-const MIN_ESTIMATE_POINTS: f64 = 10.0;
+const MIN_ESTIMATE_POINTS: f64 = 3.0;
+const MIN_COMPLETE_PERCENT: u64 = 90;
 const SETTLE_SECONDS: i64 = 30;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -26,6 +27,8 @@ pub(crate) struct Sample {
     pub duration: Option<i64>,
     pub plan: Option<String>,
     pub settled: bool,
+    #[serde(default)]
+    pub pool_exhausted: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -37,7 +40,7 @@ pub(crate) struct Segment {
     pub pending: Option<Sample>,
     pub event: String,
     #[serde(default)]
-    pub metering_incomplete: bool,
+    endpoint: Option<Sample>,
 }
 
 impl Segment {
@@ -49,17 +52,18 @@ impl Segment {
             latest: sample,
             pending: None,
             event: event.into(),
-            metering_incomplete: false,
+            endpoint: None,
         }
     }
 
     /// Returns the completed segment when a new baseline is required. Overlapping
     /// queries are ignored: an old in-flight UI fetch cannot undo a newer sample.
     pub fn observe(&mut self, next: Sample) -> Option<Self> {
-        if next.started_at <= self.latest.finished_at {
+        let last = self.pending.as_ref().unwrap_or(&self.latest);
+        if next.started_at <= last.finished_at {
             return None;
         }
-        let gap = (next.started_at - self.latest.finished_at).num_seconds() > MAX_GAP_SECONDS;
+        let gap = (next.started_at - last.finished_at).num_seconds() > MAX_GAP_SECONDS;
         let changed_plan = next.plan != self.latest.plan || next.duration != self.latest.duration;
         let reset = match (self.latest.reset_at, next.reset_at) {
             (Some(old), Some(new)) => {
@@ -91,35 +95,60 @@ impl Segment {
             return Some(self.restart(next, event));
         }
 
-        if let Some(candidate) = self.pending.clone() {
+        // Freeze immediately, even during a pending recovery. Later paid
+        // requests must not move this cutoff.
+        if next.pool_exhausted {
+            self.pending = None;
+            if !self.latest.pool_exhausted {
+                if next.used < self.latest.used {
+                    return Some(self.restart(next, "quota_correction"));
+                }
+                self.endpoint = Some(next.clone());
+            }
+            self.latest = next;
+            return None;
+        }
+
+        // A sibling window can unblock this pool without changing our percentage.
+        let recovered =
+            self.latest.pool_exhausted || self.latest.used - next.used >= RECOVERY_POINTS;
+        if let Some(candidate) = &self.pending {
             // Need a later, non-overlapping observation. A stale cache can still
             // exist upstream; this confirms a sustained observation, not its cause.
             if next.started_at - candidate.finished_at < Duration::seconds(SETTLE_SECONDS) {
                 return None;
             }
-            if self.latest.used - next.used >= RECOVERY_POINTS {
+            if recovered {
                 // Never backdate the baseline to the confirmation of the event.
                 // The ambiguous interval is excluded by starting at this fresh sample.
                 self.pending = None;
                 return Some(self.restart(next, "quota_recovery"));
             }
             self.pending = None; // transient correction; retain the original baseline
-        } else if self.latest.used - next.used >= RECOVERY_POINTS {
+        } else if recovered {
             self.pending = Some(next);
             return None;
         } else if next.used < self.latest.used {
             // Even a small correction must not silently contaminate the ratio.
             return Some(self.restart(next, "quota_correction"));
         }
-        if self.metering_incomplete && next.settled {
-            self.latest = next.clone();
-            return Some(self.restart(next, "metering_gap"));
-        }
-        if !self.baseline.settled && next.settled {
-            return Some(self.restart(next, "settled_baseline"));
+        if next.settled && next.used - self.baseline.used >= MIN_ESTIMATE_POINTS {
+            self.endpoint = Some(next.clone());
         }
         self.latest = next;
         None
+    }
+
+    pub fn cutoff(&self) -> &Sample {
+        if self.baseline.pool_exhausted {
+            return &self.baseline;
+        }
+        self.endpoint.as_ref().unwrap_or(&self.latest)
+    }
+
+    // On a read-only copy, retry an unusable settled estimate with the live cutoff.
+    pub fn use_latest_if_active(&mut self) -> bool {
+        !self.latest.pool_exhausted && !self.latest.settled && self.endpoint.take().is_some()
     }
 
     fn restart(&mut self, next: Sample, event: &str) -> Self {
@@ -164,7 +193,7 @@ pub struct CapacityReport {
     pub consumed_points: f64,
     pub window_seconds: Option<i64>,
     pub reset_at: Option<DateTime<Utc>>,
-    /// ready / collecting / incomplete / settling / pending_recovery / stale /
+    /// ready / collecting / incomplete / exhausted / pending_recovery / stale /
     /// unassigned_pool. These describe the observation, never official capacity.
     pub status: String,
     pub event: String,
@@ -176,32 +205,35 @@ pub struct CapacityReport {
     pub workload: Vec<CapacityWorkload>,
 }
 
-#[allow(clippy::too_many_arguments)] // Explicit observation inputs keep eligibility checks together.
 pub(crate) fn report(
     segment: &Segment,
     tokens: CapacityTokens,
     attempts: u64,
     complete: u64,
-    boundary_complete: bool,
     workload: Vec<CapacityWorkload>,
     historical: bool,
     now: DateTime<Utc>,
 ) -> CapacityReport {
-    let points = (segment.latest.used - segment.baseline.used).max(0.0);
+    let cutoff = segment.cutoff();
+    let points = (cutoff.used - segment.baseline.used).max(0.0);
     let status = if segment.limit_id != "codex" {
         "unassigned_pool"
     } else if segment.pending.is_some() {
         "pending_recovery"
     } else if !historical && (now - segment.latest.finished_at).num_seconds() > MAX_GAP_SECONDS {
         "stale"
-    } else if complete < attempts || !boundary_complete {
+    } else if complete * 100 < attempts * MIN_COMPLETE_PERCENT {
         "incomplete"
-    } else if !segment.baseline.settled || !segment.latest.settled {
-        "settling"
-    } else if points < MIN_ESTIMATE_POINTS || attempts == 0 {
+    } else if points < MIN_ESTIMATE_POINTS
+        || (tokens.uncached_input == 0 && tokens.cached_input == 0 && tokens.output == 0)
+    {
         "collecting"
     } else {
         "ready"
+    };
+    let status = match status {
+        "collecting" | "incomplete" if cutoff.pool_exhausted => "exhausted",
+        _ => status,
     };
     let estimate = (status == "ready").then(|| CapacityEstimate {
         uncached_input: tokens.uncached_input as f64 * 100.0 / points,
@@ -212,9 +244,9 @@ pub(crate) fn report(
         limit_id: segment.limit_id.clone(),
         window: segment.window.clone(),
         started_at: segment.baseline.finished_at,
-        observed_at: segment.latest.finished_at,
+        observed_at: cutoff.finished_at,
         remaining_start: 100.0 - segment.baseline.used,
-        remaining_end: 100.0 - segment.latest.used,
+        remaining_end: 100.0 - cutoff.used,
         consumed_points: points,
         window_seconds: segment.latest.duration,
         reset_at: segment.latest.reset_at,
@@ -331,6 +363,7 @@ mod tests {
             duration: Some(18000),
             plan: Some("plus".into()),
             settled: true,
+            pool_exhausted: used >= 100.0,
         }
     }
     fn segment() -> Segment {
@@ -349,7 +382,6 @@ mod tests {
             },
             10,
             10,
-            true,
             vec![],
             false,
             sample(61, 0.0).started_at,
@@ -372,7 +404,6 @@ mod tests {
                 CapacityTokens::default(),
                 1,
                 1,
-                true,
                 vec![],
                 false,
                 sample(121, 0.0).started_at
@@ -436,29 +467,62 @@ mod tests {
         }
     }
     #[test]
-    fn insufficient_or_ambiguous_data_never_produces_capacity() {
+    fn estimates_require_three_points_and_ninety_percent_coverage() {
         let mut state = segment();
-        state.observe(sample(60, 8.0));
-        let result = |state: &Segment, n, c, b| {
+        let result = |state: &Segment, n, c, output| {
             report(
                 state,
-                CapacityTokens::default(),
+                CapacityTokens {
+                    output,
+                    ..Default::default()
+                },
                 n,
                 c,
-                b,
                 vec![],
                 false,
-                sample(61, 0.0).started_at,
+                sample(181, 0.0).started_at,
             )
         };
-        assert_eq!(result(&state, 1, 1, true).status, "collecting");
-        state.latest.used = 44.0;
-        assert!(result(&state, 2, 1, true).estimate.is_none());
-        assert!(result(&state, 2, 2, false).estimate.is_none());
-        state.latest.settled = false;
-        assert_eq!(result(&state, 2, 2, true).status, "settling");
-        state.limit_id = "special-model-limit".into();
-        assert_eq!(result(&state, 2, 2, true).status, "unassigned_pool");
+        state.observe(sample(60, 6.0));
+        assert_eq!(result(&state, 10, 10, 1).status, "collecting");
+        state.observe(sample(120, 7.0));
+        assert_eq!(result(&state, 10, 9, 1).status, "ready");
+        assert_eq!(result(&state, 10, 8, 1).status, "incomplete");
+        assert!(result(&state, 10, 10, 0).estimate.is_none());
+        let mut busy = sample(180, 8.0);
+        busy.settled = false;
+        state.observe(busy);
+        assert_eq!(result(&state, 10, 9, 1).consumed_points, 3.0);
+    }
+    #[test]
+    fn exhaustion_during_pending_recovery_freezes_immediately() {
+        let mut state = segment();
+        state.observe(sample(60, 99.0));
+        state.observe(sample(120, 98.0));
+        assert!(state.pending.is_some());
+        state.observe(sample(130, 100.0));
+        assert!(state.pending.is_none());
+        state.observe(sample(190, 100.0));
+        assert_eq!(state.cutoff().started_at, sample(130, 100.0).started_at);
+    }
+
+    #[test]
+    fn an_exhausted_baseline_excludes_paid_usage() {
+        let mut state = Segment::new(
+            "codex".into(),
+            "primary".into(),
+            sample(0, 100.0),
+            "baseline",
+        );
+        state.observe(sample(60, 100.0));
+        assert_eq!(state.cutoff().started_at, state.baseline.started_at);
+    }
+    #[test]
+    fn recovery_confirmation_uses_the_last_sample_for_gap_detection() {
+        let mut state = segment();
+        state.observe(sample(240, 0.0));
+        state.observe(sample(480, 0.0));
+        assert_eq!(state.event, "quota_recovery");
     }
     #[test]
     fn no_change_is_not_free_usage_and_stale_data_is_not_live_capacity() {
@@ -471,7 +535,6 @@ mod tests {
             },
             1,
             1,
-            true,
             vec![],
             false,
             sample(600, 0.0).started_at,

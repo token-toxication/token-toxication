@@ -1834,7 +1834,12 @@ pub async fn get_codex_account_quota(
     let idle = state.account_concurrency.load(&id).running == 0;
     let mut quota =
         codex_account_quota(&state.db, &state.http, &state.codex_device_oauth, &id).await?;
-    crate::quota_capacity::capture(&state, &mut quota, started, idle).await?;
+    if crate::quota_capacity::capture(&state, &mut quota, started, idle)
+        .await
+        .is_err()
+    {
+        tracing::warn!(account_id = %id, "quota capacity unavailable");
+    }
     Ok(Json(quota))
 }
 
