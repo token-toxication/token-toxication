@@ -8,6 +8,8 @@ export type {
   AnalyticsDimension,
   AnalyticsOptions,
   CapacityReport,
+  ConnectivityCheck,
+  ConnectivityResponse,
   AntigravityOAuthStartRequest,
   AntigravityOAuthStartResponse,
   ApiKeyView as ApiKey,

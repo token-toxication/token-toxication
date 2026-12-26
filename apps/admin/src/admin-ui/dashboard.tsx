@@ -4,6 +4,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 
 import { adminPaths } from "../admin-routes";
 import { statusBadge, wireApiLabel } from "./helpers";
+import { ConnectivityButton } from "./connectivity";
 import { RequestLogsView } from "./logs";
 import { EmptyNotice } from "./shared";
 import type { ApiKey, ProviderAccount, Dashboard } from "../types";
@@ -39,7 +40,8 @@ export function Overview({
               </Trans>
             </CardDescription>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <ConnectivityButton />
             <Button variant="outline" onClick={onCreateAccount}>
               <PlusIcon data-icon="inline-start" />
               <Trans>Account</Trans>
