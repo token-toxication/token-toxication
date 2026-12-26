@@ -13,16 +13,17 @@ use crate::models::{
     CodexAccountCredits, CodexAccountQuotaLimit, CodexAccountQuotaResponse,
     CodexAccountQuotaWindow, CodexAccountResetCredit, CodexAccountResetCredits,
     CodexAccountSpendControl, CodexAccountSpendControlLimit, CodexDeviceOAuthStartRequest,
-    CodexDeviceOAuthStartResponse, CodexDeviceOAuthStatusResponse, CreateApiKeyRequest,
-    CreateApiKeyResponse, CreateModelCatalogEntryRequest, CreateProviderAccountRequest,
-    CreateProviderModelRouteRequest, Dashboard, ErrorDetail, ErrorResponse, GeminiAccountModel,
-    GeminiAccountModelsResponse, GeminiAccountQuota, GeminiAccountQuotaBucket,
-    GeminiAccountQuotaGroup, GeminiAccountQuotaResponse, GeminiAccountQuotaSummary,
-    GeminiAccountTier, GeminiModel, GeminiModelListResponse, HealthResponse, LoginRequest,
-    LoginResponse, MetricsResponse, ModelCapabilities, ModelCatalogEntry,
-    ModelCatalogEntryResponse, ModelCatalogListResponse, ModelUpstreamObservation, OpenAiModel,
-    OpenAiModelListResponse, ProviderAccount, ProviderAccountListResponse, ProviderAccountResponse,
-    ProviderModelRoute, ProviderModelRouteListResponse, ProviderModelRouteResponse, ProviderPreset,
+    CodexDeviceOAuthStartResponse, CodexDeviceOAuthStatusResponse, ConnectivityCheck,
+    ConnectivityOutcome, ConnectivityResponse, CreateApiKeyRequest, CreateApiKeyResponse,
+    CreateModelCatalogEntryRequest, CreateProviderAccountRequest, CreateProviderModelRouteRequest,
+    Dashboard, ErrorDetail, ErrorResponse, GeminiAccountModel, GeminiAccountModelsResponse,
+    GeminiAccountQuota, GeminiAccountQuotaBucket, GeminiAccountQuotaGroup,
+    GeminiAccountQuotaResponse, GeminiAccountQuotaSummary, GeminiAccountTier, GeminiModel,
+    GeminiModelListResponse, HealthResponse, LoginRequest, LoginResponse, MetricsResponse,
+    ModelCapabilities, ModelCatalogEntry, ModelCatalogEntryResponse, ModelCatalogListResponse,
+    ModelUpstreamObservation, OpenAiModel, OpenAiModelListResponse, ProviderAccount,
+    ProviderAccountListResponse, ProviderAccountResponse, ProviderModelRoute,
+    ProviderModelRouteListResponse, ProviderModelRouteResponse, ProviderPreset,
     ProviderPresetListResponse, RequestLog, RequestLogListResponse, RequestOutcomeMetric,
     RequestSummary, RequestTrend, RequestTrendBucket, ResponsesRequestMetadata,
     RoutableModelCatalogEntry, RoutableModelCatalogListResponse, RouteSelectionMetric,
@@ -45,6 +46,7 @@ use crate::models::{
         admin_logout,
         admin_me,
         admin_dashboard,
+        check_connectivity,
         admin_server_info,
         admin_analytics,
         admin_analytics_options,
@@ -128,6 +130,7 @@ use crate::models::{
         GeminiModel,
         GeminiModelListResponse,
         HealthResponse,
+        ConnectivityCheck, ConnectivityResponse, ConnectivityOutcome,
         ServerInfoResponse,
         LoginRequest,
         LoginResponse,
@@ -739,3 +742,12 @@ pub fn relay_gemini_generate_content() {}
     ),
 )]
 pub fn relay_gemini_stream_generate_content() {}
+
+#[utoipa::path(
+    post, path = "/admin/api/connectivity", tag = "Admin",
+    responses(
+        (status = 200, description = "HTTP reachability from the relay, without provider credentials", body = ConnectivityResponse),
+        (status = 401, description = "Admin authentication required", body = ErrorResponse),
+    ),
+)]
+pub fn check_connectivity() {}

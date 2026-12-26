@@ -24,7 +24,7 @@ msgid "{0, plural, one {# route} other {# routes}}"
 msgstr "{0, plural, one {# route} other {# routes}}"
 
 #. placeholder {0}: piModels.length
-#: src/admin-ui/client-setup.tsx:667
+#: src/admin-ui/client-setup.tsx:665
 msgid "{0, plural, one {# routed model} other {# routed models}}"
 msgstr "{0, plural, one {# routed model} other {# routed models}}"
 
@@ -51,7 +51,7 @@ msgid "{0} concurrent requests"
 msgstr "{0} concurrent requests"
 
 #. placeholder {0}: selectedPreset.label
-#: src/admin-ui/accounts.tsx:1316
+#: src/admin-ui/accounts.tsx:1308
 msgid "{0} credential"
 msgstr "{0} credential"
 
@@ -125,7 +125,7 @@ msgstr "{0} total · {1} cache hit"
 #. placeholder {1}: dashboard.totalAccounts
 #. placeholder {2}: dashboard.activeApiKeys
 #. placeholder {3}: dashboard.totalApiKeys
-#: src/admin-ui/dashboard.tsx:36
+#: src/admin-ui/dashboard.tsx:37
 msgid "{0}/{1} healthy accounts · {2}/{3} active API keys"
 msgstr "{0}/{1} healthy accounts · {2}/{3} active API keys"
 
@@ -160,11 +160,11 @@ msgstr "{known} of {0} results classified; cancellations included"
 msgid "{minutes, plural, one {# minute} other {# minutes}}"
 msgstr "{minutes, plural, one {# minute} other {# minutes}}"
 
-#: src/admin-ui/accounts.tsx:204
+#: src/admin-ui/accounts.tsx:202
 msgid "{routeCount, plural, one {# route} other {# routes}}"
 msgstr "{routeCount, plural, one {# route} other {# routes}}"
 
-#: src/admin-ui/accounts.tsx:1447
+#: src/admin-ui/accounts.tsx:1439
 msgid "{running}/{capacity} · {queued} queued"
 msgstr "{running}/{capacity} · {queued} queued"
 
@@ -176,10 +176,14 @@ msgstr "{seconds, plural, one {# second} other {# seconds}}"
 msgid "{value, plural, one {# request} other {# requests}}"
 msgstr "{value, plural, one {# request} other {# requests}}"
 
-#: src/admin-ui/accounts.tsx:599
-#: src/admin-ui/accounts.tsx:1177
+#: src/admin-ui/connectivity.tsx:28
+msgid "A provider or gateway returned a server error. Check its service status."
+msgstr "A provider or gateway returned a server error. Check its service status."
+
+#: src/admin-ui/accounts.tsx:597
+#: src/admin-ui/accounts.tsx:1169
 #: src/admin-ui/analytics-panel.tsx:125
-#: src/admin-ui/dashboard.tsx:45
+#: src/admin-ui/dashboard.tsx:47
 #: src/admin-ui/models.tsx:582
 msgid "Account"
 msgstr "Account"
@@ -198,11 +202,11 @@ msgstr "Actions"
 msgid "Active"
 msgstr "Active"
 
-#: src/admin-ui/dashboard.tsx:57
+#: src/admin-ui/dashboard.tsx:59
 msgid "Add a provider account to relay traffic."
 msgstr "Add a provider account to relay traffic."
 
-#: src/admin-ui/accounts.tsx:505
+#: src/admin-ui/accounts.tsx:503
 msgid "Add a provider route from a Catalog Model to make this account schedulable."
 msgstr "Add a provider route from a Catalog Model to make this account schedulable."
 
@@ -214,35 +218,35 @@ msgstr "Add a route from the model catalog to make this Catalog Model routable."
 msgid "Add a route to make a catalog model reachable."
 msgstr "Add a route to make a catalog model reachable."
 
-#: src/admin-ui/accounts.tsx:1434
+#: src/admin-ui/accounts.tsx:1426
 msgid "Add account"
 msgstr "Add account"
 
-#: src/admin-ui/accounts.tsx:148
+#: src/admin-ui/accounts.tsx:146
 msgid "Add Account"
 msgstr "Add Account"
 
-#: src/admin-ui/accounts.tsx:168
+#: src/admin-ui/accounts.tsx:166
 msgid "Add an account to make the relay schedulable."
 msgstr "Add an account to make the relay schedulable."
 
-#: src/admin-ui/client-setup.tsx:657
+#: src/admin-ui/client-setup.tsx:655
 msgid "Add an eligible OpenAI Chat or Responses route to generate an opencode config."
 msgstr "Add an eligible OpenAI Chat or Responses route to generate an opencode config."
 
-#: src/admin-ui/client-setup.tsx:692
+#: src/admin-ui/client-setup.tsx:690
 msgid "Add an eligible OpenAI Chat, OpenAI Responses, or Anthropic Messages route to generate a DeepSeek Harness config."
 msgstr "Add an eligible OpenAI Chat, OpenAI Responses, or Anthropic Messages route to generate a DeepSeek Harness config."
 
-#: src/admin-ui/client-setup.tsx:676
+#: src/admin-ui/client-setup.tsx:674
 msgid "Add an eligible OpenAI Responses route to generate a Pi provider config."
 msgstr "Add an eligible OpenAI Responses route to generate a Pi provider config."
 
-#: src/admin-ui/client-setup.tsx:641
+#: src/admin-ui/client-setup.tsx:639
 msgid "Add an enabled Anthropic Messages route to configure Claude Code."
 msgstr "Add an enabled Anthropic Messages route to configure Claude Code."
 
-#: src/admin-ui/client-setup.tsx:625
+#: src/admin-ui/client-setup.tsx:623
 msgid "Add an enabled OpenAI Responses route to configure Codex."
 msgstr "Add an enabled OpenAI Responses route to configure Codex."
 
@@ -250,7 +254,7 @@ msgstr "Add an enabled OpenAI Responses route to configure Codex."
 msgid "Add catalog model"
 msgstr "Add catalog model"
 
-#: src/admin-ui/client-setup.tsx:564
+#: src/admin-ui/client-setup.tsx:562
 msgid "Add exact model names in Model Catalog, then bind them to provider routes. Client setup will populate from that catalog."
 msgstr "Add exact model names in Model Catalog, then bind them to provider routes. Client setup will populate from that catalog."
 
@@ -267,7 +271,7 @@ msgstr "Add model"
 msgid "Add Model"
 msgstr "Add Model"
 
-#: src/admin-ui/accounts.tsx:1166
+#: src/admin-ui/accounts.tsx:1158
 msgid "Add provider account"
 msgstr "Add provider account"
 
@@ -283,7 +287,7 @@ msgstr "Add route"
 msgid "Add Route"
 msgstr "Add Route"
 
-#: src/App.tsx:311
+#: src/App.tsx:309
 msgid "Admin"
 msgstr "Admin"
 
@@ -291,7 +295,7 @@ msgstr "Admin"
 msgid "Admin API"
 msgstr "Admin API"
 
-#: src/App.tsx:198
+#: src/App.tsx:196
 msgid "Admin sign in"
 msgstr "Admin sign in"
 
@@ -311,6 +315,10 @@ msgstr "All"
 #: src/admin-ui/codex-credits.tsx:113
 msgid "All clients routed to this account may consume credits after included quota is exhausted, now and in future cycles. OpenAI can debit credits automatically. This permission persists across restarts and does not change OpenAI auto-reload or spend controls. Disabling it later does not cancel running requests or refund charges."
 msgstr "All clients routed to this account may consume credits after included quota is exhausted, now and in future cycles. OpenAI can debit credits automatically. This permission persists across restarts and does not change OpenAI auto-reload or spend controls. Disabling it later does not cancel running requests or refund charges."
+
+#: src/admin-ui/connectivity.tsx:33
+msgid "All provider sites responded. This does not verify model availability."
+msgstr "All provider sites responded. This does not verify model availability."
 
 #: src/admin-ui/api-keys.tsx:178
 #: src/admin-ui/api-keys.tsx:289
@@ -343,7 +351,7 @@ msgstr "Allowed"
 msgid "Analytics unavailable"
 msgstr "Analytics unavailable"
 
-#: src/admin-ui/client-setup.tsx:549
+#: src/admin-ui/client-setup.tsx:547
 msgid "Anthropic base"
 msgstr "Anthropic base"
 
@@ -373,7 +381,7 @@ msgstr "API key"
 
 #: src/admin-routes.tsx:11
 #: src/admin-ui/api-keys.tsx:249
-#: src/admin-ui/dashboard.tsx:49
+#: src/admin-ui/dashboard.tsx:51
 msgid "API Key"
 msgstr "API Key"
 
@@ -397,7 +405,7 @@ msgstr "API key not found"
 msgid "API key paused"
 msgstr "API key paused"
 
-#: src/App.tsx:479
+#: src/App.tsx:477
 msgid "API key secret"
 msgstr "API key secret"
 
@@ -432,17 +440,17 @@ msgstr "Attempt outcomes"
 msgid "Attempts"
 msgstr "Attempts"
 
-#: src/admin-ui/accounts.tsx:643
-#: src/admin-ui/accounts.tsx:975
+#: src/admin-ui/accounts.tsx:641
+#: src/admin-ui/accounts.tsx:967
 msgid "Auth"
 msgstr "Auth"
 
-#: src/admin-ui/accounts.tsx:1280
+#: src/admin-ui/accounts.tsx:1272
 msgid "Auth mode"
 msgstr "Auth mode"
 
-#: src/admin-ui/accounts.tsx:410
-#: src/admin-ui/accounts.tsx:1274
+#: src/admin-ui/accounts.tsx:408
+#: src/admin-ui/accounts.tsx:1266
 msgid "Authentication"
 msgstr "Authentication"
 
@@ -464,11 +472,11 @@ msgstr "Back to API keys"
 msgid "Back to model catalog"
 msgstr "Back to model catalog"
 
-#: src/admin-ui/shared.tsx:45
+#: src/admin-ui/shared.tsx:48
 msgid "Back to overview"
 msgstr "Back to overview"
 
-#: src/admin-ui/accounts.tsx:323
+#: src/admin-ui/accounts.tsx:321
 msgid "Back to provider accounts"
 msgstr "Back to provider accounts"
 
@@ -485,8 +493,8 @@ msgstr "Backup"
 msgid "Balance {0}"
 msgstr "Balance {0}"
 
-#: src/admin-ui/accounts.tsx:429
-#: src/admin-ui/accounts.tsx:1256
+#: src/admin-ui/accounts.tsx:427
+#: src/admin-ui/accounts.tsx:1248
 msgid "Base URL"
 msgstr "Base URL"
 
@@ -536,7 +544,7 @@ msgstr "Cached input is part of input, not extra usage. Unclassified input has i
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/admin-ui/accounts.tsx:857
+#: src/admin-ui/accounts.tsx:849
 msgid "Cancel sign-in"
 msgstr "Cancel sign-in"
 
@@ -545,13 +553,13 @@ msgid "Catalog details"
 msgstr "Catalog details"
 
 #: src/admin-routes.tsx:15
-#: src/admin-ui/accounts.tsx:513
+#: src/admin-ui/accounts.tsx:511
 #: src/admin-ui/models.tsx:420
 #: src/admin-ui/models.tsx:825
 msgid "Catalog Model"
 msgstr "Catalog Model"
 
-#: src/admin-ui/accounts.tsx:498
+#: src/admin-ui/accounts.tsx:496
 msgid "Catalog Model bindings that use this Provider Account."
 msgstr "Catalog Model bindings that use this Provider Account."
 
@@ -559,32 +567,48 @@ msgstr "Catalog Model bindings that use this Provider Account."
 msgid "Catalog Model not found"
 msgstr "Catalog Model not found"
 
-#: src/admin-ui/client-setup.tsx:551
+#: src/admin-ui/client-setup.tsx:549
 msgid "Catalog models"
 msgstr "Catalog models"
 
-#: src/admin-ui/client-setup.tsx:552
+#: src/admin-ui/client-setup.tsx:550
 msgid "Chat routed"
 msgstr "Chat routed"
 
-#: src/admin-ui/accounts.tsx:1277
+#: src/admin-ui/connectivity.tsx:149
+msgid "Check again"
+msgstr "Check again"
+
+#: src/admin-ui/connectivity.tsx:113
+msgid "Check network"
+msgstr "Check network"
+
+#: src/admin-ui/connectivity.tsx:136
+msgid "Checking connectivity…"
+msgstr "Checking connectivity…"
+
+#: src/admin-ui/connectivity.tsx:122
+msgid "Checks run from the TT server without credentials. Even 401, 403 or 405 confirms an HTTP response."
+msgstr "Checks run from the TT server without credentials. Even 401, 403 or 405 confirms an HTTP response."
+
+#: src/admin-ui/accounts.tsx:1269
 msgid "Choose how the relay obtains and sends the upstream credential."
 msgstr "Choose how the relay obtains and sends the upstream credential."
 
-#: src/admin-ui/client-setup.tsx:635
+#: src/admin-ui/client-setup.tsx:633
 msgid "Chosen in Claude Code"
 msgstr "Chosen in Claude Code"
 
-#: src/admin-ui/client-setup.tsx:611
-#: src/admin-ui/client-setup.tsx:618
+#: src/admin-ui/client-setup.tsx:609
+#: src/admin-ui/client-setup.tsx:616
 msgid "Chosen in Codex"
 msgstr "Chosen in Codex"
 
-#: src/admin-ui/client-setup.tsx:686
+#: src/admin-ui/client-setup.tsx:684
 msgid "Chosen in DeepSeek Harness"
 msgstr "Chosen in DeepSeek Harness"
 
-#: src/admin-ui/client-setup.tsx:651
+#: src/admin-ui/client-setup.tsx:649
 msgid "Chosen in opencode"
 msgstr "Chosen in opencode"
 
@@ -592,7 +616,7 @@ msgstr "Chosen in opencode"
 msgid "Classification"
 msgstr "Classification"
 
-#: src/admin-ui/client-setup.tsx:632
+#: src/admin-ui/client-setup.tsx:630
 msgid "Claude Code environment"
 msgstr "Claude Code environment"
 
@@ -616,31 +640,31 @@ msgstr "Client credentials, limits, and service permissions."
 msgid "Client key"
 msgstr "Client key"
 
-#: src/admin-ui/client-setup.tsx:533
+#: src/admin-ui/client-setup.tsx:531
 msgid "Client keys should start with {apiKeyPrefix}."
 msgstr "Client keys should start with {apiKeyPrefix}."
 
-#: src/App.tsx:508
+#: src/App.tsx:505
 msgid "Client setup"
 msgstr "Client setup"
 
 #: src/admin-routes.tsx:17
-#: src/admin-ui/client-setup.tsx:507
+#: src/admin-ui/client-setup.tsx:505
 msgid "Client Setup"
 msgstr "Client Setup"
 
-#: src/admin-ui/accounts.tsx:857
+#: src/admin-ui/accounts.tsx:849
 #: src/components/ui/dialog.tsx:66
 #: src/components/ui/dialog.tsx:103
 #: src/components/ui/sheet.tsx:71
 msgid "Close"
 msgstr "Close"
 
-#: src/admin-ui/accounts.tsx:942
+#: src/admin-ui/accounts.tsx:934
 msgid "Codex account"
 msgstr "Codex account"
 
-#: src/admin-ui/accounts.tsx:1253
+#: src/admin-ui/accounts.tsx:1245
 msgid "Codex account API base"
 msgstr "Codex account API base"
 
@@ -656,16 +680,16 @@ msgstr "Codex device login"
 msgid "Codex device login expired"
 msgstr "Codex device login expired"
 
-#: src/admin-ui/client-setup.tsx:608
+#: src/admin-ui/client-setup.tsx:606
 msgid "Codex environment"
 msgstr "Codex environment"
 
-#: src/admin-ui/client-setup.tsx:615
+#: src/admin-ui/client-setup.tsx:613
 msgid "Codex provider configuration"
 msgstr "Codex provider configuration"
 
-#: src/admin-ui/accounts.tsx:224
-#: src/admin-ui/accounts.tsx:231
+#: src/admin-ui/accounts.tsx:222
+#: src/admin-ui/accounts.tsx:229
 msgid "Codex quota"
 msgstr "Codex quota"
 
@@ -673,11 +697,11 @@ msgstr "Codex quota"
 msgid "Codex Responses"
 msgstr "Codex Responses"
 
-#: src/admin-ui/accounts.tsx:850
+#: src/admin-ui/accounts.tsx:842
 msgid "Codex sign-in failed"
 msgstr "Codex sign-in failed"
 
-#: src/admin-ui/client-setup.tsx:592
+#: src/admin-ui/client-setup.tsx:590
 msgid "Codex uses its own model catalog and chooses the model. Check that the selected model has a compatible relay route; every fallback route must support the protocol Codex sends."
 msgstr "Codex uses its own model catalog and chooses the model. Check that the selected model has a compatible relay route; every fallback route must support the protocol Codex sends."
 
@@ -716,11 +740,11 @@ msgstr "Concurrency limit"
 msgid "Configured"
 msgstr "Configured"
 
-#: src/admin-ui/accounts.tsx:1377
+#: src/admin-ui/accounts.tsx:1369
 msgid "Configured in Model Catalog"
 msgstr "Configured in Model Catalog"
 
-#: src/admin-ui/accounts.tsx:397
+#: src/admin-ui/accounts.tsx:395
 msgid "Configured upstream identity and scheduling state."
 msgstr "Configured upstream identity and scheduling state."
 
@@ -728,9 +752,13 @@ msgstr "Configured upstream identity and scheduling state."
 msgid "Confirming quota recovery"
 msgstr "Confirming quota recovery"
 
-#: src/admin-ui/accounts.tsx:394
+#: src/admin-ui/accounts.tsx:392
 msgid "Connection"
 msgstr "Connection"
+
+#: src/admin-ui/connectivity.tsx:46
+msgid "Connection failed"
+msgstr "Connection failed"
 
 #: src/admin-ui/models.tsx:153
 #: src/admin-ui/models.tsx:240
@@ -742,19 +770,19 @@ msgstr "Context"
 msgid "Context window"
 msgstr "Context window"
 
-#: src/admin-ui/accounts.tsx:1374
+#: src/admin-ui/accounts.tsx:1366
 msgid "Control where requests go and how much work this account can run."
 msgstr "Control where requests go and how much work this account can run."
 
-#: src/admin-ui/helpers.tsx:595
+#: src/admin-ui/helpers.tsx:615
 msgid "Copied"
 msgstr "Copied"
 
-#: src/admin-ui/client-setup.tsx:723
+#: src/admin-ui/client-setup.tsx:720
 msgid "Copy"
 msgstr "Copy"
 
-#: src/admin-ui/accounts.tsx:826
+#: src/admin-ui/accounts.tsx:818
 msgid "Copy code"
 msgstr "Copy code"
 
@@ -762,13 +790,17 @@ msgstr "Copy code"
 msgid "Copy failed"
 msgstr "Copy failed"
 
-#: src/App.tsx:497
+#: src/App.tsx:494
 msgid "Copy secret"
 msgstr "Copy secret"
 
 #: src/admin-ui/analytics-panel.tsx:158
 msgid "Could not load filter options. Change the search to retry."
 msgstr "Could not load filter options. Change the search to retry."
+
+#: src/admin-ui/connectivity.tsx:132
+msgid "Could not run the check. Verify your connection to the TT server."
+msgstr "Could not run the check. Verify your connection to the TT server."
 
 #: src/admin-ui/analytics-presentation.tsx:100
 msgid "Count"
@@ -783,7 +815,7 @@ msgstr "Create"
 msgid "Create a key before connecting a client."
 msgstr "Create a key before connecting a client."
 
-#: src/admin-ui/accounts.tsx:482
+#: src/admin-ui/accounts.tsx:480
 msgid "Create a new Codex device-login account"
 msgstr "Create a new Codex device-login account"
 
@@ -795,7 +827,7 @@ msgstr "Create API key"
 msgid "Create key"
 msgstr "Create key"
 
-#: src/admin-ui/accounts.tsx:447
+#: src/admin-ui/accounts.tsx:445
 #: src/admin-ui/api-keys.tsx:333
 msgid "Created"
 msgstr "Created"
@@ -804,11 +836,11 @@ msgstr "Created"
 msgid "Credential details"
 msgstr "Credential details"
 
-#: src/admin-ui/accounts.tsx:458
+#: src/admin-ui/accounts.tsx:456
 msgid "Credential lifecycle"
 msgstr "Credential lifecycle"
 
-#: src/admin-ui/accounts.tsx:1001
+#: src/admin-ui/accounts.tsx:993
 msgid "Credits"
 msgstr "Credits"
 
@@ -820,7 +852,7 @@ msgstr "Credits continuation"
 msgid "Current service assumptions exposed by the frontend."
 msgstr "Current service assumptions exposed by the frontend."
 
-#: src/admin-ui/accounts.tsx:1203
+#: src/admin-ui/accounts.tsx:1195
 msgid "Custom"
 msgstr "Custom"
 
@@ -836,7 +868,7 @@ msgstr "Daily USD"
 msgid "Dark"
 msgstr "Dark"
 
-#: src/App.tsx:341
+#: src/App.tsx:339
 msgid "Dashboard unavailable"
 msgstr "Dashboard unavailable"
 
@@ -848,7 +880,7 @@ msgstr "declared"
 msgid "Declared metadata"
 msgstr "Declared metadata"
 
-#: src/admin-ui/client-setup.tsx:683
+#: src/admin-ui/client-setup.tsx:681
 msgid "DeepSeek Harness provider"
 msgstr "DeepSeek Harness provider"
 
@@ -864,7 +896,7 @@ msgstr "Default reasoning level"
 msgid "Defaults to model ID"
 msgstr "Defaults to model ID"
 
-#: src/admin-ui/accounts.tsx:384
+#: src/admin-ui/accounts.tsx:382
 #: src/admin-ui/api-keys.tsx:261
 #: src/admin-ui/models.tsx:789
 msgid "Delete"
@@ -884,15 +916,15 @@ msgstr "Deprecated"
 msgid "Description"
 msgstr "Description"
 
-#: src/admin-ui/accounts.tsx:817
+#: src/admin-ui/accounts.tsx:815
 msgid "Device code"
 msgstr "Device code"
 
-#: src/admin-ui/accounts.tsx:850
+#: src/admin-ui/accounts.tsx:842
 msgid "Device code expired"
 msgstr "Device code expired"
 
-#: src/admin-ui/accounts.tsx:376
+#: src/admin-ui/accounts.tsx:374
 #: src/admin-ui/api-keys.tsx:257
 #: src/admin-ui/models.tsx:426
 #: src/admin-ui/models.tsx:785
@@ -903,7 +935,7 @@ msgstr "Disable"
 msgid "Disable credits continuation"
 msgstr "Disable credits continuation"
 
-#: src/admin-ui/accounts.tsx:277
+#: src/admin-ui/accounts.tsx:275
 msgid "Disabled"
 msgstr "Disabled"
 
@@ -920,31 +952,35 @@ msgstr "Display name"
 msgid "Display Name"
 msgstr "Display Name"
 
-#: src/admin-ui/accounts.tsx:380
+#: src/admin-ui/connectivity.tsx:42
+msgid "DNS lookup failed"
+msgstr "DNS lookup failed"
+
+#: src/admin-ui/accounts.tsx:378
 msgid "Edit"
 msgstr "Edit"
 
-#: src/admin-ui/accounts.tsx:1166
+#: src/admin-ui/accounts.tsx:1158
 msgid "Edit provider account"
 msgstr "Edit provider account"
 
-#: src/admin-ui/accounts.tsx:376
+#: src/admin-ui/accounts.tsx:374
 #: src/admin-ui/api-keys.tsx:257
 #: src/admin-ui/models.tsx:426
 #: src/admin-ui/models.tsx:785
 msgid "Enable"
 msgstr "Enable"
 
-#: src/admin-ui/accounts.tsx:277
+#: src/admin-ui/accounts.tsx:275
 #: src/admin-ui/models.tsx:1269
 msgid "Enabled"
 msgstr "Enabled"
 
-#: src/admin-ui/accounts.tsx:879
+#: src/admin-ui/accounts.tsx:871
 msgid "Enter this code on the official Codex verification page."
 msgstr "Enter this code on the official Codex verification page."
 
-#: src/App.tsx:288
+#: src/App.tsx:286
 msgid "Environment"
 msgstr "Environment"
 
@@ -972,17 +1008,17 @@ msgstr "Exact upstream model ID"
 msgid "Excludes queue wait and earlier attempts; not end-to-end user latency."
 msgstr "Excludes queue wait and earlier attempts; not end-to-end user latency."
 
-#: src/admin-ui/accounts.tsx:1026
+#: src/admin-ui/accounts.tsx:1018
 #: src/admin-ui/api-keys.tsx:345
 msgid "Expires"
 msgstr "Expires"
 
 #. placeholder {0}: formatDate(login.expiresAt)
-#: src/admin-ui/accounts.tsx:833
+#: src/admin-ui/accounts.tsx:825
 msgid "Expires {0}"
 msgstr "Expires {0}"
 
-#: src/admin-ui/accounts.tsx:1398
+#: src/admin-ui/accounts.tsx:1390
 msgid "Extra requests overflow to other accounts in the same tier, then wait in a queue. Leave blank or 0 for unlimited."
 msgstr "Extra requests overflow to other accounts in the same tier, then wait in a queue. Leave blank or 0 for unlimited."
 
@@ -1013,11 +1049,11 @@ msgstr "First observation"
 msgid "Forwarded headers"
 msgstr "Forwarded headers"
 
-#: src/admin-ui/accounts.tsx:617
+#: src/admin-ui/accounts.tsx:615
 msgid "Gemini account"
 msgstr "Gemini account"
 
-#: src/admin-ui/accounts.tsx:1255
+#: src/admin-ui/accounts.tsx:1247
 msgid "Gemini endpoint base"
 msgstr "Gemini endpoint base"
 
@@ -1025,7 +1061,7 @@ msgstr "Gemini endpoint base"
 msgid "Gemini GenerateContent"
 msgstr "Gemini GenerateContent"
 
-#: src/admin-ui/client-setup.tsx:510
+#: src/admin-ui/client-setup.tsx:508
 msgid "Generate copy-paste configuration for local AI coding clients."
 msgstr "Generate copy-paste configuration for local AI coding clients."
 
@@ -1033,11 +1069,11 @@ msgstr "Generate copy-paste configuration for local AI coding clients."
 msgid "Google API key"
 msgstr "Google API key"
 
-#: src/admin-ui/accounts.tsx:784
+#: src/admin-ui/accounts.tsx:782
 msgid "Google did not return models for this credential."
 msgstr "Google did not return models for this credential."
 
-#: src/admin-ui/accounts.tsx:1023
+#: src/admin-ui/accounts.tsx:1015
 msgid "Granted"
 msgstr "Granted"
 
@@ -1061,7 +1097,7 @@ msgstr "Historical classifications"
 msgid "How this Catalog Model reaches its upstream model."
 msgstr "How this Catalog Model reaches its upstream model."
 
-#: src/admin-ui/accounts.tsx:1180
+#: src/admin-ui/accounts.tsx:1172
 msgid "Identify the upstream account and connection endpoint."
 msgstr "Identify the upstream account and connection endpoint."
 
@@ -1085,7 +1121,7 @@ msgstr "Input"
 msgid "Input modalities"
 msgstr "Input modalities"
 
-#: src/admin-ui/client-setup.tsx:649
+#: src/admin-ui/client-setup.tsx:647
 msgid "Installs a global plugin and config that refresh the relay model catalog, with the generated list as a fallback. Back up your existing OpenCode config first."
 msgstr "Installs a global plugin and config that refresh the relay model catalog, with the generated list as a fallback. Back up your existing OpenCode config first."
 
@@ -1141,16 +1177,16 @@ msgstr "Last used"
 msgid "Latency"
 msgstr "Latency"
 
-#: src/admin-ui/accounts.tsx:1363
+#: src/admin-ui/accounts.tsx:1355
 msgid "Leave the credential blank to keep the current value."
 msgstr "Leave the credential blank to keep the current value."
 
-#: src/admin-ui/accounts.tsx:467
-#: src/admin-ui/accounts.tsx:1324
+#: src/admin-ui/accounts.tsx:465
+#: src/admin-ui/accounts.tsx:1316
 msgid "Legacy Codex credential"
 msgstr "Legacy Codex credential"
 
-#: src/admin-ui/accounts.tsx:156
+#: src/admin-ui/accounts.tsx:154
 msgid "Legacy Codex credentials need migration"
 msgstr "Legacy Codex credentials need migration"
 
@@ -1158,7 +1194,7 @@ msgstr "Legacy Codex credentials need migration"
 msgid "Light"
 msgstr "Light"
 
-#: src/admin-ui/accounts.tsx:1055
+#: src/admin-ui/accounts.tsx:1047
 msgid "Limit"
 msgstr "Limit"
 
@@ -1166,12 +1202,12 @@ msgstr "Limit"
 msgid "limited"
 msgstr "limited"
 
-#: src/admin-ui/accounts.tsx:978
+#: src/admin-ui/accounts.tsx:970
 #: src/admin-ui/api-keys.tsx:82
 msgid "Limits"
 msgstr "Limits"
 
-#: src/App.tsx:293
+#: src/App.tsx:291
 msgid "Local"
 msgstr "Local"
 
@@ -1195,15 +1231,15 @@ msgstr "Manual models use declared metadata. Managed models appear here after th
 msgid "Manual refresh token"
 msgstr "Manual refresh token"
 
-#: src/admin-ui/accounts.tsx:471
+#: src/admin-ui/accounts.tsx:469
 msgid "Manual refresh tokens are deprecated. Create a new account with Codex device login when possible."
 msgstr "Manual refresh tokens are deprecated. Create a new account with Codex device login when possible."
 
-#: src/admin-ui/accounts.tsx:1327
+#: src/admin-ui/accounts.tsx:1319
 msgid "Manual refresh tokens are deprecated. Create a new account with Codex device login, then remove this legacy account."
 msgstr "Manual refresh tokens are deprecated. Create a new account with Codex device login, then remove this legacy account."
 
-#: src/admin-ui/accounts.tsx:159
+#: src/admin-ui/accounts.tsx:157
 msgid "Manual refresh tokens are deprecated. New accounts should use Codex device login."
 msgstr "Manual refresh tokens are deprecated. New accounts should use Codex device login."
 
@@ -1220,7 +1256,7 @@ msgstr "Max context"
 msgid "Max context window"
 msgstr "Max context window"
 
-#: src/admin-ui/accounts.tsx:1382
+#: src/admin-ui/accounts.tsx:1374
 msgid "Max running requests"
 msgstr "Max running requests"
 
@@ -1233,11 +1269,11 @@ msgstr "Median"
 msgid "Median after the first token; excludes TTFT. {0} measured successful attempts."
 msgstr "Median after the first token; excludes TTFT. {0} measured successful attempts."
 
-#: src/admin-ui/client-setup.tsx:616
+#: src/admin-ui/client-setup.tsx:614
 msgid "Merge this TOML into ~/.codex/config.toml. It uses TT's dynamic catalog while the downloaded file keeps the Desktop picker populated."
 msgstr "Merge this TOML into ~/.codex/config.toml. It uses TT's dynamic catalog while the downloaded file keeps the Desktop picker populated."
 
-#: src/admin-ui/client-setup.tsx:554
+#: src/admin-ui/client-setup.tsx:552
 msgid "Messages routed"
 msgstr "Messages routed"
 
@@ -1249,9 +1285,9 @@ msgstr "Metrics"
 msgid "Min client"
 msgstr "Min client"
 
-#: src/admin-ui/accounts.tsx:739
+#: src/admin-ui/accounts.tsx:737
 #: src/admin-ui/analytics-panel.tsx:125
-#: src/admin-ui/client-setup.tsx:730
+#: src/admin-ui/client-setup.tsx:727
 #: src/admin-ui/logs.tsx:296
 #: src/admin-ui/models.tsx:144
 msgid "Model"
@@ -1280,11 +1316,11 @@ msgstr "Model disabled"
 msgid "Model enabled"
 msgstr "Model enabled"
 
-#: src/admin-ui/accounts.tsx:677
+#: src/admin-ui/accounts.tsx:675
 msgid "Model group"
 msgstr "Model group"
 
-#: src/admin-ui/accounts.tsx:742
+#: src/admin-ui/accounts.tsx:740
 #: src/admin-ui/models.tsx:1011
 msgid "Model ID"
 msgstr "Model ID"
@@ -1297,17 +1333,17 @@ msgstr "Model updated"
 msgid "Models"
 msgstr "Models"
 
-#: src/admin-ui/accounts.tsx:242
-#: src/admin-ui/accounts.tsx:249
-#: src/admin-ui/accounts.tsx:366
+#: src/admin-ui/accounts.tsx:240
+#: src/admin-ui/accounts.tsx:247
+#: src/admin-ui/accounts.tsx:364
 msgid "Models and quota"
 msgstr "Models and quota"
 
-#: src/admin-ui/accounts.tsx:619
+#: src/admin-ui/accounts.tsx:617
 msgid "Models and quota reported by this Google account."
 msgstr "Models and quota reported by this Google account."
 
-#: src/admin-ui/accounts.tsx:1209
+#: src/admin-ui/accounts.tsx:1201
 #: src/admin-ui/api-keys.tsx:73
 #: src/admin-ui/api-keys.tsx:383
 msgid "Name"
@@ -1329,7 +1365,7 @@ msgstr "Never"
 msgid "New baseline after incomplete metering"
 msgstr "New baseline after incomplete metering"
 
-#: src/admin-ui/client-setup.tsx:520
+#: src/admin-ui/client-setup.tsx:518
 msgid "Newly created keys are prefilled here once. Existing rows only show previews, so paste the full original key before copying a setup block."
 msgstr "Newly created keys are prefilled here once. Existing rows only show previews, so paste the full original key before copying a setup block."
 
@@ -1337,7 +1373,7 @@ msgstr "Newly created keys are prefilled here once. Existing rows only show prev
 msgid "Next"
 msgstr "Next"
 
-#: src/admin-ui/accounts.tsx:783
+#: src/admin-ui/accounts.tsx:781
 msgid "No account models returned"
 msgstr "No account models returned"
 
@@ -1357,15 +1393,15 @@ msgstr "No backend assigned"
 msgid "No catalog models"
 msgstr "No catalog models"
 
-#: src/admin-ui/client-setup.tsx:561
+#: src/admin-ui/client-setup.tsx:559
 msgid "No catalog models yet"
 msgstr "No catalog models yet"
 
-#: src/admin-ui/client-setup.tsx:640
+#: src/admin-ui/client-setup.tsx:638
 msgid "No Claude Code routes"
 msgstr "No Claude Code routes"
 
-#: src/admin-ui/client-setup.tsx:624
+#: src/admin-ui/client-setup.tsx:622
 msgid "No Codex routes"
 msgstr "No Codex routes"
 
@@ -1388,7 +1424,7 @@ msgstr "No concurrent requests"
 msgid "No data"
 msgstr "No data"
 
-#: src/admin-ui/client-setup.tsx:691
+#: src/admin-ui/client-setup.tsx:689
 msgid "No DeepSeek Harness routes"
 msgstr "No DeepSeek Harness routes"
 
@@ -1409,26 +1445,26 @@ msgstr "No limit"
 msgid "No matching history"
 msgstr "No matching history"
 
-#: src/admin-ui/client-setup.tsx:656
+#: src/admin-ui/client-setup.tsx:654
 msgid "No opencode routes"
 msgstr "No opencode routes"
 
-#: src/admin-ui/client-setup.tsx:675
+#: src/admin-ui/client-setup.tsx:673
 msgid "No Pi routes"
 msgstr "No Pi routes"
 
-#: src/admin-ui/accounts.tsx:167
-#: src/admin-ui/dashboard.tsx:56
+#: src/admin-ui/accounts.tsx:165
+#: src/admin-ui/dashboard.tsx:58
 msgid "No provider accounts"
 msgstr "No provider accounts"
 
-#: src/admin-ui/accounts.tsx:504
+#: src/admin-ui/accounts.tsx:502
 #: src/admin-ui/models.tsx:344
 #: src/admin-ui/models.tsx:504
 msgid "No provider routes"
 msgstr "No provider routes"
 
-#: src/admin-ui/accounts.tsx:1109
+#: src/admin-ui/accounts.tsx:1101
 msgid "No quota windows returned"
 msgstr "No quota windows returned"
 
@@ -1447,6 +1483,10 @@ msgstr "No request summary"
 #: src/admin-ui/api-keys.tsx:307
 msgid "No rpm"
 msgstr "No rpm"
+
+#: src/admin-ui/connectivity.tsx:22
+msgid "No site responded. Check the relay server’s network, DNS and proxy settings."
+msgstr "No site responded. Check the relay server’s network, DNS and proxy settings."
 
 #: src/admin-ui/helpers.tsx:116
 msgid "No stripped params"
@@ -1472,7 +1512,7 @@ msgstr "not exposed"
 msgid "Not found"
 msgstr "Not found"
 
-#: src/admin-ui/client-setup.tsx:730
+#: src/admin-ui/client-setup.tsx:727
 msgid "not set"
 msgstr "not set"
 
@@ -1501,11 +1541,11 @@ msgstr "Off"
 msgid "Old records without persisted metadata remain unknown. Routing rejections before an attempt are excluded."
 msgstr "Old records without persisted metadata remain unknown. Routing rejections before an attempt are excluded."
 
-#: src/admin-ui/accounts.tsx:839
+#: src/admin-ui/accounts.tsx:831
 msgid "Open Codex verification page"
 msgstr "Open Codex verification page"
 
-#: src/admin-ui/client-setup.tsx:548
+#: src/admin-ui/client-setup.tsx:546
 msgid "OpenAI base"
 msgstr "OpenAI base"
 
@@ -1517,7 +1557,7 @@ msgstr "OpenAI Chat"
 msgid "OpenAI-compatible only"
 msgstr "OpenAI-compatible only"
 
-#: src/admin-ui/client-setup.tsx:648
+#: src/admin-ui/client-setup.tsx:646
 msgid "opencode global config"
 msgstr "opencode global config"
 
@@ -1565,7 +1605,7 @@ msgstr "P50"
 msgid "P95"
 msgstr "P95"
 
-#: src/admin-ui/shared.tsx:42
+#: src/admin-ui/shared.tsx:45
 msgid "Page not found"
 msgstr "Page not found"
 
@@ -1573,11 +1613,11 @@ msgstr "Page not found"
 msgid "partially limited"
 msgstr "partially limited"
 
-#: src/App.tsx:219
+#: src/App.tsx:217
 msgid "Password"
 msgstr "Password"
 
-#: src/admin-ui/accounts.tsx:1160
+#: src/admin-ui/accounts.tsx:1152
 msgid "Paste the value from tokens.refresh_token or openai.refresh"
 msgstr "Paste the value from tokens.refresh_token or openai.refresh"
 
@@ -1606,11 +1646,11 @@ msgstr "Performance"
 msgid "Permissions"
 msgstr "Permissions"
 
-#: src/admin-ui/client-setup.tsx:664
+#: src/admin-ui/client-setup.tsx:662
 msgid "Pi custom provider"
 msgstr "Pi custom provider"
 
-#: src/admin-ui/accounts.tsx:973
+#: src/admin-ui/accounts.tsx:965
 msgid "Plan"
 msgstr "Plan"
 
@@ -1618,7 +1658,7 @@ msgstr "Plan"
 msgid "Plan or window changed"
 msgstr "Plan or window changed"
 
-#: src/admin-ui/client-setup.tsx:633
+#: src/admin-ui/client-setup.tsx:631
 msgid "Points Claude Code at the Anthropic Messages namespace."
 msgstr "Points Claude Code at the Anthropic Messages namespace."
 
@@ -1627,7 +1667,7 @@ msgstr "Points Claude Code at the Anthropic Messages namespace."
 msgid "Policy"
 msgstr "Policy"
 
-#: src/admin-ui/accounts.tsx:1183
+#: src/admin-ui/accounts.tsx:1175
 msgid "Preset"
 msgstr "Preset"
 
@@ -1643,7 +1683,7 @@ msgstr "Previous"
 msgid "primary"
 msgstr "primary"
 
-#: src/admin-ui/accounts.tsx:907
+#: src/admin-ui/accounts.tsx:899
 #: src/admin-ui/models.tsx:1233
 #: src/admin-ui/quota-capacity.tsx:70
 msgid "Primary"
@@ -1653,20 +1693,20 @@ msgstr "Primary"
 msgid "Primary and backup bindings from public models to upstream models."
 msgstr "Primary and backup bindings from public models to upstream models."
 
-#: src/admin-ui/accounts.tsx:639
+#: src/admin-ui/accounts.tsx:637
 msgid "Project"
 msgstr "Project"
 
-#: src/admin-ui/accounts.tsx:423
-#: src/admin-ui/accounts.tsx:1229
+#: src/admin-ui/accounts.tsx:421
+#: src/admin-ui/accounts.tsx:1221
 #: src/admin-ui/models.tsx:283
 #: src/admin-ui/models.tsx:857
 #: src/admin-ui/models.tsx:1204
 msgid "Protocol"
 msgstr "Protocol"
 
-#: src/admin-ui/accounts.tsx:404
-#: src/admin-ui/accounts.tsx:1220
+#: src/admin-ui/accounts.tsx:402
+#: src/admin-ui/accounts.tsx:1212
 msgid "Provider"
 msgstr "Provider"
 
@@ -1675,7 +1715,7 @@ msgid "Provider account"
 msgstr "Provider account"
 
 #: src/admin-routes.tsx:13
-#: src/admin-ui/accounts.tsx:350
+#: src/admin-ui/accounts.tsx:348
 #: src/admin-ui/logs.tsx:74
 #: src/admin-ui/logs.tsx:212
 #: src/admin-ui/models.tsx:280
@@ -1692,7 +1732,7 @@ msgstr "Provider account created"
 msgid "Provider account deleted"
 msgstr "Provider account deleted"
 
-#: src/admin-ui/accounts.tsx:320
+#: src/admin-ui/accounts.tsx:318
 msgid "Provider account not found"
 msgstr "Provider account not found"
 
@@ -1701,8 +1741,8 @@ msgid "Provider account updated"
 msgstr "Provider account updated"
 
 #: src/admin-routes.tsx:12
-#: src/admin-ui/accounts.tsx:140
-#: src/admin-ui/accounts.tsx:345
+#: src/admin-ui/accounts.tsx:138
+#: src/admin-ui/accounts.tsx:343
 msgid "Provider Accounts"
 msgstr "Provider Accounts"
 
@@ -1719,7 +1759,7 @@ msgstr "Provider Model Route"
 msgid "Provider Model Route not found"
 msgstr "Provider Model Route not found"
 
-#: src/admin-ui/accounts.tsx:495
+#: src/admin-ui/accounts.tsx:493
 #: src/admin-ui/models.tsx:263
 #: src/admin-ui/models.tsx:495
 msgid "Provider Model Routes"
@@ -1729,7 +1769,7 @@ msgstr "Provider Model Routes"
 msgid "Provider paused"
 msgstr "Provider paused"
 
-#: src/admin-ui/dashboard.tsx:33
+#: src/admin-ui/dashboard.tsx:34
 msgid "Provider pool"
 msgstr "Provider pool"
 
@@ -1745,6 +1785,14 @@ msgstr "Provider route deleted"
 msgid "Provider route updated"
 msgstr "Provider route updated"
 
+#: src/admin-ui/connectivity.tsx:142
+msgid "Provider sites"
+msgstr "Provider sites"
+
+#: src/admin-ui/connectivity.tsx:31
+msgid "Provider sites responded. A site rate-limited the check."
+msgstr "Provider sites responded. A site rate-limited the check."
+
 #: src/admin-ui/models.tsx:1137
 msgid "Public model"
 msgstr "Public model"
@@ -1757,6 +1805,10 @@ msgstr "Public Model"
 msgid "Public model identity and client-facing metadata."
 msgstr "Public model identity and client-facing metadata."
 
+#: src/admin-ui/connectivity.tsx:143
+msgid "Public network references"
+msgstr "Public network references"
+
 #: src/admin-ui/logs.tsx:170
 msgid "Queue wait"
 msgstr "Queue wait"
@@ -1765,7 +1817,7 @@ msgstr "Queue wait"
 msgid "Queue wait · ms"
 msgstr "Queue wait · ms"
 
-#: src/admin-ui/accounts.tsx:360
+#: src/admin-ui/accounts.tsx:358
 msgid "Quota"
 msgstr "Quota"
 
@@ -1785,15 +1837,15 @@ msgstr "Quota observations are out of date. Waiting for a successful refresh."
 msgid "Quota recovery confirmed"
 msgstr "Quota recovery confirmed"
 
-#: src/admin-ui/accounts.tsx:647
+#: src/admin-ui/accounts.tsx:645
 msgid "Quota source"
 msgstr "Quota source"
 
-#: src/admin-ui/accounts.tsx:660
+#: src/admin-ui/accounts.tsx:658
 msgid "Quota summary unavailable"
 msgstr "Quota summary unavailable"
 
-#: src/admin-ui/accounts.tsx:991
+#: src/admin-ui/accounts.tsx:983
 msgid "Quota unavailable"
 msgstr "Quota unavailable"
 
@@ -1817,7 +1869,7 @@ msgstr "Rate limit"
 msgid "rate limited"
 msgstr "rate limited"
 
-#: src/admin-ui/accounts.tsx:1156
+#: src/admin-ui/accounts.tsx:1148
 msgid "Raw refresh token"
 msgstr "Raw refresh token"
 
@@ -1845,12 +1897,12 @@ msgstr "Recent observation segments"
 msgid "Recent requests"
 msgstr "Recent requests"
 
-#: src/admin-ui/accounts.tsx:372
+#: src/admin-ui/accounts.tsx:370
 msgid "Reconnect"
 msgstr "Reconnect"
 
-#: src/admin-ui/accounts.tsx:260
-#: src/admin-ui/accounts.tsx:267
+#: src/admin-ui/accounts.tsx:258
+#: src/admin-ui/accounts.tsx:265
 msgid "Reconnect Antigravity"
 msgstr "Reconnect Antigravity"
 
@@ -1881,7 +1933,7 @@ msgid "Redeeming"
 msgstr "Redeeming"
 
 #: src/admin-ui/analytics-panel.tsx:293
-#: src/App.tsx:305
+#: src/App.tsx:303
 msgid "Refresh"
 msgstr "Refresh"
 
@@ -1889,7 +1941,7 @@ msgstr "Refresh"
 msgid "Refresh analytics"
 msgstr "Refresh analytics"
 
-#: src/App.tsx:342
+#: src/App.tsx:340
 msgid "Refresh the admin data to load the overview."
 msgstr "Refresh the admin data to load the overview."
 
@@ -1909,7 +1961,7 @@ msgstr "Refreshing analytics…"
 msgid "Register an exact public model name clients may send."
 msgstr "Register an exact public model name clients may send."
 
-#: src/admin-ui/accounts.tsx:1170
+#: src/admin-ui/accounts.tsx:1162
 msgid "Register an upstream credential for relay scheduling."
 msgstr "Register an upstream credential for relay scheduling."
 
@@ -1918,19 +1970,23 @@ msgstr "Register an upstream credential for relay scheduling."
 msgid "Relay analytics"
 msgstr "Relay analytics"
 
-#: src/admin-ui/client-setup.tsx:537
+#: src/admin-ui/client-setup.tsx:535
 msgid "Relay API key"
 msgstr "Relay API key"
 
-#: src/App.tsx:256
+#: src/App.tsx:254
 msgid "Relay control plane"
 msgstr "Relay control plane"
 
-#: src/admin-ui/accounts.tsx:985
+#: src/admin-ui/accounts.tsx:977
 msgid "Relay endpoint"
 msgstr "Relay endpoint"
 
-#: src/App.tsx:192
+#: src/admin-ui/connectivity.tsx:119
+msgid "Relay network check"
+msgstr "Relay network check"
+
+#: src/App.tsx:190
 msgid "Relay operations console"
 msgstr "Relay operations console"
 
@@ -1942,9 +1998,9 @@ msgstr "Relay result and accounting for this completed attempt."
 msgid "Relay status, latency, model, sanitized routing metadata, and token accounting."
 msgstr "Relay status, latency, model, sanitized routing metadata, and token accounting."
 
-#: src/admin-ui/accounts.tsx:683
-#: src/admin-ui/accounts.tsx:745
-#: src/admin-ui/accounts.tsx:1061
+#: src/admin-ui/accounts.tsx:681
+#: src/admin-ui/accounts.tsx:743
+#: src/admin-ui/accounts.tsx:1053
 msgid "Remaining"
 msgstr "Remaining"
 
@@ -1987,9 +2043,9 @@ msgstr "Requests appear here after clients call the relay."
 msgid "Requires an active account, usable credits and no upstream spending or authentication restriction. Reopen this dialog to check again."
 msgstr "Requires an active account, usable credits and no upstream spending or authentication restriction. Reopen this dialog to check again."
 
-#: src/admin-ui/accounts.tsx:686
-#: src/admin-ui/accounts.tsx:748
-#: src/admin-ui/accounts.tsx:1064
+#: src/admin-ui/accounts.tsx:684
+#: src/admin-ui/accounts.tsx:746
+#: src/admin-ui/accounts.tsx:1056
 msgid "Reset"
 msgstr "Reset"
 
@@ -1997,15 +2053,15 @@ msgstr "Reset"
 msgid "Reset boundary changed"
 msgstr "Reset boundary changed"
 
-#: src/admin-ui/accounts.tsx:1017
+#: src/admin-ui/accounts.tsx:1009
 msgid "Reset credit"
 msgstr "Reset credit"
 
-#: src/admin-ui/accounts.tsx:980
+#: src/admin-ui/accounts.tsx:972
 msgid "Reset credits"
 msgstr "Reset credits"
 
-#: src/admin-ui/client-setup.tsx:553
+#: src/admin-ui/client-setup.tsx:551
 msgid "Responses routed"
 msgstr "Responses routed"
 
@@ -2017,7 +2073,7 @@ msgstr "retry index"
 msgid "Retry-After"
 msgstr "Retry-After"
 
-#: src/admin-ui/accounts.tsx:519
+#: src/admin-ui/accounts.tsx:517
 #: src/admin-ui/models.tsx:286
 #: src/admin-ui/models.tsx:519
 #: src/admin-ui/models.tsx:863
@@ -2025,15 +2081,15 @@ msgstr "Retry-After"
 msgid "Role"
 msgstr "Role"
 
-#: src/admin-ui/client-setup.tsx:589
+#: src/admin-ui/client-setup.tsx:587
 msgid "Routable Responses models"
 msgstr "Routable Responses models"
 
-#: src/admin-ui/client-setup.tsx:729
+#: src/admin-ui/client-setup.tsx:726
 msgid "Route"
 msgstr "Route"
 
-#: src/admin-ui/accounts.tsx:1377
+#: src/admin-ui/accounts.tsx:1369
 msgid "Route binding"
 msgstr "Route binding"
 
@@ -2049,7 +2105,7 @@ msgstr "Route enabled"
 msgid "Routes"
 msgstr "Routes"
 
-#: src/admin-ui/accounts.tsx:1371
+#: src/admin-ui/accounts.tsx:1363
 msgid "Routing and limits"
 msgstr "Routing and limits"
 
@@ -2066,11 +2122,11 @@ msgstr "Routing rejections"
 msgid "RPM"
 msgstr "RPM"
 
-#: src/admin-ui/accounts.tsx:210
+#: src/admin-ui/accounts.tsx:208
 msgid "running"
 msgstr "running"
 
-#: src/admin-ui/accounts.tsx:441
+#: src/admin-ui/accounts.tsx:439
 msgid "Running requests"
 msgstr "Running requests"
 
@@ -2084,13 +2140,13 @@ msgstr "Runtime"
 msgid "Sampling gap"
 msgstr "Sampling gap"
 
-#: src/admin-ui/accounts.tsx:1433
+#: src/admin-ui/accounts.tsx:1425
 #: src/admin-ui/models.tsx:486
 #: src/admin-ui/models.tsx:814
 msgid "Save changes"
 msgstr "Save changes"
 
-#: src/admin-ui/accounts.tsx:1406
+#: src/admin-ui/accounts.tsx:1398
 msgid "Schedulable"
 msgstr "Schedulable"
 
@@ -2102,7 +2158,7 @@ msgstr "Search historical names or IDs"
 msgid "Search model, display name, or family"
 msgstr "Search model, display name, or family"
 
-#: src/admin-ui/accounts.tsx:908
+#: src/admin-ui/accounts.tsx:900
 #: src/admin-ui/quota-capacity.tsx:70
 msgid "Secondary"
 msgstr "Secondary"
@@ -2131,11 +2187,11 @@ msgstr "Service tiers"
 msgid "Session affinity and route selections"
 msgstr "Session affinity and route selections"
 
-#: src/admin-ui/client-setup.tsx:609
+#: src/admin-ui/client-setup.tsx:607
 msgid "Set the relay key and download the Desktop compatibility catalog before starting Codex."
 msgstr "Set the relay key and download the Desktop compatibility catalog before starting Codex."
 
-#: src/admin-ui/client-setup.tsx:684
+#: src/admin-ui/client-setup.tsx:682
 msgid "Set TOKEN_TOXICATION_API_KEY in the harness process environment, then merge these llm-pi-ai provider routes into ~/.dsh/settings.yaml. Keep existing keys; the harness applies changes on the next request."
 msgstr "Set TOKEN_TOXICATION_API_KEY in the harness process environment, then merge these llm-pi-ai provider routes into ~/.dsh/settings.yaml. Keep existing keys; the harness applies changes on the next request."
 
@@ -2151,20 +2207,20 @@ msgstr "Settled baseline"
 msgid "Showing an older snapshot"
 msgstr "Showing an older snapshot"
 
-#: src/App.tsx:231
+#: src/App.tsx:229
 msgid "Sign in"
 msgstr "Sign in"
 
-#: src/admin-ui/accounts.tsx:1431
+#: src/admin-ui/accounts.tsx:1423
 msgid "Sign in with Antigravity"
 msgstr "Sign in with Antigravity"
 
-#: src/admin-ui/accounts.tsx:876
-#: src/admin-ui/accounts.tsx:1429
+#: src/admin-ui/accounts.tsx:868
+#: src/admin-ui/accounts.tsx:1421
 msgid "Sign in with Codex"
 msgstr "Sign in with Codex"
 
-#: src/App.tsx:317
+#: src/App.tsx:315
 msgid "Sign out"
 msgstr "Sign out"
 
@@ -2184,18 +2240,22 @@ msgstr "Signed out"
 msgid "Since service startup"
 msgstr "Since service startup"
 
-#: src/admin-ui/accounts.tsx:1005
+#: src/admin-ui/connectivity.tsx:25
+msgid "Some sites responded. Check the network path to the unreachable providers."
+msgstr "Some sites responded. Check the network path to the unreachable providers."
+
+#: src/admin-ui/accounts.tsx:997
 msgid "Spending limit"
 msgstr "Spending limit"
 
-#: src/admin-ui/accounts.tsx:852
+#: src/admin-ui/accounts.tsx:844
 msgid "Start a new sign-in to try again."
 msgstr "Start a new sign-in to try again."
 
-#: src/admin-ui/accounts.tsx:435
-#: src/admin-ui/accounts.tsx:525
-#: src/admin-ui/accounts.tsx:1020
-#: src/admin-ui/accounts.tsx:1067
+#: src/admin-ui/accounts.tsx:433
+#: src/admin-ui/accounts.tsx:523
+#: src/admin-ui/accounts.tsx:1012
+#: src/admin-ui/accounts.tsx:1059
 #: src/admin-ui/api-keys.tsx:295
 #: src/admin-ui/logs.tsx:299
 #: src/admin-ui/logs.tsx:406
@@ -2211,7 +2271,7 @@ msgstr "Status"
 msgid "Storage"
 msgstr "Storage"
 
-#: src/App.tsx:488
+#: src/App.tsx:486
 msgid "Store this value now"
 msgstr "Store this value now"
 
@@ -2231,7 +2291,7 @@ msgstr "strip {params}"
 msgid "Strip request params"
 msgstr "Strip request params"
 
-#: src/admin-ui/accounts.tsx:944
+#: src/admin-ui/accounts.tsx:936
 msgid "Subscription quota reported by this Codex account."
 msgstr "Subscription quota reported by this Codex account."
 
@@ -2259,7 +2319,7 @@ msgstr "System"
 msgid "The relay manages the Codex device-login credential; no token is editable here."
 msgstr "The relay manages the Codex device-login credential; no token is editable here."
 
-#: src/admin-ui/accounts.tsx:1110
+#: src/admin-ui/accounts.tsx:1102
 msgid "The relay returned no Codex quota windows."
 msgstr "The relay returned no Codex quota windows."
 
@@ -2279,7 +2339,7 @@ msgstr "Theme: {activeThemeLabel}"
 msgid "This account uses a manually entered refresh token. New accounts should use Codex device login."
 msgstr "This account uses a manually entered refresh token. New accounts should use Codex device login."
 
-#: src/admin-ui/shared.tsx:43
+#: src/admin-ui/shared.tsx:46
 msgid "This admin location does not exist."
 msgstr "This admin location does not exist."
 
@@ -2291,7 +2351,7 @@ msgstr "This API key may have been deleted or the link is incomplete."
 msgid "This Catalog Model may have been deleted or the link is incomplete."
 msgstr "This Catalog Model may have been deleted or the link is incomplete."
 
-#: src/admin-ui/accounts.tsx:321
+#: src/admin-ui/accounts.tsx:319
 msgid "This provider account may have been deleted or the link is incomplete."
 msgstr "This provider account may have been deleted or the link is incomplete."
 
@@ -2303,7 +2363,7 @@ msgstr "This Provider Model Route may have been deleted or the link is incomplet
 msgid "This Request Log may have aged out of the current log collection or the link is incomplete."
 msgstr "This Request Log may have aged out of the current log collection or the link is incomplete."
 
-#: src/App.tsx:482
+#: src/App.tsx:480
 msgid "This secret is shown once."
 msgstr "This secret is shown once."
 
@@ -2311,7 +2371,7 @@ msgstr "This secret is shown once."
 msgid "This segment has ended without enough reliable data for an estimate."
 msgstr "This segment has ended without enough reliable data for an estimate."
 
-#: src/admin-ui/accounts.tsx:646
+#: src/admin-ui/accounts.tsx:644
 msgid "Tier"
 msgstr "Tier"
 
@@ -2335,6 +2395,14 @@ msgstr "Time range"
 #: src/admin-ui/analytics-panel.tsx:451
 msgid "Time to first token · ms"
 msgstr "Time to first token · ms"
+
+#: src/admin-ui/connectivity.tsx:40
+msgid "Timed out"
+msgstr "Timed out"
+
+#: src/admin-ui/connectivity.tsx:44
+msgid "TLS handshake failed"
+msgstr "TLS handshake failed"
 
 #: src/admin-ui/analytics-panel.tsx:585
 #: src/admin-ui/logs.tsx:179
@@ -2382,7 +2450,7 @@ msgstr "TTFT P95"
 msgid "Unable to connect Codex account"
 msgstr "Unable to connect Codex account"
 
-#: src/admin-ui/accounts.tsx:631
+#: src/admin-ui/accounts.tsx:629
 msgid "Unable to load account data"
 msgstr "Unable to load account data"
 
@@ -2394,7 +2462,7 @@ msgstr "Unable to load Codex quota"
 msgid "Unable to load Gemini account data"
 msgstr "Unable to load Gemini account data"
 
-#: src/admin-ui/accounts.tsx:966
+#: src/admin-ui/accounts.tsx:958
 msgid "Unable to load quota"
 msgstr "Unable to load quota"
 
@@ -2420,7 +2488,7 @@ msgstr "Uncached input"
 msgid "Unclassified input"
 msgstr "Unclassified input"
 
-#: src/admin-ui/client-setup.tsx:530
+#: src/admin-ui/client-setup.tsx:528
 msgid "Unexpected key prefix"
 msgstr "Unexpected key prefix"
 
@@ -2428,14 +2496,14 @@ msgstr "Unexpected key prefix"
 msgid "Unfiltered process counters. Not affected by the history range, model or account filters; resets on restart."
 msgstr "Unfiltered process counters. Not affected by the history range, model or account filters; resets on restart."
 
-#: src/admin-ui/accounts.tsx:640
-#: src/admin-ui/accounts.tsx:644
-#: src/admin-ui/accounts.tsx:647
-#: src/admin-ui/accounts.tsx:714
-#: src/admin-ui/accounts.tsx:764
-#: src/admin-ui/accounts.tsx:973
-#: src/admin-ui/accounts.tsx:976
-#: src/admin-ui/accounts.tsx:1089
+#: src/admin-ui/accounts.tsx:638
+#: src/admin-ui/accounts.tsx:642
+#: src/admin-ui/accounts.tsx:645
+#: src/admin-ui/accounts.tsx:712
+#: src/admin-ui/accounts.tsx:762
+#: src/admin-ui/accounts.tsx:965
+#: src/admin-ui/accounts.tsx:968
+#: src/admin-ui/accounts.tsx:1081
 #: src/admin-ui/helpers.tsx:133
 #: src/admin-ui/helpers.tsx:440
 #: src/admin-ui/helpers.tsx:442
@@ -2455,12 +2523,12 @@ msgstr "unknown"
 msgid "Unknown"
 msgstr "Unknown"
 
-#: src/admin-ui/accounts.tsx:1393
+#: src/admin-ui/accounts.tsx:1385
 #: src/admin-ui/helpers.tsx:518
 msgid "Unlimited"
 msgstr "Unlimited"
 
-#: src/admin-ui/accounts.tsx:916
+#: src/admin-ui/accounts.tsx:908
 msgid "Unreported"
 msgstr "Unreported"
 
@@ -2469,7 +2537,7 @@ msgstr "Unreported"
 msgid "until {0}"
 msgstr "until {0}"
 
-#: src/admin-ui/accounts.tsx:1169
+#: src/admin-ui/accounts.tsx:1161
 msgid "Update routing details or replace the upstream credential."
 msgstr "Update routing details or replace the upstream credential."
 
@@ -2482,15 +2550,15 @@ msgstr "Updated {0}"
 msgid "Upstream"
 msgstr "Upstream"
 
-#: src/admin-ui/accounts.tsx:1156
+#: src/admin-ui/accounts.tsx:1148
 msgid "Upstream API key"
 msgstr "Upstream API key"
 
-#: src/admin-ui/accounts.tsx:1161
+#: src/admin-ui/accounts.tsx:1153
 msgid "Upstream credential"
 msgstr "Upstream credential"
 
-#: src/admin-ui/accounts.tsx:143
+#: src/admin-ui/accounts.tsx:141
 msgid "Upstream credentials used by model routes."
 msgstr "Upstream credentials used by model routes."
 
@@ -2498,7 +2566,7 @@ msgstr "Upstream credentials used by model routes."
 msgid "Upstream model"
 msgstr "Upstream model"
 
-#: src/admin-ui/accounts.tsx:516
+#: src/admin-ui/accounts.tsx:514
 #: src/admin-ui/models.tsx:277
 #: src/admin-ui/models.tsx:513
 #: src/admin-ui/models.tsx:851
@@ -2513,7 +2581,7 @@ msgstr "Upstream model ID"
 msgid "Upstream observations"
 msgstr "Upstream observations"
 
-#: src/admin-ui/accounts.tsx:1379
+#: src/admin-ui/accounts.tsx:1371
 msgid "Upstream path"
 msgstr "Upstream path"
 
@@ -2522,23 +2590,23 @@ msgstr "Upstream path"
 msgid "Usage"
 msgstr "Usage"
 
-#: src/admin-ui/accounts.tsx:670
+#: src/admin-ui/accounts.tsx:668
 msgid "Usage windows"
 msgstr "Usage windows"
 
-#: src/admin-ui/client-setup.tsx:517
+#: src/admin-ui/client-setup.tsx:515
 msgid "Use a relay API key secret"
 msgstr "Use a relay API key secret"
 
-#: src/App.tsx:201
+#: src/App.tsx:199
 msgid "Use the credentials from your service environment."
 msgstr "Use the credentials from your service environment."
 
-#: src/admin-ui/accounts.tsx:1409
+#: src/admin-ui/accounts.tsx:1401
 msgid "Use this account for relay traffic"
 msgstr "Use this account for relay traffic"
 
-#: src/App.tsx:208
+#: src/App.tsx:206
 msgid "Username"
 msgstr "Username"
 
@@ -2550,7 +2618,7 @@ msgstr "View data table"
 msgid "Visibility"
 msgstr "Visibility"
 
-#: src/admin-ui/accounts.tsx:845
+#: src/admin-ui/accounts.tsx:837
 msgid "Waiting for Codex sign-in to complete…"
 msgstr "Waiting for Codex sign-in to complete…"
 
@@ -2562,7 +2630,7 @@ msgstr "Waiting for requests to finish and quota to settle."
 msgid "Waiting for the first quota observation."
 msgstr "Waiting for the first quota observation."
 
-#: src/admin-ui/accounts.tsx:522
+#: src/admin-ui/accounts.tsx:520
 #: src/admin-ui/models.tsx:522
 #: src/admin-ui/models.tsx:869
 #: src/admin-ui/models.tsx:1244
@@ -2577,11 +2645,11 @@ msgstr "Weight applies among healthy routes with the same role. Primary routes a
 msgid "Weighted by valid input tokens, not an average of request percentages. Missing cache metadata is excluded."
 msgstr "Weighted by valid input tokens, not an average of request percentages. Missing cache metadata is excluded."
 
-#: src/admin-ui/accounts.tsx:680
-#: src/admin-ui/accounts.tsx:1058
+#: src/admin-ui/accounts.tsx:678
+#: src/admin-ui/accounts.tsx:1050
 msgid "Window"
 msgstr "Window"
 
-#: src/admin-ui/client-setup.tsx:665
+#: src/admin-ui/client-setup.tsx:663
 msgid "Writes a fallback models.json file and a provider extension that refreshes the relay catalog. Back up existing Pi configuration first."
 msgstr "Writes a fallback models.json file and a provider extension that refreshes the relay catalog. Back up existing Pi configuration first."
