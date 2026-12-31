@@ -10,6 +10,9 @@ export type AnalyticsSelection = {
 export const selectionKey = (query: AnalyticsSelection) =>
   JSON.stringify([query.range, query.model ?? null, query.accountId ?? null, query.rankBy]);
 
+export const refreshInterval = (range: AnalyticsRange) =>
+  range === "30d" || range === "60d" ? 60_000 : range === "7d" ? 30_000 : 15_000;
+
 export type AnalyticsSnapshot = {
   key: string;
   data: AnalyticsResponse | null;

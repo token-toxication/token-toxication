@@ -16,6 +16,7 @@ import {
 } from "./analytics-presentation";
 import {
   createAnalyticsLoader,
+  refreshInterval,
   ratio,
   selectionKey,
   type AnalyticsSelection,
@@ -60,7 +61,7 @@ function useAnalytics(query: AnalyticsSelection) {
     };
     refresh.current = load;
     load();
-    const timer = window.setInterval(load, 15_000);
+    const timer = window.setInterval(load, refreshInterval(range));
     document.addEventListener("visibilitychange", load);
     return () => {
       loader.dispose();
@@ -262,7 +263,13 @@ export default function AnalyticsPanel() {
           <Select
             value={query.range}
             onValueChange={(range) => {
-              if (range === "1h" || range === "24h" || range === "7d")
+              if (
+                range === "1h" ||
+                range === "24h" ||
+                range === "7d" ||
+                range === "30d" ||
+                range === "60d"
+              )
                 setQuery({ ...query, range });
             }}
           >
@@ -279,6 +286,12 @@ export default function AnalyticsPanel() {
                 </SelectItem>
                 <SelectItem value="7d">
                   <Trans>Last 7 days</Trans>
+                </SelectItem>
+                <SelectItem value="30d">
+                  <Trans>Last 30 days</Trans>
+                </SelectItem>
+                <SelectItem value="60d">
+                  <Trans>Last 60 days</Trans>
                 </SelectItem>
               </SelectGroup>
             </SelectContent>
@@ -349,7 +362,9 @@ export default function AnalyticsPanel() {
               <Trans>Updated {new Date(history.generatedAt).toLocaleTimeString()}</Trans>
             </span>
             <span>
-              <Trans>Refreshes every 15 seconds while visible</Trans>
+              <Trans>
+                Refreshes every {refreshInterval(query.range) / 1000} seconds while visible
+              </Trans>
             </span>
             {snapshot?.pending ? (
               <span role="status">

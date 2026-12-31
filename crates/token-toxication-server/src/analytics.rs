@@ -22,7 +22,6 @@ use crate::{
     },
 };
 
-const CACHE_TTL: Duration = Duration::from_secs(10);
 const QUERY_TIMEOUT: Duration = Duration::from_secs(5);
 const MAX_CACHE_ENTRIES: usize = 16;
 
@@ -35,6 +34,11 @@ pub enum AnalyticsRange {
     Day,
     #[serde(rename = "7d")]
     Week,
+    #[serde(rename = "30d")]
+    ThirtyDays,
+    /// The longest supported historical window.
+    #[serde(rename = "60d")]
+    SixtyDays,
 }
 
 impl AnalyticsRange {
@@ -43,6 +47,18 @@ impl AnalyticsRange {
             Self::Hour => (60, 60),
             Self::Day => (300, 288),
             Self::Week => (3600, 168),
+            Self::ThirtyDays => (10_800, 240),
+            Self::SixtyDays => (21_600, 240),
+        }
+    }
+
+    /// Longer windows are more expensive to rescan, so their cached snapshots
+    /// stay fresh for longer. Clients poll no faster than this interval.
+    fn cache_ttl(self) -> Duration {
+        match self {
+            Self::Hour | Self::Day => Duration::from_secs(10),
+            Self::Week => Duration::from_secs(30),
+            Self::ThirtyDays | Self::SixtyDays => Duration::from_secs(60),
         }
     }
 }
@@ -245,7 +261,7 @@ impl AnalyticsReader {
             .lock()
             .expect("analytics cache poisoned")
             .iter()
-            .find(|(key, at, _)| key == query && at.elapsed() < CACHE_TTL)
+            .find(|(key, at, _)| key == query && at.elapsed() < key.range.cache_ttl())
             .map(|(_, _, history)| history.clone())
     }
 
@@ -299,7 +315,7 @@ impl AnalyticsReader {
             }
             let result = query::history(conn, &query, Utc::now())?;
             let mut cache = reader.cache.lock().expect("analytics cache poisoned");
-            cache.retain(|(key, at, _)| key != &query && at.elapsed() < CACHE_TTL);
+            cache.retain(|(key, at, _)| key != &query && at.elapsed() < key.range.cache_ttl());
             while cache.len() >= MAX_CACHE_ENTRIES {
                 cache.pop_front();
             }

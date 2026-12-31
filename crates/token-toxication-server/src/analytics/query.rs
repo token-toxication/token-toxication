@@ -1,3 +1,5 @@
+use std::collections::{BTreeMap, HashMap};
+
 use chrono::{DateTime, Utc};
 use rusqlite::{Connection, Row, params, params_from_iter, types::Value};
 
@@ -5,22 +7,26 @@ use super::*;
 
 // Only these bounded metadata columns leave SQLite. Neither errors nor request
 // summaries are returned. Old/unknown classifications are never inferred.
+//
+// Each reader below selects only the expressions it consumes. The percentile
+// scan in particular avoids parsing request_summary for every successful row.
 const SCOPED: &str = r#"
 WITH scoped AS (
- SELECT l.*,
+ SELECT
    (unixepoch(l.created_at) - ?5) / ?6 AS bucket,
-   CASE WHEN outcome IN ('success','client_disconnect','server_shutdown',
+   CASE WHEN l.outcome IN ('success','client_disconnect','server_shutdown',
      'replay_missing_item','turn_state','invalid_request','rate_limited','overload',
      'incomplete','authorization','transport','upstream_error','client_error','other')
-     THEN outcome ELSE 'unknown' END AS result,
-   CASE WHEN transport IN ('http','http_sse','websocket') THEN transport ELSE 'unknown' END AS channel,
-   CASE WHEN json_valid(request_summary) THEN
-     json_extract(request_summary, '$.usageComplete') = 1 ELSE 0 END AS usage_ok
+     THEN l.outcome ELSE 'unknown' END AS result,
+   CASE WHEN json_valid(l.request_summary) THEN
+     json_extract(l.request_summary, '$.usageComplete') = 1 ELSE 0 END AS usage_ok,
+   l.input_tokens, l.output_tokens, l.cached_input_tokens,
+   l.attempt_index, l.is_overload_retry
  FROM request_logs l
- WHERE created_at >= ?1 AND created_at < ?2
-   AND (?3 IS NULL OR model = ?3)
-   AND (?4 IS NULL OR provider_account_id = ?4
-        OR (?4 = 'unassigned' AND provider_account_id IS NULL))
+ WHERE l.created_at >= ?1 AND l.created_at < ?2
+   AND (?3 IS NULL OR l.model = ?3)
+   AND (?4 IS NULL OR l.provider_account_id = ?4
+        OR (?4 = 'unassigned' AND l.provider_account_id IS NULL))
 )
 "#;
 
@@ -37,6 +43,56 @@ const AGGREGATES: &str = r#"
  COALESCE(SUM(COALESCE(usage_ok,0) AND cached_input_tokens BETWEEN 0 AND input_tokens),0),
  COALESCE(SUM(COALESCE(usage_ok,0)),0),
  COALESCE(SUM(attempt_index>0),0), COALESCE(SUM(is_overload_retry=1),0)
+"#;
+
+const MEASUREMENTS: &str = r#"
+WITH scoped AS (
+ SELECT (unixepoch(l.created_at) - ?5) / ?6 AS bucket,
+   l.ttft_ms, l.latency_ms, l.queue_wait_ms, l.otps
+ FROM request_logs l
+ WHERE l.created_at >= ?1 AND l.created_at < ?2
+   AND (?3 IS NULL OR l.model = ?3)
+   AND (?4 IS NULL OR l.provider_account_id = ?4
+        OR (?4 = 'unassigned' AND l.provider_account_id IS NULL))
+   AND l.outcome = 'success'
+)
+"#;
+
+const CLASSIFICATIONS: &str = r#"
+WITH scoped AS (
+ SELECT
+   CASE WHEN l.outcome IN ('success','client_disconnect','server_shutdown',
+     'replay_missing_item','turn_state','invalid_request','rate_limited','overload',
+     'incomplete','authorization','transport','upstream_error','client_error','other')
+     THEN l.outcome ELSE 'unknown' END AS result,
+   CASE WHEN l.transport IN ('http','http_sse','websocket') THEN l.transport ELSE 'unknown' END AS channel,
+   CAST(l.status_code AS TEXT) AS status_code
+ FROM request_logs l
+ WHERE l.created_at >= ?1 AND l.created_at < ?2
+   AND (?3 IS NULL OR l.model = ?3)
+   AND (?4 IS NULL OR l.provider_account_id = ?4
+        OR (?4 = 'unassigned' AND l.provider_account_id IS NULL))
+)
+"#;
+
+const RANKINGS: &str = r#"
+WITH scoped AS (
+ SELECT
+   l.model AS model, l.provider_account_id AS provider_account_id,
+   a.name AS account_name,
+   l.provider_account_id IS NOT NULL AND a.id IS NULL AS deleted,
+   CASE WHEN l.outcome IN ('success','client_disconnect','server_shutdown',
+     'replay_missing_item','turn_state','invalid_request','rate_limited','overload',
+     'incomplete','authorization','transport','upstream_error','client_error','other')
+     THEN l.outcome ELSE 'unknown' END AS result,
+   l.input_tokens, l.output_tokens
+ FROM request_logs l
+ LEFT JOIN provider_accounts a ON a.id = l.provider_account_id
+ WHERE l.created_at >= ?1 AND l.created_at < ?2
+   AND (?3 IS NULL OR l.model = ?3)
+   AND (?4 IS NULL OR l.provider_account_id = ?4
+        OR (?4 = 'unassigned' AND l.provider_account_id IS NULL))
+)
 "#;
 
 fn stats(row: &Row<'_>) -> rusqlite::Result<AnalyticsStats> {
@@ -102,30 +158,63 @@ pub(super) fn history(
         models: vec![],
         accounts: vec![],
     };
-    let sql = format!(
-        "{SCOPED} SELECT -1, {AGGREGATES} FROM scoped UNION ALL SELECT bucket, {AGGREGATES} FROM scoped GROUP BY bucket"
-    );
+    // Every aggregate is additive, so one bucket scan also produces the summary.
+    let sql = format!("{SCOPED} SELECT bucket, {AGGREGATES} FROM scoped GROUP BY bucket");
     let mut stmt = tx.prepare(&sql)?;
     for row in stmt.query_map(params_from_iter(&binds), |row| {
         Ok((row.get::<_, i64>(0)?, stats(row)?))
     })? {
-        let (index, stats) = row?;
-        *stats_at(&mut history, index)? = stats;
+        let (index, bucket_stats) = row?;
+        add_stats(&mut history.summary, &bucket_stats);
+        *stats_at(&mut history, index)? = bucket_stats;
     }
     drop(stmt);
 
-    // Exact nearest-rank selection is linear-time and much cheaper than sorting
-    // eight copies of every value with SQLite window functions. Bound memory
-    // explicitly; over-limit queries fail rather than silently sampling.
-    const MAX_MEASURED_ATTEMPTS: usize = 500_000;
-    let mut measurements: Vec<[Vec<f64>; 4]> = (0..=count)
+    if history.summary.success > 0 {
+        collect_measurements(&tx, &binds, &mut history, count)?;
+    }
+    collect_classifications(&tx, &binds, &mut history)?;
+    collect_rankings(&tx, &binds, &mut history)?;
+    tx.commit()?;
+    Ok(history)
+}
+
+fn add_stats(total: &mut AnalyticsStats, bucket: &AnalyticsStats) {
+    total.attempts += bucket.attempts;
+    total.success += bucket.success;
+    total.failures += bucket.failures;
+    total.client_disconnect += bucket.client_disconnect;
+    total.server_shutdown += bucket.server_shutdown;
+    total.unknown += bucket.unknown;
+    total.input_tokens += bucket.input_tokens;
+    total.output_tokens += bucket.output_tokens;
+    total.classified_input_tokens += bucket.classified_input_tokens;
+    total.cached_input_tokens += bucket.cached_input_tokens;
+    total.cache_samples += bucket.cache_samples;
+    total.complete_usage_samples += bucket.complete_usage_samples;
+    total.retry_attempts += bucket.retry_attempts;
+    total.overload_retries += bucket.overload_retries;
+}
+
+/// Exact nearest-rank selection is linear-time and much cheaper than sorting
+/// eight copies of every value with SQLite window functions. Samples are kept
+/// once, grouped by bucket; each metric is merged into the summary separately
+/// so the request peak stays bounded. Over-limit queries fail rather than
+/// silently sampling.
+fn collect_measurements(
+    conn: &Connection,
+    binds: &[Value],
+    history: &mut AnalyticsHistory,
+    count: i64,
+) -> rusqlite::Result<()> {
+    const MAX_MEASURED_ATTEMPTS: usize = 2_000_000;
+    let mut measurements: Vec<[Vec<f64>; 4]> = (0..count)
         .map(|_| std::array::from_fn(|_| Vec::new()))
         .collect();
-    let sql = format!(
-        "{SCOPED} SELECT bucket,ttft_ms,latency_ms,queue_wait_ms,otps FROM scoped WHERE result='success'"
-    );
-    let mut stmt = tx.prepare(&sql)?;
-    let rows = stmt.query_map(params_from_iter(&binds), |row| {
+    let sql =
+        format!("{MEASUREMENTS} SELECT bucket,ttft_ms,latency_ms,queue_wait_ms,otps FROM scoped");
+    let mut stmt = conn.prepare(&sql)?;
+    let rows = stmt.query_map(params_from_iter(&binds[..6]), |row| {
         Ok((
             row.get::<_, i64>(0)?,
             [
@@ -141,61 +230,188 @@ pub(super) fn history(
             return Err(rusqlite::Error::InvalidQuery);
         }
         let (index, values) = row?;
+        let bucket = usize::try_from(index)
+            .ok()
+            .and_then(|index| measurements.get_mut(index))
+            .ok_or(rusqlite::Error::InvalidQuery)?;
         for (metric, value) in values.into_iter().enumerate() {
             if let Some(value) = value
                 .filter(|value| value.is_finite() && *value >= 0.0 && (metric != 3 || *value > 0.0))
             {
-                measurements[0][metric].push(value);
-                measurements[index as usize + 1][metric].push(value);
+                bucket[metric].push(value);
             }
         }
     }
     drop(stmt);
-    for (index, values) in measurements.into_iter().enumerate() {
-        let stats = stats_at(&mut history, index as i64 - 1)?;
-        let [ttft, latency, queue, otps] = values.map(percentiles);
+
+    for (index, samples) in measurements.iter_mut().enumerate() {
+        let stats = stats_at(history, index as i64)?;
+        let [ttft, latency, queue, otps] = samples.each_mut().map(|values| percentiles(values));
         stats.ttft = ttft;
         stats.latency = latency;
         stats.queue = queue;
         stats.otps = otps;
     }
-    for (column, target) in [
-        ("result", &mut history.outcomes),
-        ("channel", &mut history.transports),
-        ("status_code", &mut history.statuses),
-    ] {
-        let sql = format!(
-            "{SCOPED} SELECT CAST({column} AS TEXT),COUNT(*) FROM scoped GROUP BY {column} ORDER BY COUNT(*) DESC,{column}"
-        );
-        *target = tx
-            .prepare(&sql)?
-            .query_map(params_from_iter(&binds), |row| {
-                Ok(AnalyticsCount {
-                    name: row.get(0)?,
-                    count: row.get(1)?,
-                })
-            })?
-            .collect::<rusqlite::Result<_>>()?;
+    for metric in 0..4 {
+        let total = measurements
+            .iter()
+            .map(|bucket| bucket[metric].len())
+            .sum::<usize>();
+        let mut merged = Vec::with_capacity(total);
+        for bucket in &mut measurements {
+            merged.append(&mut bucket[metric]);
+        }
+        let percentiles = percentiles(&mut merged);
+        match metric {
+            0 => history.summary.ttft = percentiles,
+            1 => history.summary.latency = percentiles,
+            2 => history.summary.queue = percentiles,
+            _ => history.summary.otps = percentiles,
+        }
     }
-    history.models = ranking(
-        &tx,
-        &binds,
-        AnalyticsDimension::Model,
-        query.rank_by,
-        &history.summary,
-    )?;
-    history.accounts = ranking(
-        &tx,
-        &binds,
-        AnalyticsDimension::Account,
-        query.rank_by,
-        &history.summary,
-    )?;
-    tx.commit()?;
-    Ok(history)
+    Ok(())
 }
 
-fn percentiles(mut values: Vec<f64>) -> AnalyticsPercentiles {
+fn collect_classifications(
+    conn: &Connection,
+    binds: &[Value],
+    history: &mut AnalyticsHistory,
+) -> rusqlite::Result<()> {
+    let sql = format!(
+        "{CLASSIFICATIONS} SELECT result,channel,status_code,COUNT(*) FROM scoped GROUP BY result,channel,status_code"
+    );
+    let mut outcomes = BTreeMap::new();
+    let mut transports = BTreeMap::new();
+    let mut statuses = BTreeMap::new();
+    let mut stmt = conn.prepare(&sql)?;
+    for row in stmt.query_map(params_from_iter(&binds[..4]), |row| {
+        Ok((
+            row.get::<_, String>(0)?,
+            row.get::<_, String>(1)?,
+            row.get::<_, String>(2)?,
+            row.get::<_, u64>(3)?,
+        ))
+    })? {
+        let (result, channel, status, count) = row?;
+        *outcomes.entry(result).or_default() += count;
+        *transports.entry(channel).or_default() += count;
+        *statuses.entry(status).or_default() += count;
+    }
+    history.outcomes = sorted_counts(outcomes);
+    history.transports = sorted_counts(transports);
+    history.statuses = sorted_counts(statuses);
+    Ok(())
+}
+
+fn collect_rankings(
+    conn: &Connection,
+    binds: &[Value],
+    history: &mut AnalyticsHistory,
+) -> rusqlite::Result<()> {
+    let sql = format!(
+        r#"{RANKINGS} SELECT model,provider_account_id,account_name,deleted,COUNT(*),
+      SUM(result NOT IN ('success','client_disconnect','server_shutdown','unknown')),
+      SUM(input_tokens+output_tokens)
+      FROM scoped GROUP BY model,provider_account_id"#
+    );
+    let mut models: HashMap<Option<String>, AnalyticsGroup> = HashMap::new();
+    let mut accounts: HashMap<Option<String>, AnalyticsGroup> = HashMap::new();
+    let mut stmt = conn.prepare(&sql)?;
+    for row in stmt.query_map(params_from_iter(&binds[..4]), |row| {
+        Ok((
+            row.get::<_, Option<String>>(0)?,
+            row.get::<_, Option<String>>(1)?,
+            row.get::<_, Option<String>>(2)?,
+            row.get::<_, bool>(3)?,
+            row.get::<_, u64>(4)?,
+            row.get::<_, u64>(5)?,
+            row.get::<_, u64>(6)?,
+        ))
+    })? {
+        let (model, account_id, account_name, deleted, attempts, failures, tokens) = row?;
+        let model_group = models
+            .entry(model.clone())
+            .or_insert_with(|| AnalyticsGroup {
+                id: model.clone(),
+                name: model,
+                deleted: false,
+                other: false,
+                attempts: 0,
+                failures: 0,
+                tokens: 0,
+            });
+        model_group.attempts += attempts;
+        model_group.failures += failures;
+        model_group.tokens += tokens;
+        let account_group = accounts
+            .entry(account_id.clone())
+            .or_insert_with(|| AnalyticsGroup {
+                id: account_id,
+                name: account_name,
+                deleted,
+                other: false,
+                attempts: 0,
+                failures: 0,
+                tokens: 0,
+            });
+        account_group.attempts += attempts;
+        account_group.failures += failures;
+        account_group.tokens += tokens;
+    }
+    let rank = history.rank_by;
+    let models = finish_ranking(models, rank, &history.summary);
+    let accounts = finish_ranking(accounts, rank, &history.summary);
+    history.models = models;
+    history.accounts = accounts;
+    Ok(())
+}
+
+fn finish_ranking(
+    groups: HashMap<Option<String>, AnalyticsGroup>,
+    rank: AnalyticsRankBy,
+    summary: &AnalyticsStats,
+) -> Vec<AnalyticsGroup> {
+    let mut groups: Vec<_> = groups.into_values().collect();
+    groups.sort_by(|a, b| {
+        let left = match rank {
+            AnalyticsRankBy::Attempts => a.attempts,
+            AnalyticsRankBy::Tokens => a.tokens,
+            AnalyticsRankBy::Failures => a.failures,
+        };
+        let right = match rank {
+            AnalyticsRankBy::Attempts => b.attempts,
+            AnalyticsRankBy::Tokens => b.tokens,
+            AnalyticsRankBy::Failures => b.failures,
+        };
+        right.cmp(&left).then_with(|| a.id.cmp(&b.id))
+    });
+    groups.truncate(10);
+    let remainder = AnalyticsGroup {
+        id: None,
+        name: None,
+        deleted: false,
+        other: true,
+        attempts: summary.attempts - groups.iter().map(|g| g.attempts).sum::<u64>(),
+        failures: summary.failures - groups.iter().map(|g| g.failures).sum::<u64>(),
+        tokens: summary.input_tokens + summary.output_tokens
+            - groups.iter().map(|g| g.tokens).sum::<u64>(),
+    };
+    if remainder.attempts > 0 {
+        groups.push(remainder);
+    }
+    groups
+}
+
+fn sorted_counts(counts: BTreeMap<String, u64>) -> Vec<AnalyticsCount> {
+    let mut counts: Vec<_> = counts
+        .into_iter()
+        .map(|(name, count)| AnalyticsCount { name, count })
+        .collect();
+    counts.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.name.cmp(&b.name)));
+    counts
+}
+
+fn percentiles(values: &mut [f64]) -> AnalyticsPercentiles {
     let n = values.len();
     if n == 0 {
         return Default::default();
@@ -220,63 +436,6 @@ fn stats_at(history: &mut AnalyticsHistory, index: i64) -> rusqlite::Result<&mut
         .get_mut(index as usize)
         .map(|bucket| &mut bucket.stats)
         .ok_or(rusqlite::Error::InvalidQuery)
-}
-
-fn ranking(
-    conn: &Connection,
-    binds: &[Value],
-    dimension: AnalyticsDimension,
-    rank: AnalyticsRankBy,
-    summary: &AnalyticsStats,
-) -> rusqlite::Result<Vec<AnalyticsGroup>> {
-    let (id, name, deleted, join) = match dimension {
-        AnalyticsDimension::Model => ("s.model", "s.model", "0", ""),
-        AnalyticsDimension::Account => (
-            "s.provider_account_id",
-            "a.name",
-            "s.provider_account_id IS NOT NULL AND a.id IS NULL",
-            "LEFT JOIN provider_accounts a ON a.id=s.provider_account_id",
-        ),
-    };
-    let order = match rank {
-        AnalyticsRankBy::Attempts => "attempts",
-        AnalyticsRankBy::Tokens => "tokens",
-        AnalyticsRankBy::Failures => "failures",
-    };
-    let sql = format!(
-        r#"{SCOPED} SELECT {id}, {name}, {deleted}, COUNT(*) attempts,
-      SUM(result NOT IN ('success','client_disconnect','server_shutdown','unknown')) failures,
-      SUM(input_tokens+output_tokens) tokens FROM scoped s {join}
-      GROUP BY {id} ORDER BY {order} DESC,{id} LIMIT 10"#
-    );
-    let mut groups = conn
-        .prepare(&sql)?
-        .query_map(params_from_iter(binds), |row| {
-            Ok(AnalyticsGroup {
-                id: row.get(0)?,
-                name: row.get(1)?,
-                deleted: row.get(2)?,
-                other: false,
-                attempts: row.get(3)?,
-                failures: row.get(4)?,
-                tokens: row.get(5)?,
-            })
-        })?
-        .collect::<rusqlite::Result<Vec<_>>>()?;
-    let remainder = AnalyticsGroup {
-        id: None,
-        name: None,
-        deleted: false,
-        other: true,
-        attempts: summary.attempts - groups.iter().map(|g| g.attempts).sum::<u64>(),
-        failures: summary.failures - groups.iter().map(|g| g.failures).sum::<u64>(),
-        tokens: summary.input_tokens + summary.output_tokens
-            - groups.iter().map(|g| g.tokens).sum::<u64>(),
-    };
-    if remainder.attempts > 0 {
-        groups.push(remainder);
-    }
-    Ok(groups)
 }
 
 pub(super) fn options(
