@@ -126,6 +126,8 @@ fn empty_buckets_have_no_fabricated_performance_or_rates() {
         (AnalyticsRange::Hour, 60),
         (AnalyticsRange::Day, 288),
         (AnalyticsRange::Week, 168),
+        (AnalyticsRange::ThirtyDays, 240),
+        (AnalyticsRange::SixtyDays, 240),
     ] {
         let h = history(
             &mut conn,
@@ -140,6 +142,34 @@ fn empty_buckets_have_no_fabricated_performance_or_rates() {
         assert_eq!(h.summary.attempts, 0);
         assert!(h.buckets.iter().all(|b| b.stats.ttft.p50.is_none()));
         assert_eq!(h.buckets.iter().filter(|b| b.partial).count(), 1);
+    }
+}
+
+#[test]
+fn long_ranges_cover_their_nominal_window_with_bounded_buckets() {
+    let mut conn = fixture();
+    for (range, bucket_seconds, nominal_days) in [
+        (AnalyticsRange::ThirtyDays, 10_800, 30),
+        (AnalyticsRange::SixtyDays, 21_600, 60),
+    ] {
+        assert_eq!(range.dimensions(), (bucket_seconds, 240));
+        assert_eq!(bucket_seconds * 240, nominal_days * 24 * 3600);
+        let h = history(
+            &mut conn,
+            &AnalyticsQuery {
+                range,
+                ..Default::default()
+            },
+            now(),
+        )
+        .unwrap();
+        assert_eq!(h.buckets.len(), 240);
+        assert_eq!(h.bucket_duration_seconds, bucket_seconds as u64);
+        assert_eq!(
+            h.window_started_at.timestamp(),
+            h.buckets[0].started_at.timestamp()
+        );
+        assert_eq!(h.buckets.iter().filter(|bucket| bucket.partial).count(), 1);
     }
 }
 

@@ -3,8 +3,9 @@
 Open **Metrics** in the sidebar (`/analytics`) for ECharts and authenticated
 SQLite-backed analytics. Overview keeps the provider pool and recent requests.
 The existing `/metrics` URL remains the runtime JSON endpoint, not a UI page.
-Choose the last hour, 24 hours, or seven days, then optionally filter by model or provider
-account. Historical account search includes deleted accounts; those rows retain
+Choose the last hour, 24 hours, seven days, 30 days, or 60 days, then optionally
+filter by model or provider account. Sixty days is the longest supported
+window. Historical account search includes deleted accounts; those rows retain
 their stable IDs rather than disappearing from totals.
 
 ## Reading the charts
@@ -90,20 +91,27 @@ This is semantic alignment within ECharts, not pixel-identical rendering.
 
 ## Refresh and resource limits
 
-The Metrics page refreshes analytics every 15 seconds while visible. Leaving the
-page stops its refresh timer and aborts pending analytics requests. A failed refresh
-keeps the snapshot for the **same filters** and marks it stale. Changing filters
-never displays another filter's snapshot; late responses are ignored. Each chart
-also exposes an accessible data table.
+The Metrics page refreshes analytics every 15 seconds for the hour and 24-hour
+ranges, every 30 seconds for seven days, and every 60 seconds for 30 and 60 days
+while visible. Leaving the page stops its refresh timer and aborts pending
+analytics requests. A failed refresh keeps the snapshot for the **same filters**
+and marks it stale. Changing filters never displays another filter's snapshot;
+late responses are ignored. Each chart also exposes an accessible data table.
 
 Analytics use an independent query-only SQLite connection in a blocking worker,
 not the relay's shared connection mutex. One worker runs at a time, a queued
 request waits at most one second, SQLite work is interrupted after five seconds,
-and up to 16 query contexts are cached for ten seconds. Responses have at most
-288 buckets and each ranking has ten entries plus Other. Exact percentiles accept
-at most 500,000 successful attempts per query to bound memory; larger or timed-out
+and up to 16 query contexts are cached for ten seconds (hour and 24 hours), 30
+seconds (seven days), or 60 seconds (30 and 60 days). Responses have at most 288
+buckets and each ranking has ten entries plus Other. Hour and 24-hour ranges use
+1-minute and 5-minute buckets; seven days uses hourly buckets; 30 days uses
+3-hour buckets; 60 days uses 6-hour buckets. Exact percentiles accept at most
+2,000,000 successful attempts per query to bound memory; larger or timed-out
 queries fail rather than sampling silently. Select a shorter range or narrower
-filter if necessary. These limits bound analysis work, not relay request traffic.
+filter if necessary. Each history refresh reads only the columns and
+classifications it needs, merges classification and ranking passes, and keeps
+percentile samples in one bucket-grouped copy before computing exact nearest
+ranks. These limits bound analysis work, not relay request traffic.
 
 Admin-only endpoints:
 

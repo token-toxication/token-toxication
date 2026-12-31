@@ -7,6 +7,7 @@ import { i18n } from "../i18n";
 import type { AnalyticsResponse, AnalyticsStats } from "../types";
 import {
   createAnalyticsLoader,
+  refreshInterval,
   ratio,
   selectionKey,
   type AnalyticsSnapshot,
@@ -155,6 +156,14 @@ describe("analytics query isolation", () => {
     expect(selectionKey({ range: "1h", rankBy: "attempts" })).not.toBe(
       selectionKey({ range: "24h", rankBy: "attempts" }),
     );
+  });
+
+  it("polls long windows less often", () => {
+    expect(refreshInterval("1h")).toBe(15_000);
+    expect(refreshInterval("24h")).toBe(15_000);
+    expect(refreshInterval("7d")).toBe(30_000);
+    expect(refreshInterval("30d")).toBe(60_000);
+    expect(refreshInterval("60d")).toBe(60_000);
   });
 });
 

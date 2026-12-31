@@ -3847,7 +3847,7 @@ mod tests {
             assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
         }
         for path in [
-            "analytics?range=30d",
+            "analytics?range=90d",
             "analytics?extra=oops",
             "analytics/options?dimension=account&page=1001",
         ] {
@@ -3859,6 +3859,18 @@ mod tests {
                 .await
                 .unwrap();
             assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+        }
+        for range in ["30d", "60d"] {
+            let response = client
+                .get(&format!(
+                    "http://{address}/admin/api/analytics?range={range}"
+                ))
+                .unwrap()
+                .bearer_auth("analytics-test-session")
+                .send()
+                .await
+                .unwrap();
+            assert_eq!(response.status(), StatusCode::OK);
         }
         let endpoint = format!("http://{address}/admin/api/analytics?range=24h&model=missing");
         let response = client

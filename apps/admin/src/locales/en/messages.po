@@ -81,13 +81,13 @@ msgstr "{0} input · {1} cached · {2} output"
 
 #. placeholder {0}: percent(ratio(stats.classifiedInputTokens, stats.inputTokens))
 #. placeholder {1}: stats.cacheSamples
-#: src/admin-ui/analytics-panel.tsx:386
+#: src/admin-ui/analytics-panel.tsx:401
 msgid "{0} input coverage; {1} samples"
 msgstr "{0} input coverage; {1} samples"
 
 #. placeholder {0}: stats.completeUsageSamples
 #. placeholder {1}: stats.attempts
-#: src/admin-ui/analytics-panel.tsx:381
+#: src/admin-ui/analytics-panel.tsx:396
 msgid "{0} of {1} usage records complete"
 msgstr "{0} of {1} usage records complete"
 
@@ -98,7 +98,7 @@ msgstr "{0} remaining"
 
 #. placeholder {0}: stats.retryAttempts
 #. placeholder {1}: stats.overloadRetries
-#: src/admin-ui/analytics-panel.tsx:366
+#: src/admin-ui/analytics-panel.tsx:381
 msgid "{0} retry attempts; {1} internal overload retries"
 msgstr "{0} retry attempts; {1} internal overload retries"
 
@@ -111,7 +111,7 @@ msgid "{0} rpm"
 msgstr "{0} rpm"
 
 #. placeholder {0}: stats.ttft.samples
-#: src/admin-ui/analytics-panel.tsx:376
+#: src/admin-ui/analytics-panel.tsx:391
 msgid "{0} successful samples"
 msgstr "{0} successful samples"
 
@@ -156,7 +156,7 @@ msgid "{hours, plural, one {# hour} other {# hours}}"
 msgstr "{hours, plural, one {# hour} other {# hours}}"
 
 #. placeholder {0}: stats.attempts
-#: src/admin-ui/analytics-panel.tsx:371
+#: src/admin-ui/analytics-panel.tsx:386
 msgid "{known} of {0} results classified; cancellations included"
 msgstr "{known} of {0} results classified; cancellations included"
 
@@ -186,13 +186,13 @@ msgstr "A provider or gateway returned a server error. Check its service status.
 
 #: src/admin-ui/accounts.tsx:597
 #: src/admin-ui/accounts.tsx:1169
-#: src/admin-ui/analytics-panel.tsx:125
+#: src/admin-ui/analytics-panel.tsx:126
 #: src/admin-ui/dashboard.tsx:47
 #: src/admin-ui/models.tsx:582
 msgid "Account"
 msgstr "Account"
 
-#: src/admin-ui/analytics-panel.tsx:603
+#: src/admin-ui/analytics-panel.tsx:618
 msgid "Accounts"
 msgstr "Accounts"
 
@@ -311,7 +311,7 @@ msgstr "Advertise when routed"
 msgid "all"
 msgstr "all"
 
-#: src/admin-ui/analytics-panel.tsx:132
+#: src/admin-ui/analytics-panel.tsx:133
 #: src/admin-ui/api-keys.tsx:110
 msgid "All"
 msgstr "All"
@@ -351,7 +351,7 @@ msgstr "Allow this account to continue with available usage credits after its in
 msgid "Allowed"
 msgstr "Allowed"
 
-#: src/admin-ui/analytics-panel.tsx:320
+#: src/admin-ui/analytics-panel.tsx:333
 msgid "Analytics unavailable"
 msgstr "Analytics unavailable"
 
@@ -432,15 +432,15 @@ msgstr "As of {observed}"
 msgid "Attempt"
 msgstr "Attempt"
 
-#: src/admin-ui/analytics-panel.tsx:461
+#: src/admin-ui/analytics-panel.tsx:476
 msgid "Attempt duration · ms"
 msgstr "Attempt duration · ms"
 
-#: src/admin-ui/analytics-panel.tsx:412
+#: src/admin-ui/analytics-panel.tsx:427
 msgid "Attempt outcomes"
 msgstr "Attempt outcomes"
 
-#: src/admin-ui/analytics-panel.tsx:582
+#: src/admin-ui/analytics-panel.tsx:597
 msgid "Attempts"
 msgstr "Attempts"
 
@@ -526,25 +526,25 @@ msgstr "Bindings that make this Catalog Model reachable."
 msgid "blocked"
 msgstr "blocked"
 
-#: src/admin-ui/analytics-panel.tsx:414
+#: src/admin-ui/analytics-panel.tsx:429
 msgid "By completion time. The last interval is still in progress."
 msgstr "By completion time. The last interval is still in progress."
 
-#: src/admin-ui/analytics-panel.tsx:384
-#: src/admin-ui/analytics-panel.tsx:526
+#: src/admin-ui/analytics-panel.tsx:399
+#: src/admin-ui/analytics-panel.tsx:541
 msgid "Cache hit rate"
 msgstr "Cache hit rate"
 
-#: src/admin-ui/analytics-panel.tsx:520
+#: src/admin-ui/analytics-panel.tsx:535
 msgid "Cache hit rate · %"
 msgstr "Cache hit rate · %"
 
-#: src/admin-ui/analytics-panel.tsx:494
+#: src/admin-ui/analytics-panel.tsx:509
 #: src/admin-ui/quota-capacity.tsx:57
 msgid "Cached input"
 msgstr "Cached input"
 
-#: src/admin-ui/analytics-panel.tsx:490
+#: src/admin-ui/analytics-panel.tsx:505
 msgid "Cached input is part of input, not extra usage. Unclassified input has incomplete cache metadata."
 msgstr "Cached input is part of input, not extra usage. Unclassified input has incomplete cache metadata."
 
@@ -632,11 +632,11 @@ msgstr "Claude Code environment"
 msgid "Claude only"
 msgstr "Claude only"
 
-#: src/admin-ui/analytics-panel.tsx:154
+#: src/admin-ui/analytics-panel.tsx:155
 msgid "Clear filter"
 msgstr "Clear filter"
 
-#: src/admin-ui/analytics-panel.tsx:431
+#: src/admin-ui/analytics-panel.tsx:446
 msgid "Client cancellation"
 msgstr "Client cancellation"
 
@@ -721,12 +721,12 @@ msgstr "Collecting data. Estimates start at 3 percentage points of usage."
 msgid "Complete metering: {completeAttempts} / {attempts} attempts"
 msgstr "Complete metering: {completeAttempts} / {attempts} attempts"
 
-#: src/admin-ui/analytics-panel.tsx:249
-#: src/admin-ui/analytics-panel.tsx:364
+#: src/admin-ui/analytics-panel.tsx:250
+#: src/admin-ui/analytics-panel.tsx:379
 msgid "Completed attempts"
 msgstr "Completed attempts"
 
-#: src/admin-ui/analytics-panel.tsx:258
+#: src/admin-ui/analytics-panel.tsx:259
 msgid "Completed upstream attempts, not user requests or live concurrency."
 msgstr "Completed upstream attempts, not user requests or live concurrency."
 
@@ -796,7 +796,7 @@ msgstr "Copy failed"
 msgid "Copy secret"
 msgstr "Copy secret"
 
-#: src/admin-ui/analytics-panel.tsx:158
+#: src/admin-ui/analytics-panel.tsx:159
 msgid "Could not load filter options. Change the search to retry."
 msgstr "Could not load filter options. Change the search to retry."
 
@@ -905,7 +905,7 @@ msgid "Delete"
 msgstr "Delete"
 
 #. placeholder {0}: group.id?.slice(0, 8)
-#: src/admin-ui/analytics-panel.tsx:80
+#: src/admin-ui/analytics-panel.tsx:81
 msgid "Deleted account ({0})"
 msgstr "Deleted account ({0})"
 
@@ -1002,7 +1002,7 @@ msgstr "Every exact model name clients may send."
 msgid "Exact upstream model ID"
 msgstr "Exact upstream model ID"
 
-#: src/admin-ui/analytics-panel.tsx:463
+#: src/admin-ui/analytics-panel.tsx:478
 msgid "Excludes queue wait and earlier attempts; not end-to-end user latency."
 msgstr "Excludes queue wait and earlier attempts; not end-to-end user latency."
 
@@ -1020,8 +1020,8 @@ msgstr "Expires {0}"
 msgid "Extra requests overflow to other accounts in the same tier, then wait in a queue. Leave blank or 0 for unlimited."
 msgstr "Extra requests overflow to other accounts in the same tier, then wait in a queue. Leave blank or 0 for unlimited."
 
-#: src/admin-ui/analytics-panel.tsx:248
-#: src/admin-ui/analytics-panel.tsx:424
+#: src/admin-ui/analytics-panel.tsx:249
+#: src/admin-ui/analytics-panel.tsx:439
 msgid "Failed attempts"
 msgstr "Failed attempts"
 
@@ -1029,7 +1029,7 @@ msgstr "Failed attempts"
 msgid "Failed to load dashboard"
 msgstr "Failed to load dashboard"
 
-#: src/admin-ui/analytics-panel.tsx:588
+#: src/admin-ui/analytics-panel.tsx:603
 msgid "Failures"
 msgstr "Failures"
 
@@ -1091,7 +1091,7 @@ msgstr "Headers preserved or supplied by the Rust relay."
 msgid "healthy"
 msgstr "healthy"
 
-#: src/admin-ui/analytics-panel.tsx:537
+#: src/admin-ui/analytics-panel.tsx:552
 msgid "Historical classifications"
 msgstr "Historical classifications"
 
@@ -1103,11 +1103,11 @@ msgstr "How this Catalog Model reaches its upstream model."
 msgid "Identify the upstream account and connection endpoint."
 msgstr "Identify the upstream account and connection endpoint."
 
-#: src/admin-ui/analytics-panel.tsx:225
+#: src/admin-ui/analytics-panel.tsx:226
 msgid "in progress"
 msgstr "in progress"
 
-#: src/admin-ui/analytics-panel.tsx:151
+#: src/admin-ui/analytics-panel.tsx:152
 msgid "Includes deleted accounts observed in this time range."
 msgstr "Includes deleted accounts observed in this time range."
 
@@ -1128,7 +1128,7 @@ msgid "Insufficient data"
 msgstr "Insufficient data"
 
 #. placeholder {0}: runtime.overloadRetries
-#: src/admin-ui/analytics-panel.tsx:631
+#: src/admin-ui/analytics-panel.tsx:646
 msgid "Internal overload retries: {0}"
 msgstr "Internal overload retries: {0}"
 
@@ -1153,11 +1153,19 @@ msgstr "Language"
 msgid "Language: {0}"
 msgstr "Language: {0}"
 
-#: src/admin-ui/analytics-panel.tsx:278
+#: src/admin-ui/analytics-panel.tsx:285
 msgid "Last 24 hours"
 msgstr "Last 24 hours"
 
-#: src/admin-ui/analytics-panel.tsx:281
+#: src/admin-ui/analytics-panel.tsx:291
+msgid "Last 30 days"
+msgstr "Last 30 days"
+
+#: src/admin-ui/analytics-panel.tsx:294
+msgid "Last 60 days"
+msgstr "Last 60 days"
+
+#: src/admin-ui/analytics-panel.tsx:288
 msgid "Last 7 days"
 msgstr "Last 7 days"
 
@@ -1165,7 +1173,7 @@ msgstr "Last 7 days"
 msgid "Last error"
 msgstr "Last error"
 
-#: src/admin-ui/analytics-panel.tsx:275
+#: src/admin-ui/analytics-panel.tsx:282
 msgid "Last hour"
 msgstr "Last hour"
 
@@ -1266,12 +1274,12 @@ msgstr "Max context window"
 msgid "Max running requests"
 msgstr "Max running requests"
 
-#: src/admin-ui/analytics-panel.tsx:485
+#: src/admin-ui/analytics-panel.tsx:500
 msgid "Median"
 msgstr "Median"
 
 #. placeholder {0}: stats?.otps.samples ?? 0
-#: src/admin-ui/analytics-panel.tsx:483
+#: src/admin-ui/analytics-panel.tsx:498
 msgid "Median after the first token; excludes TTFT. {0} measured successful attempts."
 msgstr "Median after the first token; excludes TTFT. {0} measured successful attempts."
 
@@ -1292,7 +1300,7 @@ msgid "Min client"
 msgstr "Min client"
 
 #: src/admin-ui/accounts.tsx:737
-#: src/admin-ui/analytics-panel.tsx:125
+#: src/admin-ui/analytics-panel.tsx:126
 #: src/admin-ui/client-setup.tsx:727
 #: src/admin-ui/logs.tsx:296
 #: src/admin-ui/models.tsx:144
@@ -1303,7 +1311,7 @@ msgstr "Model"
 msgid "Model added"
 msgstr "Model added"
 
-#: src/admin-ui/analytics-panel.tsx:567
+#: src/admin-ui/analytics-panel.tsx:582
 msgid "Model and account comparison"
 msgstr "Model and account comparison"
 
@@ -1335,7 +1343,7 @@ msgstr "Model ID"
 msgid "Model updated"
 msgstr "Model updated"
 
-#: src/admin-ui/analytics-panel.tsx:596
+#: src/admin-ui/analytics-panel.tsx:611
 msgid "Models"
 msgstr "Models"
 
@@ -1355,7 +1363,7 @@ msgstr "Models and quota reported by this Google account."
 msgid "Name"
 msgstr "Name"
 
-#: src/admin-ui/analytics-panel.tsx:453
+#: src/admin-ui/analytics-panel.tsx:468
 msgid "Nearest-rank percentiles of successful, measured attempts. Missing samples leave gaps."
 msgstr "Nearest-rank percentiles of successful, measured attempts. Missing samples leave gaps."
 
@@ -1375,7 +1383,7 @@ msgstr "New baseline after incomplete metering"
 msgid "Newly created keys are prefilled here once. Existing rows only show previews, so paste the full original key before copying a setup block."
 msgstr "Newly created keys are prefilled here once. Existing rows only show previews, so paste the full original key before copying a setup block."
 
-#: src/admin-ui/analytics-panel.tsx:201
+#: src/admin-ui/analytics-panel.tsx:202
 msgid "Next"
 msgstr "Next"
 
@@ -1411,7 +1419,7 @@ msgstr "No Claude Code routes"
 msgid "No Codex routes"
 msgstr "No Codex routes"
 
-#: src/admin-ui/analytics-panel.tsx:400
+#: src/admin-ui/analytics-panel.tsx:415
 msgid "No completed attempts in this window"
 msgstr "No completed attempts in this window"
 
@@ -1447,7 +1455,7 @@ msgstr "no keys"
 msgid "No limit"
 msgstr "No limit"
 
-#: src/admin-ui/analytics-panel.tsx:181
+#: src/admin-ui/analytics-panel.tsx:182
 msgid "No matching history"
 msgstr "No matching history"
 
@@ -1538,7 +1546,7 @@ msgstr "Observed"
 msgid "Off"
 msgstr "Off"
 
-#: src/admin-ui/analytics-panel.tsx:540
+#: src/admin-ui/analytics-panel.tsx:555
 msgid "Old records without persisted metadata remain unknown. Routing rejections before an attempt are excluded."
 msgstr "Old records without persisted metadata remain unknown. Routing rejections before an attempt are excluded."
 
@@ -1566,7 +1574,7 @@ msgstr "opencode global config"
 msgid "Optional capability values. Upstream observations are read-only and shown separately."
 msgstr "Optional capability values. Upstream observations are read-only and shown separately."
 
-#: src/admin-ui/analytics-panel.tsx:78
+#: src/admin-ui/analytics-panel.tsx:79
 msgid "Other"
 msgstr "Other"
 
@@ -1581,12 +1589,12 @@ msgstr "OTPS"
 msgid "OTPS {0}"
 msgstr "OTPS {0}"
 
-#: src/admin-ui/analytics-panel.tsx:512
+#: src/admin-ui/analytics-panel.tsx:527
 #: src/admin-ui/quota-capacity.tsx:58
 msgid "Output"
 msgstr "Output"
 
-#: src/admin-ui/analytics-panel.tsx:481
+#: src/admin-ui/analytics-panel.tsx:496
 msgid "Output speed · token/s"
 msgstr "Output speed · token/s"
 
@@ -1594,15 +1602,15 @@ msgstr "Output speed · token/s"
 msgid "Overview"
 msgstr "Overview"
 
-#: src/admin-ui/analytics-panel.tsx:456
-#: src/admin-ui/analytics-panel.tsx:466
-#: src/admin-ui/analytics-panel.tsx:476
+#: src/admin-ui/analytics-panel.tsx:471
+#: src/admin-ui/analytics-panel.tsx:481
+#: src/admin-ui/analytics-panel.tsx:491
 msgid "P50"
 msgstr "P50"
 
-#: src/admin-ui/analytics-panel.tsx:457
-#: src/admin-ui/analytics-panel.tsx:467
-#: src/admin-ui/analytics-panel.tsx:477
+#: src/admin-ui/analytics-panel.tsx:472
+#: src/admin-ui/analytics-panel.tsx:482
+#: src/admin-ui/analytics-panel.tsx:492
 msgid "P95"
 msgstr "P95"
 
@@ -1676,7 +1684,7 @@ msgstr "Preset"
 msgid "Preview"
 msgstr "Preview"
 
-#: src/admin-ui/analytics-panel.tsx:192
+#: src/admin-ui/analytics-panel.tsx:193
 msgid "Previous"
 msgstr "Previous"
 
@@ -1814,7 +1822,7 @@ msgstr "Public network references"
 msgid "Queue wait"
 msgstr "Queue wait"
 
-#: src/admin-ui/analytics-panel.tsx:471
+#: src/admin-ui/analytics-panel.tsx:486
 msgid "Queue wait · ms"
 msgstr "Queue wait · ms"
 
@@ -1854,7 +1862,7 @@ msgstr "Quota unavailable"
 msgid "Quota window reset"
 msgstr "Quota window reset"
 
-#: src/admin-ui/analytics-panel.tsx:576
+#: src/admin-ui/analytics-panel.tsx:591
 msgid "Rank by"
 msgstr "Rank by"
 
@@ -1907,12 +1915,12 @@ msgstr "Reconnect Antigravity"
 msgid "Recorded"
 msgstr "Recorded"
 
-#: src/admin-ui/analytics-panel.tsx:488
+#: src/admin-ui/analytics-panel.tsx:503
 msgid "Recorded token usage"
 msgstr "Recorded token usage"
 
-#: src/admin-ui/analytics-panel.tsx:246
-#: src/admin-ui/analytics-panel.tsx:379
+#: src/admin-ui/analytics-panel.tsx:247
+#: src/admin-ui/analytics-panel.tsx:394
 msgid "Recorded tokens"
 msgstr "Recorded tokens"
 
@@ -1928,12 +1936,12 @@ msgstr "Redeemed"
 msgid "Redeeming"
 msgstr "Redeeming"
 
-#: src/admin-ui/analytics-panel.tsx:293
+#: src/admin-ui/analytics-panel.tsx:306
 #: src/App.tsx:303
 msgid "Refresh"
 msgstr "Refresh"
 
-#: src/admin-ui/analytics-panel.tsx:290
+#: src/admin-ui/analytics-panel.tsx:303
 msgid "Refresh analytics"
 msgstr "Refresh analytics"
 
@@ -1941,15 +1949,16 @@ msgstr "Refresh analytics"
 msgid "Refresh the admin data to load the overview."
 msgstr "Refresh the admin data to load the overview."
 
-#: src/admin-ui/analytics-panel.tsx:323
+#: src/admin-ui/analytics-panel.tsx:336
 msgid "Refresh to retry, or select a shorter range. No data from a different filter is shown."
 msgstr "Refresh to retry, or select a shorter range. No data from a different filter is shown."
 
-#: src/admin-ui/analytics-panel.tsx:352
-msgid "Refreshes every 15 seconds while visible"
-msgstr "Refreshes every 15 seconds while visible"
+#. placeholder {0}: refreshInterval(query.range) / 1000
+#: src/admin-ui/analytics-panel.tsx:365
+msgid "Refreshes every {0} seconds while visible"
+msgstr "Refreshes every {0} seconds while visible"
 
-#: src/admin-ui/analytics-panel.tsx:356
+#: src/admin-ui/analytics-panel.tsx:371
 msgid "Refreshing analytics…"
 msgstr "Refreshing analytics…"
 
@@ -1961,8 +1970,8 @@ msgstr "Register an exact public model name clients may send."
 msgid "Register an upstream credential for relay scheduling."
 msgstr "Register an upstream credential for relay scheduling."
 
-#: src/admin-ui/analytics-panel.tsx:251
-#: src/admin-ui/analytics-panel.tsx:255
+#: src/admin-ui/analytics-panel.tsx:252
+#: src/admin-ui/analytics-panel.tsx:256
 msgid "Relay analytics"
 msgstr "Relay analytics"
 
@@ -2057,7 +2066,7 @@ msgstr "Reset credits"
 msgid "Responses routed"
 msgstr "Responses routed"
 
-#: src/admin-ui/analytics-panel.tsx:639
+#: src/admin-ui/analytics-panel.tsx:654
 msgid "retry index"
 msgstr "retry index"
 
@@ -2106,7 +2115,7 @@ msgstr "Routing and limits"
 msgid "Routing details"
 msgstr "Routing details"
 
-#: src/admin-ui/analytics-panel.tsx:663
+#: src/admin-ui/analytics-panel.tsx:678
 msgid "Routing rejections"
 msgstr "Routing rejections"
 
@@ -2142,7 +2151,7 @@ msgstr "Save changes"
 msgid "Schedulable"
 msgstr "Schedulable"
 
-#: src/admin-ui/analytics-panel.tsx:137
+#: src/admin-ui/analytics-panel.tsx:138
 msgid "Search historical names or IDs"
 msgstr "Search historical names or IDs"
 
@@ -2167,7 +2176,7 @@ msgstr "Select model"
 msgid "Server restarted"
 msgstr "Server restarted"
 
-#: src/admin-ui/analytics-panel.tsx:437
+#: src/admin-ui/analytics-panel.tsx:452
 msgid "Server shutdown"
 msgstr "Server shutdown"
 
@@ -2175,7 +2184,7 @@ msgstr "Server shutdown"
 msgid "Service tiers"
 msgstr "Service tiers"
 
-#: src/admin-ui/analytics-panel.tsx:646
+#: src/admin-ui/analytics-panel.tsx:661
 msgid "Session affinity and route selections"
 msgstr "Session affinity and route selections"
 
@@ -2195,7 +2204,7 @@ msgstr "Settings"
 msgid "Settled baseline"
 msgstr "Settled baseline"
 
-#: src/admin-ui/analytics-panel.tsx:320
+#: src/admin-ui/analytics-panel.tsx:333
 msgid "Showing an older snapshot"
 msgstr "Showing an older snapshot"
 
@@ -2228,7 +2237,7 @@ msgstr "Signed in"
 msgid "Signed out"
 msgstr "Signed out"
 
-#: src/admin-ui/analytics-panel.tsx:616
+#: src/admin-ui/analytics-panel.tsx:631
 msgid "Since service startup"
 msgstr "Since service startup"
 
@@ -2287,15 +2296,15 @@ msgstr "Strip request params"
 msgid "Subscription quota reported by this Codex account."
 msgstr "Subscription quota reported by this Codex account."
 
-#: src/admin-ui/analytics-panel.tsx:418
+#: src/admin-ui/analytics-panel.tsx:433
 msgid "Success"
 msgstr "Success"
 
-#: src/admin-ui/analytics-panel.tsx:369
+#: src/admin-ui/analytics-panel.tsx:384
 msgid "Successful attempts"
 msgstr "Successful attempts"
 
-#: src/admin-ui/analytics-panel.tsx:473
+#: src/admin-ui/analytics-panel.tsx:488
 msgid "Successful attempts with queue measurements."
 msgstr "Successful attempts with queue measurements."
 
@@ -2376,11 +2385,11 @@ msgstr "Tiers"
 msgid "Time"
 msgstr "Time"
 
-#: src/admin-ui/analytics-panel.tsx:269
+#: src/admin-ui/analytics-panel.tsx:276
 msgid "Time range"
 msgstr "Time range"
 
-#: src/admin-ui/analytics-panel.tsx:451
+#: src/admin-ui/analytics-panel.tsx:466
 msgid "Time to first token · ms"
 msgstr "Time to first token · ms"
 
@@ -2397,7 +2406,7 @@ msgstr "TLS handshake failed"
 msgid "Token usage estimate"
 msgstr "Token usage estimate"
 
-#: src/admin-ui/analytics-panel.tsx:585
+#: src/admin-ui/analytics-panel.tsx:600
 #: src/admin-ui/logs.tsx:179
 #: src/admin-ui/logs.tsx:618
 msgid "Tokens"
@@ -2407,8 +2416,8 @@ msgstr "Tokens"
 msgid "Tokens cannot be attributed to this quota pool."
 msgstr "Tokens cannot be attributed to this quota pool."
 
-#: src/admin-ui/analytics-panel.tsx:597
-#: src/admin-ui/analytics-panel.tsx:604
+#: src/admin-ui/analytics-panel.tsx:612
+#: src/admin-ui/analytics-panel.tsx:619
 msgid "Top 10 + other · {rankTitle}"
 msgstr "Top 10 + other · {rankTitle}"
 
@@ -2416,15 +2425,15 @@ msgstr "Top 10 + other · {rankTitle}"
 msgid "Total"
 msgstr "Total"
 
-#: src/admin-ui/analytics-panel.tsx:550
+#: src/admin-ui/analytics-panel.tsx:565
 msgid "Transport and status codes"
 msgstr "Transport and status codes"
 
-#: src/admin-ui/analytics-panel.tsx:635
+#: src/admin-ui/analytics-panel.tsx:650
 msgid "Transport, outcomes and retries"
 msgstr "Transport, outcomes and retries"
 
-#: src/admin-ui/analytics-panel.tsx:403
+#: src/admin-ui/analytics-panel.tsx:418
 msgid "Try a longer range or clear the model and account filters. Missing measurements are not plotted as zero."
 msgstr "Try a longer range or clear the model and account filters. Missing measurements are not plotted as zero."
 
@@ -2439,7 +2448,7 @@ msgstr "TTFT"
 msgid "TTFT {0}"
 msgstr "TTFT {0}"
 
-#: src/admin-ui/analytics-panel.tsx:374
+#: src/admin-ui/analytics-panel.tsx:389
 msgid "TTFT P95"
 msgstr "TTFT P95"
 
@@ -2472,16 +2481,16 @@ msgstr "Unable to start Antigravity sign-in"
 msgid "Unable to update credits permission"
 msgstr "Unable to update credits permission"
 
-#: src/admin-ui/analytics-panel.tsx:81
+#: src/admin-ui/analytics-panel.tsx:82
 msgid "Unassigned"
 msgstr "Unassigned"
 
-#: src/admin-ui/analytics-panel.tsx:500
+#: src/admin-ui/analytics-panel.tsx:515
 #: src/admin-ui/quota-capacity.tsx:56
 msgid "Uncached input"
 msgstr "Uncached input"
 
-#: src/admin-ui/analytics-panel.tsx:506
+#: src/admin-ui/analytics-panel.tsx:521
 msgid "Unclassified input"
 msgstr "Unclassified input"
 
@@ -2489,7 +2498,7 @@ msgstr "Unclassified input"
 msgid "Unexpected key prefix"
 msgstr "Unexpected key prefix"
 
-#: src/admin-ui/analytics-panel.tsx:619
+#: src/admin-ui/analytics-panel.tsx:634
 msgid "Unfiltered process counters. Not affected by the history range, model or account filters; resets on restart."
 msgstr "Unfiltered process counters. Not affected by the history range, model or account filters; resets on restart."
 
@@ -2513,7 +2522,7 @@ msgstr "Unfiltered process counters. Not affected by the history range, model or
 msgid "unknown"
 msgstr "unknown"
 
-#: src/admin-ui/analytics-panel.tsx:443
+#: src/admin-ui/analytics-panel.tsx:458
 #: src/admin-ui/helpers.tsx:348
 #: src/admin-ui/helpers.tsx:541
 #: src/admin-ui/helpers.tsx:578
@@ -2539,7 +2548,7 @@ msgid "Update routing details or replace the upstream credential."
 msgstr "Update routing details or replace the upstream credential."
 
 #. placeholder {0}: new Date(history.generatedAt).toLocaleTimeString()
-#: src/admin-ui/analytics-panel.tsx:349
+#: src/admin-ui/analytics-panel.tsx:362
 msgid "Updated {0}"
 msgstr "Updated {0}"
 
@@ -2638,7 +2647,7 @@ msgstr "Weight"
 msgid "Weight applies among healthy routes with the same role. Primary routes are preferred over backups."
 msgstr "Weight applies among healthy routes with the same role. Primary routes are preferred over backups."
 
-#: src/admin-ui/analytics-panel.tsx:522
+#: src/admin-ui/analytics-panel.tsx:537
 msgid "Weighted by valid input tokens, not an average of request percentages. Missing cache metadata is excluded."
 msgstr "Weighted by valid input tokens, not an average of request percentages. Missing cache metadata is excluded."
 
