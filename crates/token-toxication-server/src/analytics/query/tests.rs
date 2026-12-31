@@ -11,6 +11,12 @@ fn fixture() -> Connection {
       overload_retry_count INTEGER DEFAULT 0, is_overload_retry INTEGER, ttft_ms INTEGER, latency_ms INTEGER DEFAULT 1000,
       queue_wait_ms INTEGER DEFAULT 0, otps REAL DEFAULT 20);
       CREATE INDEX idx_request_logs_created_at ON request_logs(created_at);
+      CREATE INDEX idx_request_logs_analytics ON request_logs(
+        created_at, model, provider_account_id, outcome, transport, status_code,
+        input_tokens, output_tokens, cached_input_tokens, attempt_index,
+        is_overload_retry, ttft_ms, latency_ms, queue_wait_ms, otps,
+        (CASE WHEN json_valid(request_summary) THEN
+          json_extract(request_summary, '$.usageComplete') = 1 ELSE 0 END));
       CREATE TABLE provider_accounts (id TEXT, name TEXT);",
     )
     .unwrap();
@@ -281,7 +287,7 @@ async fn migrated_named_memory_reader_caches_and_validates_filters() {
 }
 
 #[test]
-fn scoped_queries_use_the_time_index() {
+fn scoped_queries_use_the_analytics_covering_index() {
     let conn = fixture();
     let sql = format!("EXPLAIN QUERY PLAN {SCOPED} SELECT COUNT(*) FROM scoped");
     let plan = conn
@@ -302,7 +308,7 @@ fn scoped_queries_use_the_time_index() {
         .collect::<rusqlite::Result<Vec<_>>>()
         .unwrap()
         .join(" ");
-    assert!(plan.contains("idx_request_logs_created_at"), "{plan}");
+    assert!(plan.contains("idx_request_logs_analytics"), "{plan}");
 }
 
 #[test]

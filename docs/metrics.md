@@ -100,8 +100,9 @@ late responses are ignored. Each chart also exposes an accessible data table.
 
 Analytics use an independent query-only SQLite connection in a blocking worker,
 not the relay's shared connection mutex. One worker runs at a time, a queued
-request waits at most one second, SQLite work is interrupted after five seconds,
-and up to 16 query contexts are cached for ten seconds (hour and 24 hours), 30
+request waits at most one second, SQLite work is interrupted after five seconds
+(ten seconds for the 30- and 60-day cold-cache scans), and up to 16 query
+contexts are cached for ten seconds (hour and 24 hours), 30
 seconds (seven days), or 60 seconds (30 and 60 days). Responses have at most 288
 buckets and each ranking has ten entries plus Other. Hour and 24-hour ranges use
 1-minute and 5-minute buckets; seven days uses hourly buckets; 30 days uses
@@ -111,7 +112,10 @@ queries fail rather than sampling silently. Select a shorter range or narrower
 filter if necessary. Each history refresh reads only the columns and
 classifications it needs, merges classification and ranking passes, and keeps
 percentile samples in one bucket-grouped copy before computing exact nearest
-ranks. These limits bound analysis work, not relay request traffic.
+ranks. Analytic scans use the `idx_request_logs_analytics` covering index,
+which includes the normalized `usageComplete` expression, so long windows do
+not re-read request rows or re-parse summary JSON for each pass. These limits
+bound analysis work, not relay request traffic.
 
 Admin-only endpoints:
 

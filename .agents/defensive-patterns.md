@@ -65,7 +65,11 @@ implementing or reviewing a PR. For general Rust rules, see the
   (`MAX_MEASURED_ATTEMPTS` in
   [query.rs](../crates/token-toxication-server/src/analytics/query.rs)), bound
   the filter cache, map unknown legacy rows explicitly to `'unknown'`, and
-  count completed retries rather than summing cumulative retry indexes.
+  count completed retries rather than summing cumulative retry indexes. Keep
+  the analytics queries covered by `idx_request_logs_analytics` in
+  [db.rs](../crates/token-toxication-server/src/db.rs); new analytics columns
+  or expressions must be added to that covering index or long windows will
+  fall back to table scans and exceed the interruption limit.
 
 ## Streaming deadlines, concurrency slots, and replay-safe retries
 
