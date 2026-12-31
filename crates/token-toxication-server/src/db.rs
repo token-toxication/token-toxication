@@ -381,6 +381,20 @@ impl Db {
                       AND julianday(l.observed_at) > julianday('now', '-2 minutes'));
             CREATE INDEX IF NOT EXISTS idx_managed_model_sources_account
                 ON managed_model_sources(provider_account_id, source_kind, last_seen_at);
+            -- Long analytics windows must not re-read request rows or re-parse
+            -- the same summary JSON four times. Keep every column read by the
+            -- analytics queries, including the normalized usage expression, in
+            -- one covering index.
+            CREATE INDEX IF NOT EXISTS idx_request_logs_analytics
+                ON request_logs(
+                    created_at, model, provider_account_id, outcome, transport,
+                    status_code, input_tokens, output_tokens, cached_input_tokens,
+                    attempt_index, is_overload_retry, ttft_ms, latency_ms,
+                    queue_wait_ms, otps,
+                    (CASE WHEN json_valid(request_summary) THEN
+                        json_extract(request_summary, '$.usageComplete') = 1
+                     ELSE 0 END)
+                );
             DROP INDEX IF EXISTS idx_provider_model_routes_primary;
             "#,
         )?;
@@ -2734,6 +2748,25 @@ mod tests {
 
         drop(db);
         let _ = std::fs::remove_file(path);
+    }
+
+    #[tokio::test]
+    async fn startup_creates_the_analytics_covering_index() {
+        let db = super::Db::open(std::path::Path::new(":memory:"))
+            .await
+            .unwrap();
+        let conn = db.conn.lock().await;
+        let sql: String = conn
+            .query_row(
+                "SELECT sql FROM sqlite_master
+                 WHERE type = 'index' AND name = 'idx_request_logs_analytics'",
+                [],
+                |row| row.get(0),
+            )
+            .expect("analytics covering index");
+        assert!(sql.contains("created_at"), "{sql}");
+        assert!(sql.contains("json_valid(request_summary)"), "{sql}");
+        assert!(sql.contains("usageComplete"), "{sql}");
     }
 
     #[tokio::test]

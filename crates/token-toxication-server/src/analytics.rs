@@ -23,6 +23,7 @@ use crate::{
 };
 
 const QUERY_TIMEOUT: Duration = Duration::from_secs(5);
+const LONG_QUERY_TIMEOUT: Duration = Duration::from_secs(10);
 const MAX_CACHE_ENTRIES: usize = 16;
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Deserialize, Serialize, ToSchema)]
@@ -59,6 +60,15 @@ impl AnalyticsRange {
             Self::Hour | Self::Day => Duration::from_secs(10),
             Self::Week => Duration::from_secs(30),
             Self::ThirtyDays | Self::SixtyDays => Duration::from_secs(60),
+        }
+    }
+
+    /// Cold-cache scans for the month windows may need more time than the
+    /// seven-day budget, so they get a longer interruption limit.
+    fn query_timeout(self) -> Duration {
+        match self {
+            Self::Hour | Self::Day | Self::Week => QUERY_TIMEOUT,
+            Self::ThirtyDays | Self::SixtyDays => LONG_QUERY_TIMEOUT,
         }
     }
 }
@@ -269,6 +279,14 @@ impl AnalyticsReader {
         &self,
         run: impl FnOnce(&mut Connection) -> Result<T, rusqlite::Error> + Send + 'static,
     ) -> Result<T, AppError> {
+        self.read_with_timeout(QUERY_TIMEOUT, run).await
+    }
+
+    async fn read_with_timeout<T: Send + 'static>(
+        &self,
+        timeout: Duration,
+        run: impl FnOnce(&mut Connection) -> Result<T, rusqlite::Error> + Send + 'static,
+    ) -> Result<T, AppError> {
         let permit =
             tokio::time::timeout(Duration::from_secs(1), self.gate.clone().acquire_owned())
                 .await
@@ -290,7 +308,7 @@ impl AnalyticsReader {
             conn.busy_timeout(Duration::from_millis(500))?;
             conn.execute_batch("PRAGMA query_only=ON; PRAGMA cache_size=-8192;")?;
             let started = Instant::now();
-            conn.progress_handler(10_000, Some(move || started.elapsed() >= QUERY_TIMEOUT));
+            conn.progress_handler(10_000, Some(move || started.elapsed() >= timeout));
             run(&mut conn)
         })
         .await
@@ -309,7 +327,8 @@ impl AnalyticsReader {
             return Ok(history);
         }
         let reader = self.clone();
-        self.read(move |conn| {
+        let timeout = query.range.query_timeout();
+        self.read_with_timeout(timeout, move |conn| {
             if let Some(history) = reader.cached(&query) {
                 return Ok(history);
             }
@@ -337,7 +356,10 @@ impl AnalyticsReader {
                 "invalid analytics options query".into(),
             ));
         }
-        self.read(move |conn| query::options(conn, &query, Utc::now()))
-            .await
+        let timeout = query.range.query_timeout();
+        self.read_with_timeout(timeout, move |conn| {
+            query::options(conn, &query, Utc::now())
+        })
+        .await
     }
 }

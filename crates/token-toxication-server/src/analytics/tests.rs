@@ -1,5 +1,20 @@
 use super::*;
 
+#[test]
+fn month_windows_get_a_longer_query_budget() {
+    assert_eq!(AnalyticsRange::Hour.query_timeout(), QUERY_TIMEOUT);
+    assert_eq!(AnalyticsRange::Day.query_timeout(), QUERY_TIMEOUT);
+    assert_eq!(AnalyticsRange::Week.query_timeout(), QUERY_TIMEOUT);
+    assert_eq!(
+        AnalyticsRange::ThirtyDays.query_timeout(),
+        LONG_QUERY_TIMEOUT
+    );
+    assert_eq!(
+        AnalyticsRange::SixtyDays.query_timeout(),
+        LONG_QUERY_TIMEOUT
+    );
+}
+
 #[tokio::test]
 async fn concurrent_refreshes_share_a_snapshot_and_cache_is_bounded() {
     let db = crate::db::Db::open(std::path::Path::new(":memory:"))
